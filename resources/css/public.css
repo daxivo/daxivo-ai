@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source '../views/layouts/public.blade.php';
+@source '../views/public/**/*.blade.php';
+@source '../views/errors/404.blade.php';
+
+@font-face {
+    font-family: 'Archivo';
+    src: url('/theme/halden/assets/fonts/archivo-latin-wght-normal-E0tuGl4L.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --dax-bg: #ffffff;
+    --dax-bg-subtle: #f6f7f9;
+    --dax-surface: #ffffff;
+    --dax-surface-hover: #f1f3f6;
+    --dax-plate: #eef1f5;
+    --dax-ink: #0b0f17;
+    --dax-ink-line: #1e2636;
+    --dax-on-ink: #f8fafc;
+    --dax-on-ink-muted: #94a3b8;
+    --dax-text: #0f172a;
+    --dax-text-muted: #475569;
+    --dax-text-faint: #64748b;
+    --dax-border: #e2e8f0;
+    --dax-border-strong: #cbd5e1;
+    --dax-accent: #2563eb;
+    --dax-accent-hover: #1d4ed8;
+    --dax-on-accent: #ffffff;
+    --dax-link: #2563eb;
+}
+
+.dark {
+    --dax-bg: #0b0f17;
+    --dax-bg-subtle: #111622;
+    --dax-surface: #141a29;
+    --dax-surface-hover: #1c2438;
+    --dax-plate: #161d2e;
+    --dax-ink: #070a10;
+    --dax-ink-line: #1e2636;
+    --dax-on-ink: #f1f5f9;
+    --dax-on-ink-muted: #94a3b8;
+    --dax-text: #f1f5f9;
+    --dax-text-muted: #94a3b8;
+    --dax-text-faint: #64748b;
+    --dax-border: #1e293b;
+    --dax-border-strong: #334155;
+    --dax-accent: #2563eb;
+    --dax-accent-hover: #3b82f6;
+    --dax-on-accent: #ffffff;
+    --dax-link: #60a5fa;
+}
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-display: 'Archivo', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    --color-bg: var(--dax-bg);
+    --color-bg-subtle: var(--dax-bg-subtle);
+    --color-surface: var(--dax-surface);
+    --color-surface-hover: var(--dax-surface-hover);
+    --color-plate: var(--dax-plate);
+    --color-ink: var(--dax-ink);
+    --color-ink-line: var(--dax-ink-line);
+    --color-on-ink: var(--dax-on-ink);
+    --color-on-ink-muted: var(--dax-on-ink-muted);
+    --color-text: var(--dax-text);
+    --color-text-muted: var(--dax-text-muted);
+    --color-text-faint: var(--dax-text-faint);
+    --color-border: var(--dax-border);
+    --color-border-strong: var(--dax-border-strong);
+    --color-accent: var(--dax-accent);
+    --color-accent-hover: var(--dax-accent-hover);
+    --color-on-accent: var(--dax-on-accent);
+    --color-link: var(--dax-link);
+}
+
+@layer utilities {
+    .max-w-shell {
+        max-width: 82rem;
+    }
+    .px-margin {
+        padding-left: clamp(1.25rem, 4vw, 3rem);
+        padding-right: clamp(1.25rem, 4vw, 3rem);
+    }
+    .gap-x-gutter {
+        column-gap: clamp(1rem, 2.5vw, 2rem);
+    }
+    .case-label {
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+    }
+    .tracking-label {
+        letter-spacing: 0.08em;
+    }
+    .tracking-heading {
+        letter-spacing: -0.02em;
+    }
+    .font-heading {
+        font-weight: 600;
+    }
+    .font-strong {
+        font-weight: 600;
+    }
+    .font-wordmark {
+        font-weight: 600;
+    }
+    .tracking-wordmark {
+        letter-spacing: -0.02em;
+    }
+    .transition-quiet {
+        transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, opacity 150ms ease;
+    }
+    .transition-settle {
+        transition: transform 200ms ease;
+    }
+    .rounded-control {
+        border-radius: 0.25rem;
+    }
+    .rounded-tile {
+        border-radius: 0.25rem;
+    }
+}
+
+[v-cloak] {
+    display: none !important;
+}
+
+body {
+    overflow-x: clip;
+}
