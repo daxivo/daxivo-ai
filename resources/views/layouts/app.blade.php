@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Daxivo Console') — Daxivo</title>
+    <link rel="preload" href="{{ asset('theme/halden/assets/fonts/archivo-latin-wght-normal-E0tuGl4L.woff2') }}" as="font" type="font/woff2" crossorigin="anonymous">
     <script>
         (function() {
             const theme = localStorage.getItem('daxivo-app-theme') || 'dark';
@@ -12,9 +13,8 @@
         })();
     </script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <style>[x-cloak] { display: none !important; }</style>
 </head>
-<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased"
+<body class="min-h-screen bg-[#f6f7f9] text-slate-900 dark:bg-[#0b0f17] dark:text-slate-100 font-sans antialiased"
       x-data="{
           sidebarOpen: false,
           dark: document.documentElement.classList.contains('dark'),
@@ -32,15 +32,20 @@
 
     <div class="flex min-h-screen">
         <!-- Mobile sidebar backdrop -->
-        <div x-show="sidebarOpen" x-cloak @click="sidebarOpen = false" class="fixed inset-0 z-30 bg-slate-950/60 lg:hidden"></div>
+        <div x-show="sidebarOpen" x-cloak @click="sidebarOpen = false" class="fixed inset-0 z-30 bg-slate-950/70 lg:hidden"></div>
 
         <!-- Left Sidebar -->
         <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
-               class="fixed inset-y-0 left-0 z-40 w-64 transform border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-transform duration-200 lg:static lg:translate-x-0 flex flex-col">
+               class="fixed inset-y-0 left-0 z-40 w-64 transform border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141a29] transition-transform duration-200 lg:static lg:translate-x-0 flex flex-col">
             <div class="flex h-16 items-center justify-between px-5 border-b border-slate-200 dark:border-slate-800">
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5 text-lg font-semibold tracking-tight text-slate-900 dark:text-white" title="Daxivo Public Website">
-                    <span class="inline-flex h-7 w-7 items-center justify-center rounded bg-indigo-600 text-xs font-bold text-white">DX</span>
-                    <span>Daxivo <span class="text-xs font-normal text-indigo-400">Console</span></span>
+                    <svg width="22" height="22" viewBox="0 0 7 7" class="shrink-0" aria-hidden="true">
+                        <rect x="0" y="0" width="3" height="3" fill="#2563eb"></rect>
+                        <rect x="4" y="0" width="3" height="3" class="fill-slate-400 opacity-45"></rect>
+                        <rect x="0" y="4" width="3" height="3" class="fill-slate-400 opacity-45"></rect>
+                        <rect x="4" y="4" width="3" height="3" class="fill-slate-900 dark:fill-white"></rect>
+                    </svg>
+                    <span class="font-display">Daxivo <span class="text-xs font-normal text-blue-500">Console</span></span>
                 </a>
                 <button type="button" @click="sidebarOpen = false" class="lg:hidden rounded p-1 text-slate-500 hover:text-slate-900 dark:hover:text-white" aria-label="Close navigation">
                     <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
@@ -68,29 +73,29 @@
                 @foreach($navItems as $item)
                     @php $active = request()->routeIs($item['route']) || (str_starts_with($item['route'], 'app.apis') && request()->routeIs('app.apis.*')); @endphp
                     <a href="{{ route($item['route']) }}"
-                       class="flex items-center gap-3 rounded-md px-3 py-2 font-medium {{ $active ? 'bg-indigo-600 text-white' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800' }}">
+                       class="flex items-center gap-3 rounded-sm px-3 py-2 font-medium transition {{ $active ? 'bg-[#2563eb] text-white' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#1c2438]' }}">
                         <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $item['icon'] }}"/></svg>
                         <span>{{ $item['label'] }}</span>
                     </a>
                 @endforeach
 
                 @if($authUser?->isAdmin())
-                    <div class="pt-4 pb-1 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">Administration</div>
-                    <a href="{{ route('app.users.index') }}" class="flex items-center gap-3 rounded-md px-3 py-2 font-medium {{ request()->routeIs('app.users.*') ? 'bg-indigo-600 text-white' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800' }}">
+                    <div class="pt-4 pb-1 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Administration</div>
+                    <a href="{{ route('app.users.index') }}" class="flex items-center gap-3 rounded-sm px-3 py-2 font-medium transition {{ request()->routeIs('app.users.*') ? 'bg-[#2563eb] text-white' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#1c2438]' }}">
                         <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z"/></svg>
-                        <span>Users & Roles</span>
+                        <span>Users &amp; Roles</span>
                     </a>
-                    <a href="{{ route('app.audit-logs.index') }}" class="flex items-center gap-3 rounded-md px-3 py-2 font-medium {{ request()->routeIs('app.audit-logs.*') ? 'bg-indigo-600 text-white' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800' }}">
+                    <a href="{{ route('app.audit-logs.index') }}" class="flex items-center gap-3 rounded-sm px-3 py-2 font-medium transition {{ request()->routeIs('app.audit-logs.*') ? 'bg-[#2563eb] text-white' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#1c2438]' }}">
                         <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
                         <span>Audit Log</span>
                     </a>
-                    <a href="{{ route('app.leads.index') }}" class="flex items-center gap-3 rounded-md px-3 py-2 font-medium {{ request()->routeIs('app.leads.*') ? 'bg-indigo-600 text-white' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800' }}">
+                    <a href="{{ route('app.leads.index') }}" class="flex items-center gap-3 rounded-sm px-3 py-2 font-medium transition {{ request()->routeIs('app.leads.*') ? 'bg-[#2563eb] text-white' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#1c2438]' }}">
                         <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
                         <span>Website Leads</span>
                     </a>
                 @endif
 
-                <a href="{{ route('app.settings.index') }}" class="flex items-center gap-3 rounded-md px-3 py-2 font-medium {{ request()->routeIs('app.settings.*') ? 'bg-indigo-600 text-white' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800' }}">
+                <a href="{{ route('app.settings.index') }}" class="flex items-center gap-3 rounded-sm px-3 py-2 font-medium transition {{ request()->routeIs('app.settings.*') ? 'bg-[#2563eb] text-white' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#1c2438]' }}">
                     <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.723 7.723 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
                     <span>Settings</span>
                 </a>
@@ -101,7 +106,7 @@
                 <div class="text-slate-500 dark:text-slate-400">{{ $authUser?->role?->name }}</div>
                 <form method="POST" action="{{ route('logout') }}" class="mt-3">
                     @csrf
-                    <button type="submit" class="w-full rounded border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-left text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <button type="submit" class="w-full rounded-sm border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-left text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#1c2438] transition">
                         Sign out
                     </button>
                 </form>
@@ -111,9 +116,9 @@
         <!-- Main Column -->
         <div class="flex-1 flex flex-col min-w-0">
             <!-- Top Bar -->
-            <header class="h-16 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 lg:px-6 flex items-center justify-between gap-4">
+            <header class="h-16 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141a29] px-4 lg:px-6 flex items-center justify-between gap-4">
                 <div class="flex items-center gap-3">
-                    <button type="button" @click="sidebarOpen = true" class="lg:hidden rounded p-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Open navigation">
+                    <button type="button" @click="sidebarOpen = true" class="lg:hidden rounded p-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#1c2438]" aria-label="Open navigation">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
                     </button>
 
@@ -122,7 +127,7 @@
                         @csrf
                         <label for="workspace_switcher" class="sr-only">Workspace</label>
                         <select id="workspace_switcher" name="workspace_id" onchange="this.form.submit()"
-                                class="rounded-md border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1.5 text-sm text-slate-900 dark:text-slate-100">
+                                class="rounded-sm border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0b0f17] px-2.5 py-1.5 text-sm text-slate-900 dark:text-slate-100">
                             @foreach($userWorkspaces as $ws)
                                 <option value="{{ $ws->id }}" @selected($activeWorkspace?->id === $ws->id)>
                                     {{ $ws->name }}
@@ -136,11 +141,11 @@
                     <form method="GET" action="{{ route('app.dashboard') }}" class="hidden sm:block">
                         <label for="global-search" class="sr-only">Search workspace</label>
                         <input id="global-search" type="search" name="q" value="{{ request('q') }}" placeholder="Search APIs, endpoints..."
-                               class="w-56 rounded-md border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400">
+                               class="w-56 rounded-sm border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0b0f17] px-3 py-1.5 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400">
                     </form>
 
                     <button type="button" @click="toggleTheme()"
-                            class="rounded-md border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+                            class="rounded-sm border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#1c2438] transition"
                             x-text="dark ? 'Light' : 'Dark'">
                         Light
                     </button>
@@ -150,19 +155,19 @@
             <!-- Page Content -->
             <main class="flex-1 p-4 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
                 @if($activeWorkspace?->is_demo)
-                    <div class="rounded-md border border-amber-500/30 bg-amber-500/10 px-4 py-2 text-xs text-amber-800 dark:text-amber-200">
+                    <div class="rounded-sm border border-amber-500/30 bg-amber-500/10 px-4 py-2 text-xs text-amber-800 dark:text-amber-200">
                         Demo data workspace active. Records shown here are sample data for evaluation.
                     </div>
                 @endif
 
                 @if(session('status'))
-                    <div class="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-800 dark:text-emerald-200" role="status">
+                    <div class="rounded-sm border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-800 dark:text-emerald-200" role="status">
                         {{ session('status') }}
                     </div>
                 @endif
 
                 @if($errors->any())
-                    <div class="rounded-md border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-800 dark:text-rose-200" role="alert">
+                    <div class="rounded-sm border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-800 dark:text-rose-200" role="alert">
                         <ul class="list-disc pl-5 space-y-1">
                             @foreach($errors->all() as $error)
                                 <li>{{ $error }}</li>

@@ -79,7 +79,31 @@
                     <td class="px-4 py-3"><a href="{{ route('app.apis.show', $ep->api_id) }}" class="text-indigo-500 hover:underline">{{ $ep->api?->name }}</a></td>
                     <td class="px-4 py-3">{{ $ep->summary }}</td>
                     <td class="px-4 py-3 text-xs text-slate-500">{{ $ep->auth_type }}</td>
-                    <td class="px-4 py-3 text-right">
+                    <td class="px-4 py-3 text-right space-x-3 whitespace-nowrap">
+                        @can('update', $ep)
+                            <span x-data="{ editing: false }" class="inline-block text-left">
+                                <button type="button" @click="editing = !editing" class="text-xs text-blue-500 hover:underline">Edit</button>
+                                <div x-show="editing" x-cloak class="mt-2 p-3 rounded-sm border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0b0f17] space-y-2 min-w-64">
+                                    <form method="POST" action="{{ route('app.endpoints.update', $ep) }}" class="space-y-2">
+                                        @csrf @method('PUT')
+                                        <div class="grid grid-cols-3 gap-2">
+                                            <select name="method" class="rounded-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#141a29] px-2 py-1 text-xs">
+                                                @foreach(['GET','POST','PUT','PATCH','DELETE'] as $m)
+                                                    <option value="{{ $m }}" @selected($ep->method === $m)>{{ $m }}</option>
+                                                @endforeach
+                                            </select>
+                                            <input type="text" name="path" value="{{ $ep->path }}" required class="col-span-2 rounded-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#141a29] px-2 py-1 text-xs font-mono">
+                                        </div>
+                                        <input type="text" name="summary" value="{{ $ep->summary }}" required class="w-full rounded-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#141a29] px-2 py-1 text-xs">
+                                        <input type="hidden" name="auth_type" value="{{ $ep->auth_type }}">
+                                        <div class="flex justify-end gap-2">
+                                            <button type="button" @click="editing = false" class="text-xs text-slate-400">Cancel</button>
+                                            <button type="submit" class="rounded-sm bg-[#2563eb] px-2.5 py-1 text-xs text-white">Save</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </span>
+                        @endcan
                         @can('delete', $ep)
                             <form method="POST" action="{{ route('app.endpoints.destroy', $ep) }}" class="inline" onsubmit="return confirm('Remove this endpoint?')">
                                 @csrf @method('DELETE')

@@ -11,7 +11,8 @@ use App\Models\IntegrationProject;
 use App\Models\IntegrationTask;
 use App\Models\Issue;
 use App\Models\Release;
-use App\Models\Workspace;
+use App\Models\TestResult;
+use App\Models\UsageRecord;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -40,7 +41,7 @@ class DashboardController extends Controller
             ->with(['project', 'assignee'])
             ->whereIn('status', ['todo', 'in_progress', 'review'])
             ->orderBy('due_date')
-            ->limit(8)
+            ->limit(6)
             ->get();
 
         $pendingReleases = Release::forWorkspace($workspace)
@@ -51,11 +52,34 @@ class DashboardController extends Controller
             ->get();
 
         $openIssuesCount = Issue::forWorkspace($workspace)->whereIn('status', ['open', 'in_progress'])->count();
+        $activeIntegrationsCount = IntegrationProject::forWorkspace($workspace)->whereIn('status', ['planning', 'active'])->count();
+
+        // Usage & Latency Analytics
+        $usageAggregate = UsageRecord::forWorkspace($workspace)
+            ->selectRaw('COALESCE(SUM(request_count), 0) as total_requests, COALESCE(SUM(error_count), 0) as total_errors, COALESCE(ROUND(AVG(avg_response_ms)), 0) as mean_ms')
+            ->first();
+
+        $totalRequests = (int) ($usageAggregate->total_requests ?? 0);
+        $totalErrors = (int) ($usageAggregate->total_errors ?? 0);
+        $meanLatencyMs = (int) ($usageAggregate->mean_ms ?? 0);
+        $errorRate = $totalRequests > 0 ? round(($totalErrors / $totalRequests) * 100, 2) : 0.0;
+
+        $usageTrend = UsageRecord::forWorkspace($workspace)
+            ->selectRaw('recorded_date, SUM(request_count) as requests, SUM(error_count) as errors')
+            ->groupBy('recorded_date')
+            ->orderBy('recorded_date')
+            ->limit(14)
+            ->get();
+
+        $testStats = TestResult::forWorkspace($workspace)
+            ->selectRaw('status, COUNT(*) as total')
+            ->groupBy('status')
+            ->pluck('total', 'status');
 
         $recentActivity = AuditLog::where('workspace_id', $workspace->id)
             ->with('user')
             ->latest('created_at')
-            ->limit(10)
+            ->limit(8)
             ->get();
 
         $search = trim((string) $request->query('q', ''));
@@ -79,6 +103,13 @@ class DashboardController extends Controller
             'openTasks',
             'pendingReleases',
             'openIssuesCount',
+            'activeIntegrationsCount',
+            'totalRequests',
+            'totalErrors',
+            'meanLatencyMs',
+            'errorRate',
+            'usageTrend',
+            'testStats',
             'recentActivity',
             'search',
             'searchResults'

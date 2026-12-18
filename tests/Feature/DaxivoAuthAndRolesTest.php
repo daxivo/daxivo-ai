@@ -80,6 +80,24 @@ class DaxivoAuthAndRolesTest extends TestCase
         $this->assertGuest();
     }
 
+    public function test_user_can_register_new_organization_and_workspace(): void
+    {
+        $this->get('/register')->assertOk()->assertSee('Create your Daxivo Console account');
+
+        $this->post('/register', [
+            'name' => 'New Founder',
+            'organization_name' => 'Acme API Systems',
+            'email' => 'founder@acme-api.test',
+            'password' => 'SecurePass123!',
+            'password_confirmation' => 'SecurePass123!',
+            'terms' => '1',
+        ])->assertRedirect('/app/dashboard');
+
+        $this->assertAuthenticated();
+        $this->assertDatabaseHas('organizations', ['name' => 'Acme API Systems']);
+        $this->assertDatabaseHas('users', ['email' => 'founder@acme-api.test']);
+    }
+
     public function test_role_permissions_are_enforced_by_policies(): void
     {
         $admin = $this->makeUser('administrator');

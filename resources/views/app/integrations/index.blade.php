@@ -87,6 +87,36 @@
             <div class="text-xs text-slate-500">
                 Tasks: {{ $proj->tasks_count }} · Members: {{ $proj->members->pluck('name')->join(', ') ?: 'None' }}
             </div>
+            <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2" x-data="{ editing: false }">
+                @can('update', $proj)
+                    <button type="button" @click="editing = !editing" class="text-xs text-blue-500 hover:underline">Edit project</button>
+                @endcan
+                @can('delete', $proj)
+                    <form method="POST" action="{{ route('app.integrations.destroy', $proj) }}" onsubmit="return confirm('Archive this integration project?')">
+                        @csrf @method('DELETE')
+                        <button type="submit" class="text-xs text-rose-500 hover:underline">Archive</button>
+                    </form>
+                @endcan
+                @can('update', $proj)
+                <form x-show="editing" x-cloak method="POST" action="{{ route('app.integrations.update', $proj) }}" class="w-full mt-3 space-y-2 border-t border-slate-200 dark:border-slate-800 pt-3">
+                    @csrf @method('PUT')
+                    <input type="text" name="name" value="{{ $proj->name }}" required class="w-full rounded-sm border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0b0f17] px-2.5 py-1.5 text-xs">
+                    <div class="grid grid-cols-2 gap-2">
+                        <select name="priority" class="rounded-sm border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0b0f17] px-2.5 py-1.5 text-xs">
+                            @foreach(['low', 'medium', 'high', 'critical'] as $p)
+                                <option value="{{ $p }}" @selected($proj->priority === $p)>{{ ucfirst($p) }}</option>
+                            @endforeach
+                        </select>
+                        <select name="status" class="rounded-sm border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0b0f17] px-2.5 py-1.5 text-xs">
+                            @foreach(['planning', 'active', 'completed', 'on_hold'] as $s)
+                                <option value="{{ $s }}" @selected($proj->status === $s)>{{ ucfirst(str_replace('_', ' ', $s)) }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <button type="submit" class="rounded-sm bg-[#2563eb] px-3 py-1.5 text-xs text-white">Save</button>
+                </form>
+                @endcan
+            </div>
         </div>
     @empty
         <div class="md:col-span-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-center text-sm text-slate-500">

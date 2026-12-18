@@ -3,9 +3,16 @@
 namespace App\Http\Controllers;
 
 use App\Models\AuditLog;
+use App\Models\Environment;
+use App\Models\Organization;
+use App\Models\Role;
+use App\Models\User;
+use App\Models\Workspace;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
@@ -50,6 +57,83 @@ class AuthController extends Controller
         AuditLog::record('auth.login', $user, null, ['email' => $user->email], $workspace?->id);
 
         return redirect()->intended(route('app.dashboard'));
+    }
+
+    public function showRegister(): View
+    {
+        return view('auth.register');
+    }
+
+    public function register(Request $request): RedirectResponse
+    {
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:120'],
+            'email' => ['required', 'email', 'max:255', 'unique:users,email'],
+            'organization_name' => ['required', 'string', 'max:150'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
+            'terms' => ['accepted'],
+        ]);
+
+        $user = DB::transaction(function () use ($data) {
+            $orgSlugBase = Str::slug($data['organization_name']) ?: 'organization';
+            $orgSlug = $orgSlugBase;
+            $i = 1;
+            while (Organization::where('slug', $orgSlug)->exists()) {
+                $orgSlug = "{$orgSlugBase}-{$i}";
+                $i++;
+            }
+
+            $org = Organization::create([
+                'name' => $data['organization_name'],
+                'slug' => $orgSlug,
+                'contact_email' => $data['email'],
+            ]);
+
+            $wsSlug = $orgSlug . '-primary';
+            $workspace = Workspace::create([
+                'organization_id' => $org->id,
+                'name' => 'Primary Workspace',
+                'slug' => $wsSlug,
+                'description' => 'Default workspace for ' . $data['organization_name'],
+                'is_demo' => false,
+            ]);
+
+            foreach ([
+                ['name' => 'Production', 'slug' => 'production', 'is_production' => true],
+                ['name' => 'Staging', 'slug' => 'staging', 'is_production' => false],
+            ] as $env) {
+                Environment::create([
+                    'workspace_id' => $workspace->id,
+                    'name' => $env['name'],
+                    'slug' => $env['slug'],
+                    'is_production' => $env['is_production'],
+                ]);
+            }
+
+            $adminRole = Role::firstOrCreate(
+                ['slug' => 'administrator'],
+                ['name' => 'Administrator', 'description' => 'Full access to users, settings, audit logs, APIs, and releases.']
+            );
+
+            $user = User::create([
+                'organization_id' => $org->id,
+                'role_id' => $adminRole->id,
+                'current_workspace_id' => $workspace->id,
+                'name' => $data['name'],
+                'email' => $data['email'],
+                'password' => Hash::make($data['password']),
+                'is_active' => true,
+            ]);
+            $user->workspaces()->attach($workspace->id);
+
+            return $user;
+        });
+
+        Auth::login($user);
+        $request->session()->regenerate();
+        AuditLog::record('auth.registered', $user, null, ['email' => $user->email], $user->current_workspace_id);
+
+        return redirect()->route('app.dashboard')->with('status', 'Workspace created. Welcome to Daxivo Console.');
     }
 
     public function logout(Request $request): RedirectResponse
