@@ -5,10 +5,14 @@
 
 @section('content')
 <!-- Hero -->
-<section class="border-b border-border bg-bg py-20 lg:py-28">
-    <div class="mx-auto w-full max-w-shell px-margin grid grid-cols-1 gap-12 lg:grid-cols-12 items-center">
-        <div class="lg:col-span-7 space-y-6">
-            <p class="text-xs tracking-label text-link case-label">AI-Powered API Governance · Daxivo Console</p>
+<section class="relative overflow-hidden border-b border-border bg-bg py-20 lg:py-28">
+    <div class="pointer-events-none absolute inset-0 daxivo-tech-grid opacity-25" aria-hidden="true"></div>
+    <div class="relative mx-auto w-full max-w-shell px-margin grid grid-cols-1 gap-12 lg:grid-cols-12 items-center">
+        <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2 border border-border-strong bg-surface px-3 py-1.5 text-xs tracking-label text-link case-label">
+                <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456Z"/></svg>
+                <span>AI-Powered API Governance · Daxivo Console</span>
+            </div>
             <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-heading tracking-heading text-text leading-tight">
                 Every API, documented and accounted for.
             </h1>
@@ -18,43 +22,91 @@
             <div class="flex flex-wrap gap-4 pt-2">
                 <a href="{{ route('contact') }}" class="inline-flex items-center gap-3 bg-accent px-6 py-3.5 text-base font-medium text-on-accent hover:bg-accent-hover transition-quiet">
                     <span>Request a demo</span>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15 M13 6l6 6-6 6"/></svg>
+                    <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
                 </a>
                 <a href="{{ route('platform') }}" class="inline-flex items-center gap-3 border border-border-strong bg-surface px-6 py-3.5 text-base font-medium text-text hover:border-link transition-quiet">
                     <span>Explore Daxivo Console</span>
                 </a>
             </div>
         </div>
-        <div class="lg:col-span-5">
-            <div class="border border-border bg-surface p-6 space-y-5">
+
+        <div class="lg:col-span-6">
+            <div class="border border-border bg-surface p-6 space-y-5 shadow-lg">
                 <div class="flex items-center justify-between border-b border-border pb-3">
-                    <span class="text-xs tracking-label text-text-faint case-label">Daxivo Console · AI Workspace</span>
-                    <span class="text-xs text-link">5 Roles · Policy Enforced</span>
+                    <span class="text-xs tracking-label text-text-faint case-label">Daxivo Console · Governance Flow</span>
+                    <span class="inline-flex items-center gap-1.5 text-xs text-link">
+                        <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>5 Roles · Policy Enforced</span>
+                    </span>
                 </div>
-                <!-- Lottie Animation -->
-                <div class="border border-border bg-bg p-4 flex items-center justify-between gap-4">
-                    <div data-lottie class="w-36 h-24 shrink-0" aria-hidden="true"></div>
-                    <div class="space-y-1 text-xs">
-                        <div class="font-strong text-text">AI-Powered Governance</div>
-                        <p class="text-text-muted">Structured specs, release checklists, and audit accountability.</p>
-                    </div>
+
+                <!-- Custom SVG Generated Animation: AI API Governance Pipeline -->
+                <div class="border border-border bg-bg p-4">
+                    <svg viewBox="0 0 560 150" class="w-full h-auto" role="img" aria-label="Animated API governance pipeline from Inventory to Release Approval">
+                        <!-- Flowing connector lines -->
+                        <line x1="108" y1="68" x2="188" y2="68" stroke="currentColor" stroke-opacity="0.25" stroke-width="2" />
+                        <line x1="108" y1="68" x2="188" y2="68" stroke="#3b82f6" stroke-width="2" class="svg-flow-line" />
+
+                        <line x1="268" y1="68" x2="348" y2="68" stroke="currentColor" stroke-opacity="0.25" stroke-width="2" />
+                        <line x1="268" y1="68" x2="348" y2="68" stroke="#3b82f6" stroke-width="2" class="svg-flow-line" />
+
+                        <line x1="428" y1="68" x2="462" y2="68" stroke="currentColor" stroke-opacity="0.25" stroke-width="2" />
+                        <line x1="428" y1="68" x2="462" y2="68" stroke="#10b981" stroke-width="2" class="svg-flow-line" />
+
+                        <!-- Node 1: Inventory -->
+                        <g class="svg-float-slow">
+                            <rect x="16" y="34" width="92" height="68" rx="4" fill="var(--dax-surface)" stroke="var(--dax-border-strong)" stroke-width="1.5" />
+                            <circle cx="62" cy="56" r="10" fill="none" stroke="#3b82f6" stroke-width="1.5" class="svg-pulse-ring" />
+                            <circle cx="62" cy="56" r="4" fill="#3b82f6" />
+                            <text x="62" y="86" text-anchor="middle" fill="var(--dax-text)" font-size="11" font-weight="600">API Record</text>
+                        </g>
+
+                        <!-- Node 2: AI Spec & Docs -->
+                        <g>
+                            <rect x="188" y="34" width="92" height="68" rx="4" fill="var(--dax-surface)" stroke="#3b82f6" stroke-width="1.5" />
+                            <circle cx="234" cy="56" r="10" fill="none" stroke="#60a5fa" stroke-width="1.5" class="svg-pulse-ring" />
+                            <circle cx="234" cy="56" r="4" fill="#60a5fa" />
+                            <text x="234" y="86" text-anchor="middle" fill="var(--dax-text)" font-size="11" font-weight="600">AI Specs</text>
+                        </g>
+
+                        <!-- Node 3: Tests & Audit -->
+                        <g class="svg-float-slow">
+                            <rect x="348" y="34" width="92" height="68" rx="4" fill="var(--dax-surface)" stroke="var(--dax-border-strong)" stroke-width="1.5" />
+                            <circle cx="394" cy="56" r="10" fill="none" stroke="#3b82f6" stroke-width="1.5" class="svg-pulse-ring" />
+                            <circle cx="394" cy="56" r="4" fill="#3b82f6" />
+                            <text x="394" y="86" text-anchor="middle" fill="var(--dax-text)" font-size="11" font-weight="600">Test Log</text>
+                        </g>
+
+                        <!-- Node 4: Release Approved -->
+                        <g>
+                            <rect x="462" y="34" width="84" height="68" rx="4" fill="var(--dax-surface)" stroke="#10b981" stroke-width="1.5" />
+                            <circle cx="504" cy="56" r="10" fill="none" stroke="#10b981" stroke-width="1.5" class="svg-pulse-ring" />
+                            <path d="M499 56 l3.5 3.5 6-7" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            <text x="504" y="86" text-anchor="middle" fill="var(--dax-text)" font-size="11" font-weight="600">Approved</text>
+                        </g>
+
+                        <text x="16" y="132" fill="var(--dax-text-faint)" font-size="10">1. Register</text>
+                        <text x="188" y="132" fill="var(--dax-text-faint)" font-size="10">2. Document</text>
+                        <text x="348" y="132" fill="var(--dax-text-faint)" font-size="10">3. Verify</text>
+                        <text x="462" y="132" fill="#10b981" font-size="10">4. Release</text>
+                    </svg>
                 </div>
-                <div class="grid grid-cols-2 gap-4 text-sm">
-                    <div class="border border-border bg-bg p-4">
-                        <div class="text-xs text-text-muted">API Portfolio</div>
-                        <div class="mt-1.5 font-strong">Owner, Category, Status</div>
+
+                <!-- Lottie & Workspace Snapshot -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                    <div class="border border-border bg-bg p-4 flex items-center gap-3">
+                        <div data-lottie class="w-16 h-12 shrink-0" aria-hidden="true"></div>
+                        <div>
+                            <div class="font-strong">AI-Assisted Docs</div>
+                            <div class="text-xs text-text-muted">Specs, versions &amp; notes</div>
+                        </div>
                     </div>
-                    <div class="border border-border bg-bg p-4">
-                        <div class="text-xs text-text-muted">Endpoints</div>
-                        <div class="mt-1.5 font-strong">Method, Path, Specs</div>
-                    </div>
-                    <div class="border border-border bg-bg p-4">
-                        <div class="text-xs text-text-muted">Versions</div>
-                        <div class="mt-1.5 font-strong">History &amp; Deprecation</div>
-                    </div>
-                    <div class="border border-border bg-bg p-4">
-                        <div class="text-xs text-text-muted">Releases</div>
-                        <div class="mt-1.5 font-strong">Checklist &amp; Approval</div>
+                    <div class="border border-border bg-bg p-4 flex items-center gap-3">
+                        <svg class="h-8 w-8 text-link shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg>
+                        <div>
+                            <div class="font-strong">Encrypted Secrets</div>
+                            <div class="text-xs text-text-muted">Masked &amp; policy-scoped</div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -65,7 +117,7 @@
 <!-- Label Strip -->
 <section class="border-b border-border bg-bg-subtle py-5">
     <div class="mx-auto w-full max-w-shell px-margin flex flex-wrap items-center justify-between gap-4 text-xs tracking-label text-text-muted case-label">
-        <span>AI-powered documentation</span>
+        <span class="inline-flex items-center gap-2"><svg class="h-4 w-4 text-link" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09Z"/></svg> AI-powered documentation</span>
         <span>Daxivo Console</span>
         <span>Version governance</span>
         <span>Test records</span>
@@ -92,7 +144,7 @@
     </div>
 </section>
 
-<!-- Platform Block & Six Product Tabs (Vue.js) -->
+<!-- Platform Block & Six Product Tabs (Vue.js + Unsplash + Heroicons) -->
 <section class="border-b border-border bg-bg-subtle py-20" id="products">
     <div id="daxivo-home-tabs" class="mx-auto w-full max-w-shell px-margin space-y-10">
         <div class="max-w-2xl space-y-3">
@@ -102,12 +154,54 @@
 
         @php
             $tabs = [
-                'api-portfolio' => ['label' => 'API Portfolio', 'headline' => 'Eliminate shadow APIs across teams', 'desc' => 'Give product and engineering leaders a central inventory with business owner, category, base URL reference, and lifecycle status.', 'route' => route('products.show', 'api-portfolio')],
-                'endpoint-documentation' => ['label' => 'Endpoint Documentation', 'headline' => 'Faster partner & developer onboarding', 'desc' => 'Document method, path, parameters, responses, authentication requirements, and specification files in Daxivo Console.', 'route' => route('products.show', 'endpoint-documentation')],
-                'versions' => ['label' => 'Versions', 'headline' => 'Zero-surprise version transitions', 'desc' => 'Track version history, AI-assisted release notes, compatibility guidance, and deprecation timelines.', 'route' => route('products.show', 'versions')],
-                'integrations' => ['label' => 'Integrations', 'headline' => 'Deliver partner integrations on schedule', 'desc' => 'Manage integration objectives, participating APIs, assigned owners, priority, target dates, and tasks.', 'route' => route('products.show', 'integrations')],
-                'testing-releases' => ['label' => 'Testing & Releases', 'headline' => 'Audit-ready release accountability', 'desc' => 'Record test cases, user-entered results, issues, readiness checklists, and reviewer sign-offs.', 'route' => route('products.show', 'testing-releases')],
-                'reports' => ['label' => 'Reports', 'headline' => 'Executive visibility from your records', 'desc' => 'Review portfolio counts, status splits, and uploaded or manually entered usage, response times, and error trends.', 'route' => route('products.show', 'reports')],
+                'api-portfolio' => [
+                    'label' => 'API Portfolio',
+                    'headline' => 'Eliminate shadow APIs across teams',
+                    'desc' => 'Give product and engineering leaders a central inventory with business owner, category, base URL reference, and lifecycle status.',
+                    'route' => route('products.show', 'api-portfolio'),
+                    'image' => 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80',
+                    'icon' => 'M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375',
+                ],
+                'endpoint-documentation' => [
+                    'label' => 'Endpoint Documentation',
+                    'headline' => 'Faster partner & developer onboarding',
+                    'desc' => 'Document method, path, parameters, responses, authentication requirements, and specification files in Daxivo Console.',
+                    'route' => route('products.show', 'endpoint-documentation'),
+                    'image' => 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80',
+                    'icon' => 'M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5',
+                ],
+                'versions' => [
+                    'label' => 'Versions',
+                    'headline' => 'Zero-surprise version transitions',
+                    'desc' => 'Track version history, AI-assisted release notes, compatibility guidance, and deprecation timelines.',
+                    'route' => route('products.show', 'versions'),
+                    'image' => 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80',
+                    'icon' => 'M7.5 21 3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5',
+                ],
+                'integrations' => [
+                    'label' => 'Integrations',
+                    'headline' => 'Deliver partner integrations on schedule',
+                    'desc' => 'Manage integration objectives, participating APIs, assigned owners, priority, target dates, and tasks.',
+                    'route' => route('products.show', 'integrations'),
+                    'image' => 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80',
+                    'icon' => 'M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244',
+                ],
+                'testing-releases' => [
+                    'label' => 'Testing & Releases',
+                    'headline' => 'Audit-ready release accountability',
+                    'desc' => 'Record test cases, user-entered results, issues, readiness checklists, and reviewer sign-offs.',
+                    'route' => route('products.show', 'testing-releases'),
+                    'image' => 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80',
+                    'icon' => 'M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z',
+                ],
+                'reports' => [
+                    'label' => 'Reports',
+                    'headline' => 'Executive visibility from your records',
+                    'desc' => 'Review portfolio counts, status splits, and uploaded or manually entered usage, response times, and error trends.',
+                    'route' => route('products.show', 'reports'),
+                    'image' => 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80',
+                    'icon' => 'M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z',
+                ],
             ];
         @endphp
 
@@ -117,8 +211,9 @@
                         @click="activeProductTab = '{{ $key }}'"
                         :aria-selected="activeProductTab === '{{ $key }}'"
                         :class="activeProductTab === '{{ $key }}' ? 'bg-accent text-on-accent border-accent' : 'bg-surface text-text border-border hover:border-link'"
-                        class="px-4 py-2 text-sm font-medium border transition-quiet">
-                    {{ $tab['label'] }}
+                        class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium border transition-quiet">
+                    <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $tab['icon'] }}"/></svg>
+                    <span>{{ $tab['label'] }}</span>
                 </button>
             @endforeach
         </div>
@@ -126,6 +221,9 @@
         @foreach($tabs as $key => $tab)
             <div v-show="activeProductTab === '{{ $key }}'" v-cloak class="border border-border bg-surface p-8 grid gap-8 lg:grid-cols-2 items-center">
                 <div class="space-y-4">
+                    <div class="inline-flex h-10 w-10 items-center justify-center border border-border bg-bg text-link">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $tab['icon'] }}"/></svg>
+                    </div>
                     <h3 class="font-display text-2xl font-heading">{{ $tab['headline'] }}</h3>
                     <p class="text-base text-text-muted leading-relaxed">{{ $tab['desc'] }}</p>
                     <a href="{{ $tab['route'] }}" class="inline-flex items-center gap-2 text-sm font-medium text-link hover:underline">
@@ -133,7 +231,7 @@
                     </a>
                 </div>
                 <div class="border border-border bg-bg overflow-hidden">
-                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80" alt="Daxivo Console {{ $tab['label'] }} analytics view" loading="lazy" class="w-full h-44 object-cover bg-plate">
+                    <img src="{{ $tab['image'] }}" alt="Daxivo Console {{ $tab['label'] }} preview" loading="lazy" class="w-full h-52 object-cover bg-plate">
                     <div class="p-4 text-xs text-text-muted flex items-center justify-between">
                         <span class="case-label text-text-faint">{{ $tab['label'] }}</span>
                         <span>Daxivo Console · Workspace Scoped</span>
@@ -153,15 +251,18 @@
             <p class="text-lg text-text-muted leading-relaxed">Reduce operational risk before every release. Record API changes, verify test evidence, and log reviewer approval in Daxivo Console.</p>
         </div>
         <div class="lg:col-span-7 grid gap-4 sm:grid-cols-3 text-sm">
-            <div class="border border-border bg-surface p-6 space-y-2">
+            <div class="border border-border bg-surface p-6 space-y-3">
+                <svg class="h-6 w-6 text-link" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/></svg>
                 <div class="text-xs text-text-faint case-label">1. Record</div>
                 <p class="font-strong">Document endpoints, specs, and AI-assisted version notes.</p>
             </div>
-            <div class="border border-border bg-surface p-6 space-y-2">
+            <div class="border border-border bg-surface p-6 space-y-3">
+                <svg class="h-6 w-6 text-link" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z"/></svg>
                 <div class="text-xs text-text-faint case-label">2. Review</div>
                 <p class="font-strong">A Reviewer checks test results and readiness checklists.</p>
             </div>
-            <div class="border border-border bg-surface p-6 space-y-2">
+            <div class="border border-border bg-surface p-6 space-y-3">
+                <svg class="h-6 w-6 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 0 1-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 0 0 6.16-12.12A14.98 14.98 0 0 0 9.631 8.41m5.96 5.96a14.926 14.926 0 0 1-5.841 2.58m-.119-8.54a6 6 0 0 0-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 0 0-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 0 1-2.448-2.448 14.9 14.9 0 0 1 .06-.312m-2.24 2.39a4.493 4.493 0 0 0-1.757 4.306 4.493 4.493 0 0 0 4.306-1.758M16.5 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z"/></svg>
                 <div class="text-xs text-text-faint case-label">3. Release</div>
                 <p class="font-strong">The approval decision is recorded in the audit log.</p>
             </div>
@@ -177,26 +278,30 @@
                 <p class="text-xs tracking-label text-link case-label">Testimonials &amp; Reviews</p>
                 <h2 class="font-display text-3xl font-heading tracking-heading">Why product and engineering teams choose Daxivo.</h2>
             </div>
-            <div class="border border-border bg-surface px-4 py-2.5 text-sm">
+            <div class="border border-border bg-surface px-4 py-2.5 text-sm inline-flex items-center gap-2">
+                <svg class="h-4 w-4 text-amber-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"/></svg>
                 <span class="font-strong text-text">4.9 / 5</span>
-                <span class="text-text-muted ml-2">Average team governance rating</span>
+                <span class="text-text-muted">Average team governance rating</span>
             </div>
         </div>
 
         <div class="grid gap-6 md:grid-cols-3">
             @foreach([
-                ['quote' => 'Moving our API inventory and release checklists into Daxivo Console cut partner integration onboarding from three weeks to four days.', 'author' => 'Nadia Perera', 'role' => 'VP of Engineering, FinPay Lanka', 'rating' => '5.0 / 5 · Governance'],
-                ['quote' => 'Our reviewers finally have one place to verify endpoint specs, test results, and deprecation notes before signing off on a release.', 'author' => 'Daniel Brooks', 'role' => 'Platform Architect, Northstar Logistics', 'rating' => '5.0 / 5 · Release Workflow'],
-                ['quote' => 'Daxivo gives our business stakeholders clear visibility into which APIs are active, deprecated, or awaiting integration without digging through Git.', 'author' => 'Priya Nair', 'role' => 'Director of Product, CloudLedger SaaS', 'rating' => '4.8 / 5 · Portfolio Visibility'],
+                ['quote' => 'Moving our API inventory and release checklists into Daxivo Console cut partner integration onboarding from three weeks to four days.', 'author' => 'Nadia Perera', 'role' => 'VP of Engineering, FinPay Lanka', 'rating' => '5.0 / 5 · Governance', 'initials' => 'NP'],
+                ['quote' => 'Our reviewers finally have one place to verify endpoint specs, test results, and deprecation notes before signing off on a release.', 'author' => 'Daniel Brooks', 'role' => 'Platform Architect, Northstar Logistics', 'rating' => '5.0 / 5 · Release Workflow', 'initials' => 'DB'],
+                ['quote' => 'Daxivo gives our business stakeholders clear visibility into which APIs are active, deprecated, or awaiting integration without digging through Git.', 'author' => 'Priya Nair', 'role' => 'Director of Product, CloudLedger SaaS', 'rating' => '4.8 / 5 · Portfolio Visibility', 'initials' => 'PN'],
             ] as $item)
                 <div class="border border-border bg-surface p-6 flex flex-col justify-between space-y-6">
                     <div class="space-y-3">
                         <div class="text-xs font-medium text-link case-label">{{ $item['rating'] }}</div>
                         <p class="text-sm text-text leading-relaxed">"{{ $item['quote'] }}"</p>
                     </div>
-                    <div class="border-t border-border pt-4 text-xs">
-                        <div class="font-strong text-text">{{ $item['author'] }}</div>
-                        <div class="text-text-muted">{{ $item['role'] }}</div>
+                    <div class="border-t border-border pt-4 flex items-center gap-3 text-xs">
+                        <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-accent text-on-accent font-semibold">{{ $item['initials'] }}</span>
+                        <div>
+                            <div class="font-strong text-text">{{ $item['author'] }}</div>
+                            <div class="text-text-muted">{{ $item['role'] }}</div>
+                        </div>
                     </div>
                 </div>
             @endforeach
@@ -283,7 +388,7 @@
         </div>
         <a href="{{ route('contact') }}" class="inline-flex items-center gap-3 self-start bg-accent px-6 py-3.5 text-base font-medium text-on-accent hover:bg-accent-hover transition-quiet">
             <span>Request a demo</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15 M13 6l6 6-6 6"/></svg>
+            <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
         </a>
     </div>
 </section>

@@ -133,3 +133,51 @@
 body {
     overflow-x: clip;
 }
+
+/* SVG Generated Animations */
+@keyframes daxivo-dash-flow {
+    to {
+        stroke-dashoffset: -24;
+    }
+}
+
+@keyframes daxivo-pulse-ring {
+    0%, 100% {
+        transform: scale(0.95);
+        opacity: 0.45;
+    }
+    50% {
+        transform: scale(1.12);
+        opacity: 0.9;
+    }
+}
+
+@keyframes daxivo-float-slow {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+.svg-flow-line {
+    stroke-dasharray: 6 6;
+    animation: daxivo-dash-flow 1.4s linear infinite;
+}
+
+.svg-pulse-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: daxivo-pulse-ring 2.6s ease-in-out infinite;
+}
+
+.svg-float-slow {
+    animation: daxivo-float-slow 4s ease-in-out infinite;
+}
+
+.daxivo-tech-grid {
+    background-image: linear-gradient(to right, var(--dax-border) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--dax-border) 1px, transparent 1px);
+    background-size: 48px 48px;
+}
