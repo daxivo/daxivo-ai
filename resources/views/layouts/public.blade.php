@@ -295,9 +295,28 @@
 
 <!-- Footer -->
 <footer class="bg-ink text-on-ink border-t border-ink-line">
+    <!-- Pre-Footer Conversion & Trust Strip -->
+    <div class="border-b border-ink-line">
+        <div class="mx-auto w-full max-w-shell px-margin py-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+            <div class="space-y-1">
+                <p class="font-display text-lg font-heading text-on-ink">Ready to govern your API portfolio with confidence?</p>
+                <p class="text-sm text-on-ink-muted">Centralize inventories, AI-assisted documentation, and release approvals in Daxivo Console.</p>
+            </div>
+            <div class="flex flex-wrap gap-3 shrink-0">
+                <a href="{{ route('contact') }}" class="inline-flex items-center gap-2 bg-accent px-5 py-2.5 text-sm font-medium text-on-accent hover:bg-accent-hover transition-quiet">
+                    <span>Request a demo</span>
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+                </a>
+                <a href="{{ route('login') }}" class="inline-flex items-center gap-2 border border-ink-line px-5 py-2.5 text-sm font-medium text-on-ink hover:border-link transition-quiet">
+                    <span>Open Daxivo Console</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
     <div class="mx-auto w-full max-w-shell px-margin py-16">
         <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
-            <div class="lg:col-span-4 space-y-4">
+            <div class="lg:col-span-4 space-y-5">
                 <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5">
                     <svg width="22" height="22" viewBox="0 0 7 7" class="shrink-0" aria-hidden="true">
                         <rect x="0" y="0" width="3" height="3" class="fill-accent"></rect>
@@ -307,73 +326,86 @@
                     </svg>
                     <span class="font-display font-wordmark text-lg">Daxivo</span>
                 </a>
-                <p class="text-sm text-on-ink-muted leading-relaxed">
+                <p class="text-sm text-on-ink-muted leading-relaxed max-w-sm">
+                    The AI-powered API governance platform for engineering and product teams that treat APIs as core business infrastructure.
+                </p>
+                <div class="flex flex-wrap gap-2 text-xs text-on-ink-muted">
+                    <span class="border border-ink-line px-2.5 py-1">Encrypted Configs</span>
+                    <span class="border border-ink-line px-2.5 py-1">5-Role Policy Gate</span>
+                    <span class="border border-ink-line px-2.5 py-1">Audit Trail</span>
+                </div>
+                <p class="text-xs text-on-ink-muted leading-relaxed pt-1">
                     Daxivo Analytics Solutions (Pvt) Ltd<br>
-                    No. 33, Station Road, Matara, 81000<br>
-                    Sri Lanka
+                    No. 33, Station Road, Matara, 81000, Sri Lanka
                 </p>
             </div>
 
             <nav aria-label="Footer" class="lg:col-span-8 grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-5">
                 <div class="flex flex-col gap-3">
-                    <a href="{{ route('platform') }}" class="text-sm font-wordmark hover:text-link">Platform</a>
+                    <a href="{{ route('platform') }}" class="text-sm font-wordmark text-on-ink hover:text-link">Platform</a>
                     <ul class="flex flex-col gap-2.5 text-sm text-on-ink-muted">
-                        <li><a href="{{ route('platform') }}" class="hover:text-on-ink">Overview</a></li>
-                        <li><a href="{{ route('security') }}" class="hover:text-on-ink">Security &amp; Governance</a></li>
-                        <li><a href="{{ route('plans') }}" class="hover:text-on-ink">Plans</a></li>
-                        <li><a href="{{ route('login') }}" class="hover:text-on-ink">Sign in</a></li>
+                        <li><a href="{{ route('platform') }}" class="hover:text-on-ink transition-quiet">Daxivo Console</a></li>
+                        <li><a href="{{ route('security') }}" class="hover:text-on-ink transition-quiet">Security &amp; Governance</a></li>
+                        <li><a href="{{ route('plans') }}" class="hover:text-on-ink transition-quiet">Plans &amp; Pricing</a></li>
+                        <li><a href="{{ route('login') }}" class="hover:text-on-ink transition-quiet">Sign in</a></li>
                     </ul>
                 </div>
                 <div class="flex flex-col gap-3">
-                    <a href="{{ route('products.show', 'api-portfolio') }}" class="text-sm font-wordmark hover:text-link">Products</a>
+                    <a href="{{ route('products.show', 'api-portfolio') }}" class="text-sm font-wordmark text-on-ink hover:text-link">Products</a>
                     <ul class="flex flex-col gap-2.5 text-sm text-on-ink-muted">
-                        <li><a href="{{ route('products.show', 'api-portfolio') }}" class="hover:text-on-ink">API Portfolio</a></li>
-                        <li><a href="{{ route('products.show', 'endpoint-documentation') }}" class="hover:text-on-ink">Endpoint Documentation</a></li>
-                        <li><a href="{{ route('products.show', 'versions') }}" class="hover:text-on-ink">Versions</a></li>
-                        <li><a href="{{ route('products.show', 'integrations') }}" class="hover:text-on-ink">Integrations</a></li>
-                        <li><a href="{{ route('products.show', 'testing-releases') }}" class="hover:text-on-ink">Testing &amp; Releases</a></li>
-                        <li><a href="{{ route('products.show', 'reports') }}" class="hover:text-on-ink">Reports</a></li>
+                        <li><a href="{{ route('products.show', 'api-portfolio') }}" class="hover:text-on-ink transition-quiet">API Portfolio</a></li>
+                        <li><a href="{{ route('products.show', 'endpoint-documentation') }}" class="hover:text-on-ink transition-quiet">Endpoint Docs</a></li>
+                        <li><a href="{{ route('products.show', 'versions') }}" class="hover:text-on-ink transition-quiet">Version History</a></li>
+                        <li><a href="{{ route('products.show', 'integrations') }}" class="hover:text-on-ink transition-quiet">Integrations</a></li>
+                        <li><a href="{{ route('products.show', 'testing-releases') }}" class="hover:text-on-ink transition-quiet">Testing &amp; Releases</a></li>
+                        <li><a href="{{ route('products.show', 'reports') }}" class="hover:text-on-ink transition-quiet">Usage &amp; Reports</a></li>
                     </ul>
                 </div>
                 <div class="flex flex-col gap-3">
-                    <a href="{{ route('use-cases.show', 'api-developers') }}" class="text-sm font-wordmark hover:text-link">Use Cases</a>
+                    <a href="{{ route('use-cases.show', 'api-developers') }}" class="text-sm font-wordmark text-on-ink hover:text-link">Solutions</a>
                     <ul class="flex flex-col gap-2.5 text-sm text-on-ink-muted">
-                        <li><a href="{{ route('use-cases.show', 'api-developers') }}" class="hover:text-on-ink">API Developers</a></li>
-                        <li><a href="{{ route('use-cases.show', 'integration-engineers') }}" class="hover:text-on-ink">Integration Engineers</a></li>
-                        <li><a href="{{ route('use-cases.show', 'platform-teams') }}" class="hover:text-on-ink">Platform Teams</a></li>
-                        <li><a href="{{ route('use-cases.show', 'saas-companies') }}" class="hover:text-on-ink">SaaS Companies</a></li>
+                        <li><a href="{{ route('use-cases.show', 'api-developers') }}" class="hover:text-on-ink transition-quiet">API Developers</a></li>
+                        <li><a href="{{ route('use-cases.show', 'integration-engineers') }}" class="hover:text-on-ink transition-quiet">Integration Teams</a></li>
+                        <li><a href="{{ route('use-cases.show', 'platform-teams') }}" class="hover:text-on-ink transition-quiet">Platform Teams</a></li>
+                        <li><a href="{{ route('use-cases.show', 'saas-companies') }}" class="hover:text-on-ink transition-quiet">SaaS Companies</a></li>
                     </ul>
                 </div>
                 <div class="flex flex-col gap-3">
-                    <a href="{{ route('documentation') }}" class="text-sm font-wordmark hover:text-link">Resources</a>
+                    <a href="{{ route('documentation') }}" class="text-sm font-wordmark text-on-ink hover:text-link">Resources</a>
                     <ul class="flex flex-col gap-2.5 text-sm text-on-ink-muted">
-                        <li><a href="{{ route('documentation') }}" class="hover:text-on-ink">Documentation</a></li>
-                        <li><a href="{{ route('blog') }}" class="hover:text-on-ink">Blog</a></li>
-                        <li><a href="{{ route('technology-showcase') }}" class="hover:text-on-ink">Technology Showcase</a></li>
-                        <li><a href="{{ route('faqs') }}" class="hover:text-on-ink">FAQs</a></li>
-                        <li><a href="{{ route('nim-demo') }}" class="hover:text-on-ink">NIM Demo</a></li>
+                        <li><a href="{{ route('documentation') }}" class="hover:text-on-ink transition-quiet">Documentation</a></li>
+                        <li><a href="{{ route('blog') }}" class="hover:text-on-ink transition-quiet">Insights &amp; Blog</a></li>
+                        <li><a href="{{ route('technology-showcase') }}" class="hover:text-on-ink transition-quiet">Tech Showcase</a></li>
+                        <li><a href="{{ route('faqs') }}" class="hover:text-on-ink transition-quiet">FAQs</a></li>
+                        <li><a href="{{ route('nim-demo') }}" class="hover:text-on-ink transition-quiet">NIM Explorer</a></li>
                     </ul>
                 </div>
                 <div class="flex flex-col gap-3">
-                    <a href="{{ route('about') }}" class="text-sm font-wordmark hover:text-link">Company</a>
+                    <a href="{{ route('about') }}" class="text-sm font-wordmark text-on-ink hover:text-link">Company</a>
                     <ul class="flex flex-col gap-2.5 text-sm text-on-ink-muted">
-                        <li><a href="{{ route('about') }}" class="hover:text-on-ink">About</a></li>
-                        <li><a href="{{ route('careers') }}" class="hover:text-on-ink">Careers</a></li>
-                        <li><a href="{{ route('contact') }}" class="hover:text-on-ink">Contact</a></li>
-                        <li><a href="{{ route('legal.show', 'privacy') }}" class="hover:text-on-ink">Legal</a></li>
+                        <li><a href="{{ route('about') }}" class="hover:text-on-ink transition-quiet">About Daxivo</a></li>
+                        <li><a href="{{ route('careers') }}" class="hover:text-on-ink transition-quiet">Careers</a></li>
+                        <li><a href="{{ route('contact') }}" class="hover:text-on-ink transition-quiet">Request a demo</a></li>
+                        <li><a href="{{ route('legal.show', 'privacy') }}" class="hover:text-on-ink transition-quiet">Privacy &amp; Legal</a></li>
                     </ul>
                 </div>
             </nav>
         </div>
     </div>
     <div class="border-t border-ink-line">
-        <div class="mx-auto w-full max-w-shell px-margin flex flex-col gap-4 py-6 text-sm text-on-ink-muted lg:flex-row lg:items-center lg:justify-between">
-            <span>&copy; {{ date('Y') }} Daxivo Analytics Solutions (Pvt) Ltd</span>
+        <div class="mx-auto w-full max-w-shell px-margin flex flex-col gap-4 py-6 text-xs text-on-ink-muted lg:flex-row lg:items-center lg:justify-between">
+            <div class="flex flex-wrap items-center gap-4">
+                <span>&copy; {{ date('Y') }} Daxivo Analytics Solutions (Pvt) Ltd</span>
+                <span class="inline-flex items-center gap-1.5 text-emerald-400">
+                    <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+                    <span>Daxivo Console · Policy-Enforced Governance</span>
+                </span>
+            </div>
             <nav aria-label="Legal links" class="flex flex-wrap gap-x-6 gap-y-2">
-                <a href="{{ route('legal.show', 'privacy') }}" class="hover:text-on-ink">Privacy</a>
-                <a href="{{ route('legal.show', 'terms') }}" class="hover:text-on-ink">Terms</a>
-                <a href="{{ route('legal.show', 'cookies') }}" class="hover:text-on-ink">Cookies</a>
-                <a href="{{ route('legal.show', 'accessibility') }}" class="hover:text-on-ink">Accessibility</a>
+                <a href="{{ route('legal.show', 'privacy') }}" class="hover:text-on-ink transition-quiet">Privacy</a>
+                <a href="{{ route('legal.show', 'terms') }}" class="hover:text-on-ink transition-quiet">Terms</a>
+                <a href="{{ route('legal.show', 'cookies') }}" class="hover:text-on-ink transition-quiet">Cookies</a>
+                <a href="{{ route('legal.show', 'accessibility') }}" class="hover:text-on-ink transition-quiet">Accessibility</a>
             </nav>
         </div>
     </div>

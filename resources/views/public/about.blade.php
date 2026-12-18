@@ -10,6 +10,10 @@
             <p class="text-xs tracking-label text-link case-label">About Daxivo</p>
             <h1 class="font-display text-4xl sm:text-5xl font-heading tracking-heading">A structured record for every API your business builds or integrates.</h1>
             <p class="text-lg text-text-muted leading-relaxed">Daxivo (Daxivo Analytics Solutions) was founded on 29 May 2023 by Aaradhya Senthilnathan to help engineering and product organizations govern APIs with clarity.</p>
+            <div class="flex flex-wrap gap-4 pt-2">
+                <a href="{{ route('contact') }}" class="inline-flex items-center gap-2 bg-accent px-6 py-3 text-base font-medium text-on-accent hover:bg-accent-hover transition-quiet">Request a demo</a>
+                <a href="{{ route('platform') }}" class="inline-flex items-center gap-2 border border-border-strong bg-surface px-6 py-3 text-base font-medium text-text hover:border-link transition-quiet">Explore Daxivo Console</a>
+            </div>
         </div>
         <div class="lg:col-span-5">
             <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80" alt="Modern engineering workspace" loading="lazy" class="w-full h-64 object-cover border border-border bg-plate">

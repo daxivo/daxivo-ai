@@ -274,6 +274,50 @@
     </div>
 </section>
 
+<!-- Why Daxivo Comparison -->
+<section class="border-b border-border bg-bg-subtle py-20">
+    <div class="mx-auto w-full max-w-shell px-margin space-y-8">
+        <div class="max-w-2xl space-y-2">
+            <p class="text-xs tracking-label text-link case-label">Why Daxivo Console</p>
+            <h2 class="font-display text-3xl font-heading tracking-heading">Built for teams that treat APIs as core business infrastructure.</h2>
+            <p class="text-sm text-text-muted">Replace fragmented trackers with a single AI-powered governance record.</p>
+        </div>
+        <div class="overflow-x-auto border border-border bg-surface">
+            <table class="min-w-full text-sm text-left">
+                <thead class="border-b border-border bg-bg">
+                    <tr>
+                        <th class="px-5 py-3.5 font-strong">Governance Pillar</th>
+                        <th class="px-5 py-3.5 text-text-muted">Spreadsheets &amp; Scattered Wikis</th>
+                        <th class="px-5 py-3.5 text-link font-strong">Daxivo Console (AI-Powered)</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-border">
+                    <tr>
+                        <td class="px-5 py-3.5 font-strong">API Inventory &amp; Ownership</td>
+                        <td class="px-5 py-3.5 text-text-muted">Outdated sheets and undocumented shadow APIs</td>
+                        <td class="px-5 py-3.5">Workspace-scoped catalog with owner, category, and lifecycle status</td>
+                    </tr>
+                    <tr>
+                        <td class="px-5 py-3.5 font-strong">Endpoint &amp; Spec Docs</td>
+                        <td class="px-5 py-3.5 text-text-muted">Static wiki pages that drift from code</td>
+                        <td class="px-5 py-3.5">Structured endpoints, parameters, examples, and private spec files</td>
+                    </tr>
+                    <tr>
+                        <td class="px-5 py-3.5 font-strong">Credentials &amp; Auth</td>
+                        <td class="px-5 py-3.5 text-text-muted">Tokens pasted in chat or shared documents</td>
+                        <td class="px-5 py-3.5">Encrypted auth configs and vault references, masked in UI</td>
+                    </tr>
+                    <tr>
+                        <td class="px-5 py-3.5 font-strong">Release Sign-Off</td>
+                        <td class="px-5 py-3.5 text-text-muted">Informal verbal approvals with no trail</td>
+                        <td class="px-5 py-3.5">Readiness checklists, test evidence, and immutable audit log</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
 <!-- Testimonials & Verified Reviews -->
 <section class="border-b border-border bg-bg-subtle py-20">
     <div class="mx-auto w-full max-w-shell px-margin space-y-10">

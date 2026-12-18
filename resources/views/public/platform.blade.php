@@ -10,10 +10,27 @@
             <p class="text-xs tracking-label text-link case-label">Daxivo Console · Platform Overview</p>
             <h1 class="font-display text-4xl sm:text-5xl font-heading tracking-heading">One AI-powered workspace for API governance and integration delivery.</h1>
             <p class="text-lg text-text-muted leading-relaxed">Teams often keep API inventories in spreadsheets, endpoint notes in wikis, and release sign-offs in chat. <strong>Daxivo Console</strong> brings every API record into one governed workspace.</p>
+            <div class="flex flex-wrap gap-4 pt-2">
+                <a href="{{ route('contact') }}" class="inline-flex items-center gap-2 bg-accent px-6 py-3 text-base font-medium text-on-accent hover:bg-accent-hover transition-quiet">Request a demo</a>
+                <a href="{{ route('login') }}" class="inline-flex items-center gap-2 border border-border-strong bg-surface px-6 py-3 text-base font-medium text-text hover:border-link transition-quiet">Open Daxivo Console</a>
+            </div>
         </div>
         <div class="lg:col-span-5 border border-border bg-surface p-6 space-y-4">
-            <div data-lottie class="w-40 h-28 mx-auto" aria-hidden="true"></div>
-            <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=900&q=80" alt="Engineering team reviewing API architecture" loading="lazy" class="w-full h-44 object-cover border border-border bg-plate">
+            <div class="text-xs tracking-label text-text-faint case-label">3-Layer Governance Architecture</div>
+            <svg viewBox="0 0 360 130" class="w-full h-auto" role="img" aria-label="3-layer Daxivo Console governance architecture">
+                <line x1="90" y1="65" x2="135" y2="65" stroke="#3b82f6" stroke-width="2" class="svg-flow-line" />
+                <line x1="225" y1="65" x2="270" y2="65" stroke="#10b981" stroke-width="2" class="svg-flow-line" />
+                <rect x="10" y="34" width="80" height="62" rx="4" fill="var(--dax-bg)" stroke="var(--dax-border-strong)" stroke-width="1.5" />
+                <text x="50" y="62" text-anchor="middle" fill="var(--dax-text)" font-size="10" font-weight="600">Inventory</text>
+                <text x="50" y="77" text-anchor="middle" fill="var(--dax-text-faint)" font-size="9">APIs &amp; Envs</text>
+                <rect x="135" y="34" width="90" height="62" rx="4" fill="var(--dax-bg)" stroke="#3b82f6" stroke-width="1.5" />
+                <text x="180" y="62" text-anchor="middle" fill="var(--dax-link)" font-size="10" font-weight="600">AI Specs</text>
+                <text x="180" y="77" text-anchor="middle" fill="var(--dax-text-faint)" font-size="9">Docs &amp; Versions</text>
+                <rect x="270" y="34" width="80" height="62" rx="4" fill="var(--dax-bg)" stroke="#10b981" stroke-width="1.5" />
+                <text x="310" y="62" text-anchor="middle" fill="#10b981" font-size="10" font-weight="600">Audit</text>
+                <text x="310" y="77" text-anchor="middle" fill="var(--dax-text-faint)" font-size="9">Sign-off</text>
+            </svg>
+            <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=900&q=80" alt="Engineering team reviewing API architecture" loading="lazy" class="w-full h-40 object-cover border border-border bg-plate">
         </div>
     </div>
 </section>
