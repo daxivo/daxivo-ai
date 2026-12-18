@@ -5,7 +5,21 @@ use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
 
-return Application::configure(basePath: dirname(__DIR__))
+$basePath = dirname(__DIR__);
+foreach ([
+    '/storage/framework/views',
+    '/storage/framework/cache/data',
+    '/storage/framework/sessions',
+    '/storage/logs',
+    '/storage/app/private',
+    '/bootstrap/cache',
+] as $dir) {
+    if (! is_dir($basePath . $dir)) {
+        @mkdir($basePath . $dir, 0755, true);
+    }
+}
+
+return Application::configure(basePath: $basePath)
     ->withRouting(
         web: __DIR__.'/../routes/web.php',
         commands: __DIR__.'/../routes/console.php',
