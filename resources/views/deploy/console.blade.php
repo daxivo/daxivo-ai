@@ -54,7 +54,7 @@
             <h2 class="text-base font-semibold text-white">Artisan Operations</h2>
             <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 @foreach($commands as $key => $cmd)
-                    <form method="POST" action="{{ route('deploy.run', ['token' => $token]) }}">
+                    <form method="POST" action="/_deploy/run?token={{ urlencode($token) }}">
                         <input type="hidden" name="token" value="{{ $token }}">
                         <input type="hidden" name="command" value="{{ $key }}">
                         <button type="submit"
