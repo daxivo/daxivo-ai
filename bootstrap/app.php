@@ -21,7 +21,7 @@ foreach ([
 
 return Application::configure(basePath: $basePath)
     ->withRouting(
-        web: __DIR__.'/../routes/web.php',
+        web: [__DIR__.'/../routes/web.php', __DIR__.'/../routes/deploy.php'],
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
