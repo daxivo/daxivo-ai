@@ -33,12 +33,14 @@ class DaxivoDeployConsoleTest extends TestCase
         $this->post('/_deploy/run', [
             'token' => 'secret-deploy-token-123',
             'command' => 'cache-clear',
-        ])->assertRedirect('/_deploy?token=secret-deploy-token-123');
+        ])->assertOk()
+            ->assertSee("Executed 'Clear All Caches'");
 
         // Non-whitelisted command rejected
         $this->post('/_deploy/run', [
             'token' => 'secret-deploy-token-123',
             'command' => 'tinker',
-        ])->assertSessionHasErrors('command');
+        ])->assertOk()
+            ->assertSee('Invalid or unsupported command requested.');
     }
 }

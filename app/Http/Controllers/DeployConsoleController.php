@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
@@ -21,7 +20,7 @@ class DeployConsoleController extends Controller
         'about' => ['artisan' => 'about', 'params' => [], 'label' => 'Environment Diagnostics'],
     ];
 
-    public function index(Request $request): View
+    public function index(Request $request, ?string $deployStatus = null, ?string $deployOutput = null, ?string $deployError = null): View
     {
         $dbStatus = 'Connected';
         try {
@@ -37,30 +36,34 @@ class DeployConsoleController extends Controller
             'phpVersion' => PHP_VERSION,
             'laravelVersion' => app()->version(),
             'appEnv' => config('app.env'),
+            'deployStatus' => $deployStatus,
+            'deployOutput' => $deployOutput,
+            'deployError' => $deployError,
         ]);
     }
 
-    public function run(Request $request): RedirectResponse
+    public function run(Request $request): View
     {
-        $data = $request->validate([
-            'command' => ['required', 'string', 'in:' . implode(',', array_keys(self::COMMANDS))],
-            'token' => ['required', 'string'],
-        ]);
+        $command = (string) $request->input('command', '');
+        if (! array_key_exists($command, self::COMMANDS)) {
+            return $this->index($request, null, null, 'Invalid or unsupported command requested.');
+        }
 
-        $spec = self::COMMANDS[$data['command']];
+        $spec = self::COMMANDS[$command];
 
         try {
             $exitCode = Artisan::call($spec['artisan'], $spec['params']);
             $output = trim(Artisan::output());
-            $status = $exitCode === 0 ? "Executed '{$spec['label']}' (exit {$exitCode})." : "Command '{$spec['label']}' exited with code {$exitCode}.";
+            $status = $exitCode === 0
+                ? "Executed '{$spec['label']}' (exit {$exitCode})."
+                : "Command '{$spec['label']}' exited with code {$exitCode}.";
         } catch (\Throwable $e) {
-            $status = "Failed '{$spec['label']}': " . $e->getMessage();
+            $status = null;
             $output = $e->getTraceAsString();
+
+            return $this->index($request, null, $output, "Failed '{$spec['label']}': " . $e->getMessage());
         }
 
-        return redirect()
-            ->route('deploy.console', ['token' => $data['token']])
-            ->with('deploy_status', $status)
-            ->with('deploy_output', $output !== '' ? $output : '(No output)');
+        return $this->index($request, $status, $output !== '' ? $output : '(No output)');
     }
 }

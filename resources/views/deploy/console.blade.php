@@ -37,15 +37,15 @@
             </div>
         </div>
 
-        @if(session('deploy_status'))
+        @if(!empty($deployStatus))
             <div class="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">
-                {{ session('deploy_status') }}
+                {{ $deployStatus }}
             </div>
         @endif
 
-        @if($errors->any())
+        @if(!empty($deployError))
             <div class="rounded-lg border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-200">
-                {{ $errors->first() }}
+                {{ $deployError }}
             </div>
         @endif
 
@@ -54,8 +54,7 @@
             <h2 class="text-base font-semibold text-white">Artisan Operations</h2>
             <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 @foreach($commands as $key => $cmd)
-                    <form method="POST" action="{{ route('deploy.run') }}">
-                        @csrf
+                    <form method="POST" action="{{ route('deploy.run', ['token' => $token]) }}">
                         <input type="hidden" name="token" value="{{ $token }}">
                         <input type="hidden" name="command" value="{{ $key }}">
                         <button type="submit"
@@ -68,10 +67,10 @@
             </div>
         </div>
 
-        @if(session('deploy_output'))
+        @if(!empty($deployOutput))
             <div class="rounded-lg border border-slate-800 bg-slate-900 p-6 space-y-2">
                 <h2 class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Command Output</h2>
-                <pre class="overflow-x-auto rounded bg-slate-950 border border-slate-800 p-4 text-xs text-slate-200 font-mono whitespace-pre-wrap">{{ session('deploy_output') }}</pre>
+                <pre class="overflow-x-auto rounded bg-slate-950 border border-slate-800 p-4 text-xs text-slate-200 font-mono whitespace-pre-wrap">{{ $deployOutput }}</pre>
             </div>
         @endif
     </div>
