@@ -6,7 +6,11 @@
 @section('content')
 <!-- Hero -->
 <section class="relative overflow-hidden border-b border-border bg-bg py-20 lg:py-28">
-    <div class="pointer-events-none absolute inset-0 daxivo-tech-grid opacity-25" aria-hidden="true"></div>
+    <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1800&q=80"
+         alt="" aria-hidden="true"
+         class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-30">
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-bg via-bg/90 to-bg/70" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-0 daxivo-tech-grid opacity-20" aria-hidden="true"></div>
     <div class="relative mx-auto w-full max-w-shell px-margin grid grid-cols-1 gap-12 lg:grid-cols-12 items-center">
         <div class="lg:col-span-6 space-y-6">
             <div class="inline-flex items-center gap-2 border border-border-strong bg-surface px-3 py-1.5 text-xs tracking-label text-link case-label">

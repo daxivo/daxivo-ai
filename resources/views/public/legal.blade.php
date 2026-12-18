@@ -2,42 +2,91 @@
 
 @php
     $titles = [
-        'privacy' => 'Privacy Policy (Draft)',
-        'terms' => 'Terms of Use (Draft)',
-        'cookies' => 'Cookie Notice (Draft)',
-        'accessibility' => 'Accessibility Statement (Draft)',
+        'privacy' => 'Privacy Policy',
+        'terms' => 'Terms of Use',
+        'cookies' => 'Cookie Notice',
+        'accessibility' => 'Accessibility Statement',
     ];
     $heading = $titles[$page] ?? 'Legal';
 @endphp
 
 @section('title', $heading . ' — Daxivo')
+@section('meta_description', $heading . ' for Daxivo Analytics Solutions (Pvt) Ltd and Daxivo Console.')
 
 @section('content')
-<section class="bg-bg py-20">
+<section class="border-b border-border bg-bg py-16 lg:py-20">
+    <div class="mx-auto w-full max-w-shell px-margin">
+        <div class="max-w-3xl space-y-4">
+            <div class="inline-flex items-center gap-2 text-xs tracking-label text-link case-label">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg>
+                <span>Legal · Daxivo Analytics Solutions (Pvt) Ltd</span>
+            </div>
+            <h1 class="font-display text-4xl font-heading tracking-heading">{{ $heading }}</h1>
+            <p class="text-sm text-text-muted">Data Controller: Daxivo Analytics Solutions (Pvt) Ltd, No. 33, Station Road, Matara, 81000, Sri Lanka · Effective Date: December 2026</p>
+        </div>
+    </div>
+</section>
+
+<section class="bg-bg-subtle py-16">
     <div class="mx-auto w-full max-w-shell px-margin">
         <div class="max-w-3xl space-y-6">
-        <p class="text-xs tracking-label text-text-faint case-label">Legal · Draft for review</p>
-        <h1 class="font-display text-4xl font-heading tracking-heading">{{ $heading }}</h1>
-        <p class="text-sm text-text-muted">Entity: Daxivo Analytics Solutions (Pvt) Ltd, No. 33, Station Road, Matara, 81000, Sri Lanka.</p>
+            @if($page === 'privacy')
+                <div class="border border-border bg-surface p-6 space-y-2">
+                    <h2 class="font-display text-lg font-heading">1. Scope &amp; Data Controller</h2>
+                    <p class="text-sm text-text-muted leading-relaxed">This Privacy Policy explains how Daxivo Analytics Solutions (Pvt) Ltd ("Daxivo", "we", "us") collects, uses, stores, and protects personal data across the Daxivo public website and the Daxivo Console web application.</p>
+                </div>
 
-        @if($page === 'privacy')
-            <div class="space-y-4 text-sm text-text-muted">
-                <p>Daxivo collects contact details submitted through the demo request form (name, work email, company, team size, and message) solely to respond to inquiries.</p>
-                <p>Within the authenticated web application, Daxivo stores workspace records, uploaded specification files, and audit logs (including user actions and IP addresses) to maintain access control and accountability.</p>
+                <div class="border border-border bg-surface p-6 space-y-3">
+                    <h2 class="font-display text-lg font-heading">2. Data We Collect</h2>
+                    <ul class="list-disc pl-5 space-y-2 text-sm text-text-muted leading-relaxed">
+                        <li><strong>Demo &amp; Contact Inquiries:</strong> Name, work email, company name, team size, message content, consent confirmation, and submission IP address collected via the demo request form.</li>
+                        <li><strong>Daxivo Console Account Data:</strong> Full name, work email, hashed password, assigned workspace role, and account activation status.</li>
+                        <li><strong>Workspace &amp; Governance Records:</strong> API inventories, endpoint specifications, uploaded specification files (JSON, YAML, PDF, Markdown) stored in private non-public storage, version notes, integration tasks, test results, and usage summaries.</li>
+                        <li><strong>Security &amp; Audit Logs:</strong> Immutable audit records capturing user sign-ins, sign-outs, workspace switches, record modifications, IP addresses, and browser user-agent strings.</li>
+                    </ul>
+                </div>
+
+                <div class="border border-border bg-surface p-6 space-y-2">
+                    <h2 class="font-display text-lg font-heading">3. Purpose &amp; Legal Basis</h2>
+                    <p class="text-sm text-text-muted leading-relaxed">We process inquiry data based on your explicit consent to respond to demo requests. Inside Daxivo Console, we process account, workspace, and audit data as necessary to deliver the service, enforce role-based access policies, and maintain security and accountability.</p>
+                </div>
+
+                <div class="border border-border bg-surface p-6 space-y-2">
+                    <h2 class="font-display text-lg font-heading">4. Encryption, Storage &amp; Access Controls</h2>
+                    <p class="text-sm text-text-muted leading-relaxed">Sensitive authentication configuration values are encrypted at rest using application-level encryption and are never displayed in plain text after saving. Uploaded specification files are stored outside the public web root and served only after server-side workspace and role authorization checks. Login endpoints are rate-limited and protected against CSRF.</p>
+                </div>
+
+                <div class="border border-border bg-surface p-6 space-y-2">
+                    <h2 class="font-display text-lg font-heading">5. Third-Party Services</h2>
+                    <p class="text-sm text-text-muted leading-relaxed">We use SMTP email transport to deliver demo inquiry notifications and Cloudflare Turnstile on public forms to prevent automated abuse. We do not sell personal data or share workspace records with third-party advertisers.</p>
+                </div>
+
+                <div class="border border-border bg-surface p-6 space-y-2">
+                    <h2 class="font-display text-lg font-heading">6. Retention &amp; Your Rights</h2>
+                    <p class="text-sm text-text-muted leading-relaxed">You may request access to, correction of, export of, or deletion of your personal inquiry or account data by contacting us through the <a href="{{ route('contact') }}" class="text-link hover:underline">Contact page</a>. Audit logs and soft-deleted workspace records are retained only as required for security governance and contractual obligations.</p>
+                </div>
+            @elseif($page === 'terms')
+                <div class="border border-border bg-surface p-6 space-y-3 text-sm text-text-muted leading-relaxed">
+                    <h2 class="font-display text-lg font-heading text-text">Workspace Access &amp; Acceptable Use</h2>
+                    <p>Access to Daxivo Console is governed by organization and workspace permissions. Users must not attempt to access records outside their assigned workspaces, bypass role policies, or upload malicious files.</p>
+                    <p>Daxivo Console serves as a system of record for API governance and documentation; it does not act as a live API gateway or automated execution proxy.</p>
+                </div>
+            @elseif($page === 'cookies')
+                <div class="border border-border bg-surface p-6 space-y-3 text-sm text-text-muted leading-relaxed">
+                    <h2 class="font-display text-lg font-heading text-text">Essential Cookies &amp; Local Preferences</h2>
+                    <p>Daxivo uses essential session and CSRF cookies required for authentication and form protection. Browser local storage is used solely to remember your Light, Dark, or Auto theme preference.</p>
+                </div>
+            @else
+                <div class="border border-border bg-surface p-6 space-y-3 text-sm text-text-muted leading-relaxed">
+                    <h2 class="font-display text-lg font-heading text-text">Accessibility Commitment</h2>
+                    <p>Daxivo is designed to support keyboard navigation, visible focus states, semantic headings, ARIA labels, and accessible text contrast across both light and dark themes.</p>
+                </div>
+            @endif
+
+            <div class="border border-border bg-surface p-6 flex flex-wrap items-center justify-between gap-4">
+                <p class="text-sm text-text-muted">Questions about privacy, governance, or security?</p>
+                <a href="{{ route('contact') }}" class="bg-accent px-5 py-2.5 text-sm font-medium text-on-accent hover:bg-accent-hover transition-quiet">Contact our team</a>
             </div>
-        @elseif($page === 'terms')
-            <div class="space-y-4 text-sm text-text-muted">
-                <p>Access to the Daxivo workspace is governed by organization and workspace permissions. Users may not attempt to access records outside their assigned workspaces or bypass role policies.</p>
-            </div>
-        @elseif($page === 'cookies')
-            <div class="space-y-4 text-sm text-text-muted">
-                <p>Daxivo uses essential session and CSRF cookies for authentication and form security, plus local browser storage to remember your selected Light/Dark/Auto theme preference.</p>
-            </div>
-        @else
-            <div class="space-y-4 text-sm text-text-muted">
-                <p>Daxivo aims to support keyboard navigation, visible focus states, semantic headings, and sufficient text contrast across both light and dark themes.</p>
-            </div>
-        @endif
         </div>
     </div>
 </section>

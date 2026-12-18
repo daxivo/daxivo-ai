@@ -1,15 +1,24 @@
 @extends('layouts.public')
 
 @section('title', 'Request a demo — Daxivo')
-@section('meta_description', 'Contact Daxivo Analytics Solutions or request a workspace walkthrough.')
+@section('meta_description', 'Contact Daxivo Analytics Solutions or request a walkthrough of Daxivo Console.')
+
+@if(config('daxivo.turnstile_site_key'))
+@push('head')
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+@endpush
+@endif
 
 @section('content')
 <section class="bg-bg py-20">
     <div class="mx-auto w-full max-w-shell px-margin grid gap-12 lg:grid-cols-12">
-        <div class="lg:col-span-5 space-y-4">
-            <p class="text-xs tracking-label text-text-faint case-label">Contact &amp; Demo</p>
-            <h1 class="font-display text-4xl font-heading tracking-heading">Request a demo</h1>
-            <p class="text-base text-text-muted">Tell us about your API portfolio and team structure. We will follow up to schedule a walkthrough.</p>
+        <div class="lg:col-span-5 space-y-6">
+            <div class="space-y-3">
+                <p class="text-xs tracking-label text-link case-label">Contact &amp; Demo</p>
+                <h1 class="font-display text-4xl font-heading tracking-heading">Request a demo</h1>
+                <p class="text-base text-text-muted leading-relaxed">Tell us about your API portfolio and team structure. We will follow up via email to schedule a walkthrough of Daxivo Console.</p>
+            </div>
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80" alt="Product walkthrough and consultation" loading="lazy" class="w-full h-48 object-cover border border-border bg-plate">
             <div class="border-t border-border pt-6 text-sm text-text-muted space-y-1">
                 <p class="font-strong text-text">Daxivo Analytics Solutions (Pvt) Ltd</p>
                 <p>No. 33, Station Road, Matara, 81000, Sri Lanka</p>
@@ -18,10 +27,10 @@
 
         <div class="lg:col-span-7 border border-border bg-surface p-8">
             @if(session('status'))
-                <div class="mb-6 border border-link bg-bg p-4 text-sm text-text" role="status">{{ session('status') }}</div>
+                <div class="mb-6 border border-emerald-500/40 bg-emerald-500/10 p-4 text-sm text-text" role="status">{{ session('status') }}</div>
             @endif
             @if($errors->any())
-                <div class="mb-6 border border-border-strong bg-bg p-4 text-sm text-text" role="alert">
+                <div class="mb-6 border border-rose-500/40 bg-rose-500/10 p-4 text-sm text-text" role="alert">
                     <ul class="list-disc pl-5 space-y-1">
                         @foreach($errors->all() as $err)
                             <li>{{ $err }}</li>
@@ -75,11 +84,16 @@
 
                 <label class="flex items-start gap-2.5 text-sm text-text-muted">
                     <input type="checkbox" name="consent_given" value="1" @checked(old('consent_given')) required class="mt-1">
-                    <span>I consent to Daxivo storing this inquiry to respond to my demo request.</span>
+                    <span>I consent to Daxivo storing this inquiry to respond to my demo request in accordance with the <a href="{{ route('legal.show', 'privacy') }}" class="text-link hover:underline">Privacy Policy</a>.</span>
                 </label>
 
-                <button type="submit" class="bg-accent px-6 py-3 text-base text-on-accent hover:bg-accent-hover">
-                    Submit request
+                @if(config('daxivo.turnstile_site_key'))
+                    <div class="cf-turnstile" data-sitekey="{{ config('daxivo.turnstile_site_key') }}" data-theme="dark"></div>
+                @endif
+
+                <button type="submit" class="inline-flex items-center gap-2 bg-accent px-6 py-3 text-base font-medium text-on-accent hover:bg-accent-hover transition-quiet">
+                    <span>Submit request</span>
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
                 </button>
             </form>
         </div>

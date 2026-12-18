@@ -6,6 +6,8 @@ use App\Models\Lead;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\View\View;
@@ -112,30 +114,54 @@ class PublicSiteController extends Controller
         $useCases = [
             'api-developers' => [
                 'title' => 'API Developers',
-                'headline' => 'Keep endpoint contracts and version notes in one place',
-                'problem' => 'Endpoint paths, example payloads, and version changes often end up scattered across chat threads, wikis, and local files.',
-                'solution' => 'Daxivo gives developers a single structured record for every endpoint, parameter, specification file, and test result.',
+                'headline' => 'Keep endpoint contracts, specs, and version notes aligned',
+                'summary' => 'Eliminate stale wikis and mismatched payloads by documenting every endpoint, parameter, and version change in Daxivo Console.',
+                'problem' => 'Endpoint paths, example payloads, and breaking version changes often end up scattered across chat threads, pull requests, and local files.',
+                'solution' => 'Daxivo Console gives developers a single structured record for every endpoint, parameter, OpenAPI/YAML specification file, and user-entered test result.',
+                'outcomes' => [
+                    ['title' => 'Structured Endpoint Specs', 'body' => 'Record HTTP methods, paths, query/header/body parameters, and example responses in one place.'],
+                    ['title' => 'Private Spec Versioning', 'body' => 'Attach JSON, YAML, PDF, or Markdown specifications directly to each API version.'],
+                    ['title' => 'Clear Deprecation Notes', 'body' => 'Publish compatibility guidance and deprecation timelines before retiring older endpoints.'],
+                ],
                 'modules' => ['Endpoint Documentation', 'Versions', 'Testing & Releases'],
             ],
             'integration-engineers' => [
                 'title' => 'Integration Engineers',
                 'headline' => 'Coordinate multi-API integrations with clear ownership',
-                'problem' => 'Cross-system integrations stall when participating APIs, open issues, and target dates live in separate tools.',
-                'solution' => 'Group participating APIs into an Integration Project, assign tasks to team members, and track issues through to release approval.',
+                'summary' => 'Deliver partner and internal system integrations on schedule with shared project objectives, tasks, and issue tracking.',
+                'problem' => 'Cross-system integrations stall when participating APIs, open issues, and target dates live in disconnected spreadsheets and issue trackers.',
+                'solution' => 'Group participating APIs into an Integration Project inside Daxivo Console, assign tasks to team members, and track defects through to release sign-off.',
+                'outcomes' => [
+                    ['title' => 'Unified Project Scope', 'body' => 'Link all participating APIs, owners, priority levels, and target dates in one project view.'],
+                    ['title' => 'Task & Issue Traceability', 'body' => 'Track integration tasks and link defects directly to test results and affected endpoints.'],
+                    ['title' => 'Faster Partner Onboarding', 'body' => 'Share accurate endpoint contracts and authentication requirements without back-and-forth emails.'],
+                ],
                 'modules' => ['Integrations', 'Testing & Releases', 'API Portfolio'],
             ],
             'platform-teams' => [
                 'title' => 'Platform Teams',
-                'headline' => 'Maintain visibility across workspaces and environments',
-                'problem' => 'Platform teams need to know which APIs exist, who owns them, and which versions are deprecated without chasing every squad.',
-                'solution' => 'Daxivo enforces role-based access, maintains an immutable audit log, and summarizes portfolio status across workspaces.',
+                'headline' => 'Maintain governance across workspaces and environments',
+                'summary' => 'Eliminate shadow APIs and enforce consistent access policies, encrypted secret references, and audit trails across every squad.',
+                'problem' => 'Platform teams need to know which APIs exist, who owns them, and which versions are deprecated without chasing every engineering squad.',
+                'solution' => 'Daxivo Console enforces 5-role authorization policies, isolates records per workspace, and maintains an immutable audit log of every change.',
+                'outcomes' => [
+                    ['title' => 'Zero Shadow APIs', 'body' => 'Maintain a complete, searchable portfolio across Development, Staging, Sandbox, and Production environments.'],
+                    ['title' => 'Policy-Enforced Access', 'body' => 'Separate Administrator, API Manager, Developer, Reviewer, and Read-only responsibilities.'],
+                    ['title' => 'Executive Usage Summaries', 'body' => 'Aggregate manually entered or CSV-imported request counts, error rates, and response times.'],
+                ],
                 'modules' => ['API Portfolio', 'Reports', 'Security & Governance'],
             ],
             'saas-companies' => [
                 'title' => 'SaaS Companies',
-                'headline' => 'Document customer-facing and internal APIs consistently',
-                'problem' => 'Growing SaaS teams ship frequent API updates while needing a reliable review trail before changes reach customers.',
-                'solution' => 'Use Daxivo readiness checklists and reviewer approvals to verify documentation and test records before every release.',
+                'headline' => 'Ship customer-facing APIs with audit-ready release sign-off',
+                'summary' => 'Protect customer trust and accelerate enterprise deals with repeatable readiness checklists and reviewer approvals.',
+                'problem' => 'Growing SaaS teams ship frequent API updates while needing a reliable review trail before changes reach customers and enterprise partners.',
+                'solution' => 'Use Daxivo Console readiness checklists, test result records, and reviewer approvals to verify documentation before every release.',
+                'outcomes' => [
+                    ['title' => 'Repeatable Release Gates', 'body' => 'Require documented endpoints, test evidence, and reviewer sign-off before marking a release approved.'],
+                    ['title' => 'Protected Credentials', 'body' => 'Keep API keys and bearer tokens out of documents using encrypted auth configuration records.'],
+                    ['title' => 'Audit-Ready History', 'body' => 'Demonstrate release governance and change history during enterprise customer security reviews.'],
+                ],
                 'modules' => ['API Portfolio', 'Versions', 'Testing & Releases'],
             ],
         ];
@@ -191,6 +217,37 @@ class PublicSiteController extends Controller
             'consent_given' => ['accepted'],
         ]);
 
+        // Cloudflare Turnstile verification when secret key is configured
+        $turnstileSecret = (string) config('daxivo.turnstile_secret_key', '');
+        if ($turnstileSecret !== '') {
+            $token = (string) $request->input('cf-turnstile-response', '');
+            if ($token === '') {
+                return back()->withInput()->withErrors([
+                    'cf-turnstile-response' => 'Please complete the security verification check.',
+                ]);
+            }
+
+            try {
+                $verify = Http::asForm()->timeout(5)->post('https://challenges.cloudflare.com/turnstile/v0/siteverify', [
+                    'secret' => $turnstileSecret,
+                    'response' => $token,
+                    'remoteip' => $request->ip(),
+                ]);
+
+                if (! $verify->successful() || ! ($verify->json('success') === true)) {
+                    return back()->withInput()->withErrors([
+                        'cf-turnstile-response' => 'Security verification failed. Please try again.',
+                    ]);
+                }
+            } catch (\Throwable $e) {
+                Log::warning('Cloudflare Turnstile verification error: ' . $e->getMessage());
+
+                return back()->withInput()->withErrors([
+                    'cf-turnstile-response' => 'Unable to verify security check right now. Please try again.',
+                ]);
+            }
+        }
+
         RateLimiter::hit($key, 300);
 
         $lead = Lead::create([
@@ -210,10 +267,10 @@ class PublicSiteController extends Controller
             try {
                 Mail::raw(
                     "New Daxivo Demo Request\n\nName: {$lead->name}\nEmail: {$lead->work_email}\nCompany: {$lead->company}\nTeam Size: {$lead->team_size}\n\nMessage:\n{$lead->message}",
-                    fn ($m) => $m->to($recipient)->subject("Daxivo Demo Request: {$lead->company}")
+                    fn ($m) => $m->to($recipient)->replyTo($lead->work_email, $lead->name)->subject("Daxivo Demo Request: {$lead->company}")
                 );
-            } catch (\Throwable) {
-                // Lead is safely persisted in database even if mail transport is unconfigured
+            } catch (\Throwable $e) {
+                Log::warning('Lead notification email failed: ' . $e->getMessage());
             }
         }
 

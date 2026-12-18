@@ -13,6 +13,7 @@ use App\Models\Workspace;
 use Database\Seeders\RoleSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -91,6 +92,38 @@ class DaxivoCrudAndPublicSiteTest extends TestCase
         ])->assertRedirect();
 
         $this->assertNull(Lead::where('work_email', 'bot@example.com')->first());
+    }
+
+    public function test_contact_form_enforces_turnstile_when_configured(): void
+    {
+        config([
+            'daxivo.turnstile_site_key' => 'test-site-key',
+            'daxivo.turnstile_secret_key' => 'test-secret-key',
+        ]);
+
+        // Missing token rejected
+        $this->post('/contact', [
+            'name' => 'Turnstile User',
+            'work_email' => 'turnstile@example.com',
+            'company' => 'Turnstile Co',
+            'message' => 'Testing Turnstile.',
+            'consent_given' => '1',
+        ])->assertSessionHasErrors('cf-turnstile-response');
+
+        Http::fake([
+            'https://challenges.cloudflare.com/turnstile/v0/siteverify' => Http::response(['success' => true], 200),
+        ]);
+
+        $this->post('/contact', [
+            'name' => 'Turnstile User',
+            'work_email' => 'turnstile@example.com',
+            'company' => 'Turnstile Co',
+            'message' => 'Testing Turnstile.',
+            'consent_given' => '1',
+            'cf-turnstile-response' => 'valid-mock-token',
+        ])->assertRedirect();
+
+        $this->assertDatabaseHas('leads', ['work_email' => 'turnstile@example.com']);
     }
 
     public function test_spec_file_upload_download_and_masked_auth_config(): void
