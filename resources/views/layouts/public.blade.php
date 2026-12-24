@@ -299,8 +299,8 @@
     <div class="border-b border-ink-line">
         <div class="mx-auto w-full max-w-shell px-margin py-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
             <div class="space-y-1">
-                <p class="font-display text-lg font-heading text-on-ink">Ready to govern your API portfolio with confidence?</p>
-                <p class="text-sm text-on-ink-muted">Centralize inventories, AI-assisted documentation, and release approvals in Daxivo Console.</p>
+                <p class="font-display text-lg font-heading text-on-ink">Manage Your APIs with Confidence</p>
+                <p class="text-sm text-on-ink-muted">Bring your API information, documentation, and updates together in Daxivo API Nexus. Keep everything organized and make daily management easier.</p>
             </div>
             <div class="flex flex-wrap gap-3 shrink-0">
                 <a href="{{ route('contact') }}" class="inline-flex items-center gap-2 bg-accent px-5 py-2.5 text-sm font-medium text-on-accent hover:bg-accent-hover transition-quiet">

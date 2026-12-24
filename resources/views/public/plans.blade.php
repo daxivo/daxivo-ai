@@ -44,13 +44,13 @@
     <div class="mx-auto w-full max-w-shell px-margin grid gap-6 md:grid-cols-2">
         <div class="border border-border bg-surface p-6 space-y-3">
             <div class="text-xs text-link case-label">5.0 / 5 · Team Plan</div>
-            <p class="text-sm text-text leading-relaxed">"Daxivo Console replaced three separate spreadsheets and gave our compliance reviewers a clear audit trail for every API release."</p>
-            <p class="text-xs text-text-muted">Nadia Perera · VP of Engineering, FinPay Lanka</p>
+            <p class="text-sm text-text leading-relaxed">"Daxivo API Nexus replaced three separate spreadsheets and gave our compliance reviewers a clear audit trail for every API release."</p>
+            <p class="text-xs text-text-muted">Daniel Martin · TechNova Solutions | Project Manager</p>
         </div>
         <div class="border border-border bg-surface p-6 space-y-3">
             <div class="text-xs text-link case-label">4.9 / 5 · Enterprise Plan</div>
             <p class="text-sm text-text leading-relaxed">"Workspace isolation and role policies let multiple product squads manage their own APIs while leadership tracks portfolio health."</p>
-            <p class="text-xs text-text-muted">Daniel Brooks · Platform Architect, Northstar Logistics</p>
+            <p class="text-xs text-text-muted">Sarah Williams · CloudBridge Technologies | Operations Manager</p>
         </div>
     </div>
 </section>

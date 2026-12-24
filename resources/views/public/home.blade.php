@@ -1,7 +1,7 @@
 @extends('layouts.public')
 
-@section('title', 'Daxivo — AI-Powered API Governance & Daxivo Console')
-@section('meta_description', 'Daxivo and Daxivo Console unify API inventory, AI-powered documentation, version governance, and release approvals in one business workspace.')
+@section('title', 'Daxivo Nexus — Everything Connected in One Place')
+@section('meta_description', 'Daxivo helps businesses keep everything organized in one place, making daily work simpler and more efficient with Daxivo API Nexus.')
 
 @section('content')
 <!-- Hero -->
@@ -15,13 +15,13 @@
         <div class="lg:col-span-6 space-y-6">
             <div class="inline-flex items-center gap-2 border border-border-strong bg-surface px-3 py-1.5 text-xs tracking-label text-link case-label">
                 <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456Z"/></svg>
-                <span>AI-Powered API Governance · Daxivo Console</span>
+                <span>Seamless Business Connections · Daxivo API Nexus</span>
             </div>
             <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-heading tracking-heading text-text leading-tight">
-                Every API, documented and accounted for.
+                Everything Connected in One Place.
             </h1>
             <p class="text-lg text-text-muted max-w-2xl leading-relaxed">
-                Daxivo is an AI-powered API governance platform. Use <strong>Daxivo Console</strong> to register APIs, accelerate endpoint documentation, govern version changes, and deliver partner integrations faster.
+                Daxivo helps businesses keep everything organized in one place, making daily work simpler and more efficient. Our goal is to help teams save time, work together better, and manage their activities with ease.
             </p>
             <div class="flex flex-wrap gap-4 pt-2">
                 <a href="{{ route('contact') }}" class="inline-flex items-center gap-3 bg-accent px-6 py-3.5 text-base font-medium text-on-accent hover:bg-accent-hover transition-quiet">
@@ -29,7 +29,7 @@
                     <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
                 </a>
                 <a href="{{ route('platform') }}" class="inline-flex items-center gap-3 border border-border-strong bg-surface px-6 py-3.5 text-base font-medium text-text hover:border-link transition-quiet">
-                    <span>Explore Daxivo Console</span>
+                    <span>Explore Daxivo Nexus</span>
                 </a>
             </div>
         </div>
@@ -152,56 +152,56 @@
 <section class="border-b border-border bg-bg-subtle py-20" id="products">
     <div id="daxivo-home-tabs" class="mx-auto w-full max-w-shell px-margin space-y-10">
         <div class="max-w-2xl space-y-3">
-            <p class="text-xs tracking-label text-text-faint case-label">Daxivo Console</p>
-            <h2 class="font-display text-3xl sm:text-4xl font-heading tracking-heading">One AI-powered workspace. Six areas of your API business.</h2>
+            <p class="text-xs tracking-label text-text-faint case-label">Daxivo API Nexus – Features</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-heading tracking-heading">One workspace. Six essential areas.</h2>
         </div>
 
         @php
             $tabs = [
                 'api-portfolio' => [
                     'label' => 'API Portfolio',
-                    'headline' => 'Eliminate shadow APIs across teams',
-                    'desc' => 'Give product and engineering leaders a central inventory with business owner, category, base URL reference, and lifecycle status.',
+                    'headline' => 'Organize All Your APIs',
+                    'desc' => 'Manage API information in one place. Keep records organized, review important details, and access information easily whenever needed.',
                     'route' => route('products.show', 'api-portfolio'),
                     'image' => 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80',
                     'icon' => 'M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375',
                 ],
                 'endpoint-documentation' => [
                     'label' => 'Endpoint Documentation',
-                    'headline' => 'Faster partner & developer onboarding',
-                    'desc' => 'Document method, path, parameters, responses, authentication requirements, and specification files in Daxivo Console.',
+                    'headline' => 'Keep Information Clear and Updated',
+                    'desc' => 'Create and maintain clear documentation. Help team members find important information quickly and easily.',
                     'route' => route('products.show', 'endpoint-documentation'),
                     'image' => 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80',
                     'icon' => 'M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5',
                 ],
                 'versions' => [
-                    'label' => 'Versions',
-                    'headline' => 'Zero-surprise version transitions',
-                    'desc' => 'Track version history, AI-assisted release notes, compatibility guidance, and deprecation timelines.',
+                    'label' => 'Version Management',
+                    'headline' => 'Keep Every Update on Track',
+                    'desc' => 'Track different versions, record updates, and review changes to keep information accurate and organized.',
                     'route' => route('products.show', 'versions'),
                     'image' => 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80',
                     'icon' => 'M7.5 21 3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5',
                 ],
                 'integrations' => [
                     'label' => 'Integrations',
-                    'headline' => 'Deliver partner integrations on schedule',
-                    'desc' => 'Manage integration objectives, participating APIs, assigned owners, priority, target dates, and tasks.',
+                    'headline' => 'Bring Different Systems Together',
+                    'desc' => 'Connect different systems and services. Keep connections organized and make everyday work simpler.',
                     'route' => route('products.show', 'integrations'),
                     'image' => 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80',
                     'icon' => 'M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244',
                 ],
                 'testing-releases' => [
                     'label' => 'Testing & Releases',
-                    'headline' => 'Audit-ready release accountability',
-                    'desc' => 'Record test cases, user-entered results, issues, readiness checklists, and reviewer sign-offs.',
+                    'headline' => 'Manage Updates with Confidence',
+                    'desc' => 'Organize testing activities, review results, and track release progress to keep work running smoothly.',
                     'route' => route('products.show', 'testing-releases'),
                     'image' => 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80',
                     'icon' => 'M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z',
                 ],
                 'reports' => [
                     'label' => 'Reports',
-                    'headline' => 'Executive visibility from your records',
-                    'desc' => 'Review portfolio counts, status splits, and uploaded or manually entered usage, response times, and error trends.',
+                    'headline' => 'Understand Progress at a Glance',
+                    'desc' => 'Review important information, monitor activities, and track overall progress through clear and organized reports.',
                     'route' => route('products.show', 'reports'),
                     'image' => 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80',
                     'icon' => 'M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z',
@@ -278,39 +278,49 @@
 <section class="border-b border-border bg-bg-subtle py-20">
     <div class="mx-auto w-full max-w-shell px-margin space-y-8">
         <div class="max-w-2xl space-y-2">
-            <p class="text-xs tracking-label text-link case-label">Why Daxivo Console</p>
-            <h2 class="font-display text-3xl font-heading tracking-heading">Built for teams that treat APIs as core business infrastructure.</h2>
-            <p class="text-sm text-text-muted">Replace fragmented trackers with a single AI-powered governance record.</p>
+            <p class="text-xs tracking-label text-link case-label">Why Choose Daxivo?</p>
+            <h2 class="font-display text-3xl font-heading tracking-heading">A Simple Way to Keep Everything Organized.</h2>
+            <p class="text-sm text-text-muted">Daxivo helps teams organize information, manage activities, and keep everything connected in one place, making everyday work simpler and more efficient.</p>
         </div>
         <div class="overflow-x-auto border border-border bg-surface">
             <table class="min-w-full text-sm text-left">
                 <thead class="border-b border-border bg-bg">
                     <tr>
-                        <th class="px-5 py-3.5 font-strong">Governance Pillar</th>
-                        <th class="px-5 py-3.5 text-text-muted">Spreadsheets &amp; Scattered Wikis</th>
-                        <th class="px-5 py-3.5 text-link font-strong">Daxivo Console (AI-Powered)</th>
+                        <th class="px-5 py-3.5 font-strong">Key Benefits</th>
+                        <th class="px-5 py-3.5 text-text-muted">Traditional Approach</th>
+                        <th class="px-5 py-3.5 text-link font-strong">With Daxivo API Nexus</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-border">
                     <tr>
-                        <td class="px-5 py-3.5 font-strong">API Inventory &amp; Ownership</td>
-                        <td class="px-5 py-3.5 text-text-muted">Outdated sheets and undocumented shadow APIs</td>
-                        <td class="px-5 py-3.5">Workspace-scoped catalog with owner, category, and lifecycle status</td>
+                        <td class="px-5 py-3.5 font-strong">API Management</td>
+                        <td class="px-5 py-3.5 text-text-muted">Information stored in different files and tools.</td>
+                        <td class="px-5 py-3.5">Keep important API information organized in one place.</td>
                     </tr>
                     <tr>
-                        <td class="px-5 py-3.5 font-strong">Endpoint &amp; Spec Docs</td>
-                        <td class="px-5 py-3.5 text-text-muted">Static wiki pages that drift from code</td>
-                        <td class="px-5 py-3.5">Structured endpoints, parameters, examples, and private spec files</td>
+                        <td class="px-5 py-3.5 font-strong">Documentation</td>
+                        <td class="px-5 py-3.5 text-text-muted">Difficult-to-find and outdated information.</td>
+                        <td class="px-5 py-3.5">Keep documentation clear and easy to access.</td>
                     </tr>
                     <tr>
-                        <td class="px-5 py-3.5 font-strong">Credentials &amp; Auth</td>
-                        <td class="px-5 py-3.5 text-text-muted">Tokens pasted in chat or shared documents</td>
-                        <td class="px-5 py-3.5">Encrypted auth configs and vault references, masked in UI</td>
+                        <td class="px-5 py-3.5 font-strong">Version Tracking</td>
+                        <td class="px-5 py-3.5 text-text-muted">Updates and changes are difficult to follow.</td>
+                        <td class="px-5 py-3.5">Track updates and maintain organized records.</td>
                     </tr>
                     <tr>
-                        <td class="px-5 py-3.5 font-strong">Release Sign-Off</td>
-                        <td class="px-5 py-3.5 text-text-muted">Informal verbal approvals with no trail</td>
-                        <td class="px-5 py-3.5">Readiness checklists, test evidence, and immutable audit log</td>
+                        <td class="px-5 py-3.5 font-strong">Information Security</td>
+                        <td class="px-5 py-3.5 text-text-muted">Important details shared across different platforms.</td>
+                        <td class="px-5 py-3.5">Keep important information protected and organized.</td>
+                    </tr>
+                    <tr>
+                        <td class="px-5 py-3.5 font-strong">Team Collaboration</td>
+                        <td class="px-5 py-3.5 text-text-muted">Separate communication and scattered updates.</td>
+                        <td class="px-5 py-3.5">Make teamwork and information sharing easier.</td>
+                    </tr>
+                    <tr>
+                        <td class="px-5 py-3.5 font-strong">Reports &amp; Progress</td>
+                        <td class="px-5 py-3.5 text-text-muted">Difficult to review activities and progress.</td>
+                        <td class="px-5 py-3.5">View organized reports and follow progress easily.</td>
                     </tr>
                 </tbody>
             </table>
@@ -324,7 +334,7 @@
         <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
             <div class="space-y-2">
                 <p class="text-xs tracking-label text-link case-label">Testimonials &amp; Reviews</p>
-                <h2 class="font-display text-3xl font-heading tracking-heading">Why product and engineering teams choose Daxivo.</h2>
+                <h2 class="font-display text-3xl font-heading tracking-heading">Stories from Our Users</h2>
             </div>
             <div class="border border-border bg-surface px-4 py-2.5 text-sm inline-flex items-center gap-2">
                 <svg class="h-4 w-4 text-amber-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"/></svg>
@@ -335,9 +345,9 @@
 
         <div class="grid gap-6 md:grid-cols-3">
             @foreach([
-                ['quote' => 'Moving our API inventory and release checklists into Daxivo Console cut partner integration onboarding from three weeks to four days.', 'author' => 'Nadia Perera', 'role' => 'VP of Engineering, FinPay Lanka', 'rating' => '5.0 / 5 · Governance', 'initials' => 'NP'],
-                ['quote' => 'Our reviewers finally have one place to verify endpoint specs, test results, and deprecation notes before signing off on a release.', 'author' => 'Daniel Brooks', 'role' => 'Platform Architect, Northstar Logistics', 'rating' => '5.0 / 5 · Release Workflow', 'initials' => 'DB'],
-                ['quote' => 'Daxivo gives our business stakeholders clear visibility into which APIs are active, deprecated, or awaiting integration without digging through Git.', 'author' => 'Priya Nair', 'role' => 'Director of Product, CloudLedger SaaS', 'rating' => '4.8 / 5 · Portfolio Visibility', 'initials' => 'PN'],
+                ['quote' => 'Moving our API inventory and release checklists into Daxivo API Nexus cut partner integration onboarding from three weeks to four days.', 'author' => 'Daniel Martin', 'role' => 'TechNova Solutions | Project Manager', 'rating' => '5.0 / 5 · Governance', 'initials' => 'DM'],
+                ['quote' => 'Our reviewers finally have one place to verify endpoint specs, test results, and deprecation notes before signing off on a release.', 'author' => 'Sarah Williams', 'role' => 'CloudBridge Technologies | Operations Manager', 'rating' => '5.0 / 5 · Release Workflow', 'initials' => 'SW'],
+                ['quote' => 'Daxivo gives our business stakeholders clear visibility into which APIs are active, deprecated, or awaiting integration without digging through Git.', 'author' => 'Michael Anderson', 'role' => 'DigitalCore Systems | Software Development Manager', 'rating' => '4.8 / 5 · Portfolio Visibility', 'initials' => 'MA'],
             ] as $item)
                 <div class="border border-border bg-surface p-6 flex flex-col justify-between space-y-6">
                     <div class="space-y-3">
@@ -362,8 +372,8 @@
     <div class="mx-auto w-full max-w-shell px-margin space-y-8">
         <div class="flex flex-wrap items-end justify-between gap-4">
             <div class="space-y-2">
-                <p class="text-xs tracking-label text-text-faint case-label">From the Daxivo Blog</p>
-                <h2 class="font-display text-3xl font-heading tracking-heading">Business &amp; API governance perspectives</h2>
+                <p class="text-xs tracking-label text-text-faint case-label">Discover the Daxivo Blog</p>
+                <h2 class="font-display text-3xl font-heading tracking-heading">Knowledge for Better Connections</h2>
             </div>
             <a href="{{ route('blog') }}" class="text-sm font-medium text-link hover:underline">View all articles &rarr;</a>
         </div>
@@ -431,8 +441,8 @@
 <section class="bg-bg py-20">
     <div class="mx-auto w-full max-w-shell px-margin flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
         <div class="space-y-2">
-            <h2 class="font-display text-3xl sm:text-4xl font-heading tracking-heading">Bring your API records together in Daxivo Console.</h2>
-            <p class="text-text-muted">Schedule a walkthrough of our AI-powered governance workspace, roles, and release workflow.</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-heading tracking-heading">Building Better Business Connections</h2>
+            <p class="text-text-muted">Connect systems, share information easily, and reduce manual work with Daxivo API Nexus. Keep your business operations simple and connected.</p>
         </div>
         <a href="{{ route('contact') }}" class="inline-flex items-center gap-3 self-start bg-accent px-6 py-3.5 text-base font-medium text-on-accent hover:bg-accent-hover transition-quiet">
             <span>Request a demo</span>
