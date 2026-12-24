@@ -30,7 +30,9 @@
                 <text x="310" y="62" text-anchor="middle" fill="#10b981" font-size="10" font-weight="600">Audit</text>
                 <text x="310" y="77" text-anchor="middle" fill="var(--dax-text-faint)" font-size="9">Sign-off</text>
             </svg>
-            <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=900&q=80" alt="Engineering team reviewing API architecture" loading="lazy" class="w-full h-40 object-cover border border-border bg-plate">
+            <div class="bg-white/95 border border-border p-2">
+                <img src="{{ asset('images/feature-ai-core.png') }}" alt="Daxivo AI Intelligence and API Governance Core" loading="lazy" class="w-full h-52 object-contain">
+            </div>
         </div>
     </div>
 </section>

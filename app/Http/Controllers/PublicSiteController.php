@@ -310,7 +310,7 @@ class PublicSiteController extends Controller
                 'date' => 'December 10, 2026',
                 'read_time' => '4 min read',
                 'author' => 'Aaradhya Senthilnathan',
-                'image' => 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
+                'image' => asset('images/blog-governance.png'),
                 'excerpt' => 'How growing engineering organizations replace fragmented wikis and manual trackers with Daxivo Console.',
                 'body' => [
                     'When an organization scales past a handful of microservices, API knowledge fragments quickly. Endpoint contracts live in chat threads, deprecation dates sit in spreadsheets, and release sign-offs happen over email.',
@@ -324,7 +324,7 @@ class PublicSiteController extends Controller
                 'date' => 'December 4, 2026',
                 'read_time' => '5 min read',
                 'author' => 'Daxivo Product Team',
-                'image' => 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80',
+                'image' => asset('images/blog-onboarding.png'),
                 'excerpt' => 'Structured endpoint documentation and AI-assisted release notes cut integration delays for SaaS and fintech teams.',
                 'body' => [
                     'Slow partner onboarding directly delays revenue recognition. When external developers cannot verify authentication schemes, request payloads, or active versions, support tickets pile up.',
@@ -337,7 +337,7 @@ class PublicSiteController extends Controller
                 'date' => 'November 26, 2026',
                 'read_time' => '4 min read',
                 'author' => 'Daxivo Engineering',
-                'image' => 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80',
+                'image' => asset('images/blog-deprecations.png'),
                 'excerpt' => 'Use version lifecycle states, compatibility notes, and reviewer checklists to retire legacy endpoints safely.',
                 'body' => [
                     'Retiring an API version without breaking downstream consumers requires coordination between API Managers, Developers, and Reviewers.',

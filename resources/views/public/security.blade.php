@@ -11,17 +11,8 @@
             <h1 class="font-display text-4xl sm:text-5xl font-heading tracking-heading">Access controls and audit records built into Daxivo Console.</h1>
             <p class="text-lg text-text-muted leading-relaxed">Every action in Daxivo Console is scoped to the active workspace and checked against server-side authorization policies.</p>
         </div>
-        <div class="lg:col-span-5 border border-border bg-surface p-6">
-            <svg viewBox="0 0 360 140" class="w-full h-auto" role="img" aria-label="Animated security policy gate diagram">
-                <line x1="70" y1="70" x2="155" y2="70" stroke="#3b82f6" stroke-width="2" class="svg-flow-line" />
-                <line x1="205" y1="70" x2="290" y2="70" stroke="#10b981" stroke-width="2" class="svg-flow-line" />
-                <rect x="20" y="42" width="60" height="56" rx="4" fill="var(--dax-bg)" stroke="var(--dax-border-strong)" stroke-width="1.5" />
-                <text x="50" y="74" text-anchor="middle" fill="var(--dax-text)" font-size="11" font-weight="600">Role</text>
-                <circle cx="180" cy="70" r="28" fill="var(--dax-bg)" stroke="#3b82f6" stroke-width="1.5" class="svg-pulse-ring" />
-                <text x="180" y="74" text-anchor="middle" fill="var(--dax-link)" font-size="11" font-weight="600">Policy</text>
-                <rect x="280" y="42" width="60" height="56" rx="4" fill="var(--dax-bg)" stroke="#10b981" stroke-width="1.5" />
-                <text x="310" y="74" text-anchor="middle" fill="#10b981" font-size="11" font-weight="600">Audit</text>
-            </svg>
+        <div class="lg:col-span-5 border border-border bg-white/95 p-3">
+            <img src="{{ asset('images/feature-releases.png') }}" alt="API Release Audit and Governance Pipeline" loading="lazy" class="w-full h-56 object-contain">
         </div>
     </div>
 </section>

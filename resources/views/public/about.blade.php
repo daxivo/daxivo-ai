@@ -15,8 +15,17 @@
                 <a href="{{ route('platform') }}" class="inline-flex items-center gap-2 border border-border-strong bg-surface px-6 py-3 text-base font-medium text-text hover:border-link transition-quiet">Explore Daxivo Console</a>
             </div>
         </div>
-        <div class="lg:col-span-5">
-            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80" alt="Modern engineering workspace" loading="lazy" class="w-full h-64 object-cover border border-border bg-plate">
+        <div class="lg:col-span-5 space-y-4">
+            <div class="border border-border bg-white/95 p-4 flex items-center justify-center">
+                <img src="{{ asset('images/daxivo-wordmark.png') }}" alt="Daxivo wordmark" class="h-12 object-contain">
+            </div>
+            <div class="border border-border bg-surface p-4 flex items-center gap-4">
+                <img src="{{ asset('images/founder-portrait.png') }}" alt="Aaradhya Senthilnathan — Founder, Daxivo" loading="lazy" class="h-16 w-16 rounded-full object-cover border border-border-strong shrink-0">
+                <div class="text-sm">
+                    <div class="font-strong text-text">Aaradhya Senthilnathan</div>
+                    <div class="text-xs text-text-muted">Founder · Daxivo Analytics Solutions (Pvt) Ltd</div>
+                </div>
+            </div>
         </div>
     </div>
 </section>

@@ -6,7 +6,8 @@
     <title>@yield('title', 'Daxivo — Every API, documented and accounted for')</title>
     <meta name="description" content="@yield('meta_description', 'Register APIs, document endpoints, track versions and coordinate integrations in one workspace.')">
     <link rel="preload" href="{{ asset('theme/halden/assets/fonts/archivo-latin-wght-normal-E0tuGl4L.woff2') }}" as="font" type="font/woff2" crossorigin="anonymous">
-    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/daxivo-icon.png') }}">
     <meta property="og:image" content="{{ asset('images/daxivo-og.jpg') }}">
     <script>
         try {

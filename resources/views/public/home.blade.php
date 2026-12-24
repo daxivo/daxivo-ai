@@ -44,56 +44,9 @@
                     </span>
                 </div>
 
-                <!-- Custom SVG Generated Animation: AI API Governance Pipeline -->
-                <div class="border border-border bg-bg p-4">
-                    <svg viewBox="0 0 560 150" class="w-full h-auto" role="img" aria-label="Animated API governance pipeline from Inventory to Release Approval">
-                        <!-- Flowing connector lines -->
-                        <line x1="108" y1="68" x2="188" y2="68" stroke="currentColor" stroke-opacity="0.25" stroke-width="2" />
-                        <line x1="108" y1="68" x2="188" y2="68" stroke="#3b82f6" stroke-width="2" class="svg-flow-line" />
-
-                        <line x1="268" y1="68" x2="348" y2="68" stroke="currentColor" stroke-opacity="0.25" stroke-width="2" />
-                        <line x1="268" y1="68" x2="348" y2="68" stroke="#3b82f6" stroke-width="2" class="svg-flow-line" />
-
-                        <line x1="428" y1="68" x2="462" y2="68" stroke="currentColor" stroke-opacity="0.25" stroke-width="2" />
-                        <line x1="428" y1="68" x2="462" y2="68" stroke="#10b981" stroke-width="2" class="svg-flow-line" />
-
-                        <!-- Node 1: Inventory -->
-                        <g class="svg-float-slow">
-                            <rect x="16" y="34" width="92" height="68" rx="4" fill="var(--dax-surface)" stroke="var(--dax-border-strong)" stroke-width="1.5" />
-                            <circle cx="62" cy="56" r="10" fill="none" stroke="#3b82f6" stroke-width="1.5" class="svg-pulse-ring" />
-                            <circle cx="62" cy="56" r="4" fill="#3b82f6" />
-                            <text x="62" y="86" text-anchor="middle" fill="var(--dax-text)" font-size="11" font-weight="600">API Record</text>
-                        </g>
-
-                        <!-- Node 2: AI Spec & Docs -->
-                        <g>
-                            <rect x="188" y="34" width="92" height="68" rx="4" fill="var(--dax-surface)" stroke="#3b82f6" stroke-width="1.5" />
-                            <circle cx="234" cy="56" r="10" fill="none" stroke="#60a5fa" stroke-width="1.5" class="svg-pulse-ring" />
-                            <circle cx="234" cy="56" r="4" fill="#60a5fa" />
-                            <text x="234" y="86" text-anchor="middle" fill="var(--dax-text)" font-size="11" font-weight="600">AI Specs</text>
-                        </g>
-
-                        <!-- Node 3: Tests & Audit -->
-                        <g class="svg-float-slow">
-                            <rect x="348" y="34" width="92" height="68" rx="4" fill="var(--dax-surface)" stroke="var(--dax-border-strong)" stroke-width="1.5" />
-                            <circle cx="394" cy="56" r="10" fill="none" stroke="#3b82f6" stroke-width="1.5" class="svg-pulse-ring" />
-                            <circle cx="394" cy="56" r="4" fill="#3b82f6" />
-                            <text x="394" y="86" text-anchor="middle" fill="var(--dax-text)" font-size="11" font-weight="600">Test Log</text>
-                        </g>
-
-                        <!-- Node 4: Release Approved -->
-                        <g>
-                            <rect x="462" y="34" width="84" height="68" rx="4" fill="var(--dax-surface)" stroke="#10b981" stroke-width="1.5" />
-                            <circle cx="504" cy="56" r="10" fill="none" stroke="#10b981" stroke-width="1.5" class="svg-pulse-ring" />
-                            <path d="M499 56 l3.5 3.5 6-7" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                            <text x="504" y="86" text-anchor="middle" fill="var(--dax-text)" font-size="11" font-weight="600">Approved</text>
-                        </g>
-
-                        <text x="16" y="132" fill="var(--dax-text-faint)" font-size="10">1. Register</text>
-                        <text x="188" y="132" fill="var(--dax-text-faint)" font-size="10">2. Document</text>
-                        <text x="348" y="132" fill="var(--dax-text-faint)" font-size="10">3. Verify</text>
-                        <text x="462" y="132" fill="#10b981" font-size="10">4. Release</text>
-                    </svg>
+                <!-- Custom Isometric AI Governance Visual -->
+                <div class="border border-border bg-white/95 overflow-hidden rounded-sm">
+                    <img src="{{ asset('images/feature-ai-core.png') }}" alt="Daxivo AI Intelligence and API Governance Core" class="w-full h-56 object-contain p-2">
                 </div>
 
                 <!-- Lottie & Workspace Snapshot -->
@@ -163,7 +116,7 @@
                     'headline' => 'Organize All Your APIs',
                     'desc' => 'Manage API information in one place. Keep records organized, review important details, and access information easily whenever needed.',
                     'route' => route('products.show', 'api-portfolio'),
-                    'image' => 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80',
+                    'image' => asset('images/feature-api-portfolio.png'),
                     'icon' => 'M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375',
                 ],
                 'endpoint-documentation' => [
@@ -171,7 +124,7 @@
                     'headline' => 'Keep Information Clear and Updated',
                     'desc' => 'Create and maintain clear documentation. Help team members find important information quickly and easily.',
                     'route' => route('products.show', 'endpoint-documentation'),
-                    'image' => 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80',
+                    'image' => asset('images/feature-endpoint-docs.png'),
                     'icon' => 'M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5',
                 ],
                 'versions' => [
@@ -179,7 +132,7 @@
                     'headline' => 'Keep Every Update on Track',
                     'desc' => 'Track different versions, record updates, and review changes to keep information accurate and organized.',
                     'route' => route('products.show', 'versions'),
-                    'image' => 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80',
+                    'image' => asset('images/feature-versions.png'),
                     'icon' => 'M7.5 21 3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5',
                 ],
                 'integrations' => [
@@ -187,7 +140,7 @@
                     'headline' => 'Bring Different Systems Together',
                     'desc' => 'Connect different systems and services. Keep connections organized and make everyday work simpler.',
                     'route' => route('products.show', 'integrations'),
-                    'image' => 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80',
+                    'image' => asset('images/feature-integrations.png'),
                     'icon' => 'M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244',
                 ],
                 'testing-releases' => [
@@ -195,7 +148,7 @@
                     'headline' => 'Manage Updates with Confidence',
                     'desc' => 'Organize testing activities, review results, and track release progress to keep work running smoothly.',
                     'route' => route('products.show', 'testing-releases'),
-                    'image' => 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80',
+                    'image' => asset('images/feature-releases.png'),
                     'icon' => 'M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z',
                 ],
                 'reports' => [
@@ -203,7 +156,7 @@
                     'headline' => 'Understand Progress at a Glance',
                     'desc' => 'Review important information, monitor activities, and track overall progress through clear and organized reports.',
                     'route' => route('products.show', 'reports'),
-                    'image' => 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80',
+                    'image' => asset('images/feature-reports.png'),
                     'icon' => 'M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z',
                 ],
             ];
@@ -234,11 +187,11 @@
                         <span>Explore {{ $tab['label'] }}</span> &rarr;
                     </a>
                 </div>
-                <div class="border border-border bg-bg overflow-hidden">
-                    <img src="{{ $tab['image'] }}" alt="Daxivo Console {{ $tab['label'] }} preview" loading="lazy" class="w-full h-52 object-cover bg-plate">
-                    <div class="p-4 text-xs text-text-muted flex items-center justify-between">
+                <div class="border border-border bg-white/95 overflow-hidden">
+                    <img src="{{ $tab['image'] }}" alt="Daxivo Console {{ $tab['label'] }} preview" loading="lazy" class="w-full h-64 object-contain p-3">
+                    <div class="p-4 bg-bg text-xs text-text-muted flex items-center justify-between border-t border-border">
                         <span class="case-label text-text-faint">{{ $tab['label'] }}</span>
-                        <span>Daxivo Console · Workspace Scoped</span>
+                        <span>Daxivo API Nexus · Workspace Scoped</span>
                     </div>
                 </div>
             </div>
@@ -345,9 +298,9 @@
 
         <div class="grid gap-6 md:grid-cols-3">
             @foreach([
-                ['quote' => 'Moving our API inventory and release checklists into Daxivo API Nexus cut partner integration onboarding from three weeks to four days.', 'author' => 'Daniel Martin', 'role' => 'TechNova Solutions | Project Manager', 'rating' => '5.0 / 5 · Governance', 'initials' => 'DM'],
-                ['quote' => 'Our reviewers finally have one place to verify endpoint specs, test results, and deprecation notes before signing off on a release.', 'author' => 'Sarah Williams', 'role' => 'CloudBridge Technologies | Operations Manager', 'rating' => '5.0 / 5 · Release Workflow', 'initials' => 'SW'],
-                ['quote' => 'Daxivo gives our business stakeholders clear visibility into which APIs are active, deprecated, or awaiting integration without digging through Git.', 'author' => 'Michael Anderson', 'role' => 'DigitalCore Systems | Software Development Manager', 'rating' => '4.8 / 5 · Portfolio Visibility', 'initials' => 'MA'],
+                ['quote' => 'Moving our API inventory and release checklists into Daxivo API Nexus cut partner integration onboarding from three weeks to four days.', 'author' => 'Daniel Martin', 'role' => 'TechNova Solutions | Project Manager', 'rating' => '5.0 / 5 · Governance', 'initials' => 'DM', 'avatar' => asset('images/avatar-daniel.png')],
+                ['quote' => 'Our reviewers finally have one place to verify endpoint specs, test results, and deprecation notes before signing off on a release.', 'author' => 'Sarah Williams', 'role' => 'CloudBridge Technologies | Operations Manager', 'rating' => '5.0 / 5 · Release Workflow', 'initials' => 'SW', 'avatar' => asset('images/avatar-sarah.png')],
+                ['quote' => 'Daxivo gives our business stakeholders clear visibility into which APIs are active, deprecated, or awaiting integration without digging through Git.', 'author' => 'Michael Anderson', 'role' => 'DigitalCore Systems | Software Development Manager', 'rating' => '4.8 / 5 · Portfolio Visibility', 'initials' => 'MA', 'avatar' => null],
             ] as $item)
                 <div class="border border-border bg-surface p-6 flex flex-col justify-between space-y-6">
                     <div class="space-y-3">
@@ -355,7 +308,11 @@
                         <p class="text-sm text-text leading-relaxed">"{{ $item['quote'] }}"</p>
                     </div>
                     <div class="border-t border-border pt-4 flex items-center gap-3 text-xs">
-                        <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-accent text-on-accent font-semibold">{{ $item['initials'] }}</span>
+                        @if(!empty($item['avatar']))
+                            <img src="{{ $item['avatar'] }}" alt="{{ $item['author'] }}" loading="lazy" class="h-10 w-10 rounded-full object-cover border border-border-strong shrink-0">
+                        @else
+                            <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-accent text-on-accent font-semibold shrink-0">{{ $item['initials'] }}</span>
+                        @endif
                         <div>
                             <div class="font-strong text-text">{{ $item['author'] }}</div>
                             <div class="text-text-muted">{{ $item['role'] }}</div>
@@ -379,15 +336,15 @@
         </div>
         <div class="grid gap-6 md:grid-cols-3">
             <a href="{{ route('blog.show', 'ai-powered-api-governance') }}" class="border border-border bg-surface overflow-hidden hover:border-link transition-quiet block">
-                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="API governance analytics" loading="lazy" class="w-full h-40 object-cover bg-plate">
+                <img src="{{ asset('images/blog-governance.png') }}" alt="Why AI-Powered API Governance Beats Scattered Spreadsheets" loading="lazy" class="w-full h-48 object-cover bg-plate">
                 <div class="p-6 space-y-2">
                     <div class="text-xs text-text-faint case-label">Governance</div>
                     <h3 class="font-display text-lg font-heading">Why AI-Powered API Governance Beats Scattered Spreadsheets</h3>
-                    <p class="text-sm text-text-muted">Replace fragmented wikis with Daxivo Console.</p>
+                    <p class="text-sm text-text-muted">Replace fragmented wikis with Daxivo API Nexus.</p>
                 </div>
             </a>
             <a href="{{ route('blog.show', 'faster-partner-onboarding-daxivo-console') }}" class="border border-border bg-surface overflow-hidden hover:border-link transition-quiet block">
-                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="Engineering collaboration" loading="lazy" class="w-full h-40 object-cover bg-plate">
+                <img src="{{ asset('images/blog-onboarding.png') }}" alt="Reducing Partner Onboarding Time with Daxivo Console" loading="lazy" class="w-full h-48 object-cover bg-plate">
                 <div class="p-6 space-y-2">
                     <div class="text-xs text-text-faint case-label">Business Value</div>
                     <h3 class="font-display text-lg font-heading">Reducing Partner Onboarding Time with Daxivo Console</h3>
@@ -395,7 +352,7 @@
                 </div>
             </a>
             <a href="{{ route('blog.show', 'zero-surprise-api-deprecations') }}" class="border border-border bg-surface overflow-hidden hover:border-link transition-quiet block">
-                <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80" alt="Server infrastructure" loading="lazy" class="w-full h-40 object-cover bg-plate">
+                <img src="{{ asset('images/blog-deprecations.png') }}" alt="Planning Zero-Surprise API Deprecations Across Squads" loading="lazy" class="w-full h-48 object-cover bg-plate">
                 <div class="p-6 space-y-2">
                     <div class="text-xs text-text-faint case-label">Engineering</div>
                     <h3 class="font-display text-lg font-heading">Planning Zero-Surprise API Deprecations Across Squads</h3>

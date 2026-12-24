@@ -5,12 +5,12 @@
 
 @php
     $productImages = [
-        'api-portfolio' => 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80',
-        'endpoint-documentation' => 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80',
-        'versions' => 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80',
-        'integrations' => 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80',
-        'testing-releases' => 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80',
-        'reports' => 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80',
+        'api-portfolio' => asset('images/feature-api-portfolio.png'),
+        'endpoint-documentation' => asset('images/feature-endpoint-docs.png'),
+        'versions' => asset('images/feature-versions.png'),
+        'integrations' => asset('images/feature-integrations.png'),
+        'testing-releases' => asset('images/feature-releases.png'),
+        'reports' => asset('images/feature-reports.png'),
     ];
     $heroImg = $productImages[$slug] ?? $productImages['api-portfolio'];
 @endphp
@@ -29,8 +29,8 @@
                 </a>
             </div>
         </div>
-        <div class="lg:col-span-5">
-            <img src="{{ $heroImg }}" alt="{{ $product['title'] }} in Daxivo Console" loading="lazy" class="w-full h-64 object-cover border border-border bg-plate">
+        <div class="lg:col-span-5 bg-white/95 border border-border p-3">
+            <img src="{{ $heroImg }}" alt="{{ $product['title'] }} in Daxivo Console" loading="lazy" class="w-full h-64 object-contain">
         </div>
     </div>
 </section>
