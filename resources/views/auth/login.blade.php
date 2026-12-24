@@ -10,14 +10,8 @@
 <body class="min-h-screen bg-[#0b0f17] text-slate-100 font-sans antialiased flex items-center justify-center px-4 py-12">
     <div class="w-full max-w-md rounded-sm border border-slate-800 bg-[#141a29] p-8 shadow-2xl">
         <div class="mb-6 flex items-center justify-between">
-            <a href="{{ route('home') }}" class="flex items-center gap-2.5 text-lg font-semibold text-white">
-                <svg width="24" height="24" viewBox="0 0 7 7" class="shrink-0" aria-hidden="true">
-                    <rect x="0" y="0" width="3" height="3" fill="#2563eb"></rect>
-                    <rect x="4" y="0" width="3" height="3" class="fill-slate-400 opacity-45"></rect>
-                    <rect x="0" y="4" width="3" height="3" class="fill-slate-400 opacity-45"></rect>
-                    <rect x="4" y="4" width="3" height="3" fill="#ffffff"></rect>
-                </svg>
-                <span class="font-display">Daxivo <span class="text-xs font-normal text-blue-400">Console</span></span>
+            <a href="{{ route('home') }}" class="flex items-center text-white">
+                <x-daxivo-logo subtitle="Console" />
             </a>
             <a href="{{ route('home') }}" class="text-xs text-slate-400 hover:text-white">Back to website</a>
         </div>

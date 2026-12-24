@@ -6,7 +6,8 @@
     <title>@yield('title', 'Daxivo — Every API, documented and accounted for')</title>
     <meta name="description" content="@yield('meta_description', 'Register APIs, document endpoints, track versions and coordinate integrations in one workspace.')">
     <link rel="preload" href="{{ asset('theme/halden/assets/fonts/archivo-latin-wght-normal-E0tuGl4L.woff2') }}" as="font" type="font/woff2" crossorigin="anonymous">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7'%3E%3Crect x='0' y='0' width='3' height='3' fill='%232563eb'/%3E%3Crect x='4' y='0' width='3' height='3' fill='%2394a3b8'/%3E%3Crect x='0' y='4' width='3' height='3' fill='%2394a3b8'/%3E%3Crect x='4' y='4' width='3' height='3' fill='%23ffffff'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+    <meta property="og:image" content="{{ asset('images/daxivo-og.jpg') }}">
     <script>
         try {
             var t = localStorage.getItem('daxivo-theme') || 'dark';
@@ -58,14 +59,8 @@
     <header class="z-30 w-full sticky top-0 border-b border-border bg-surface text-text">
         <div class="mx-auto w-full max-w-shell px-margin flex h-16 items-stretch justify-between lg:h-18">
             <div class="flex items-stretch">
-                <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5 mr-8 self-center xl:mr-12" aria-label="Daxivo — home">
-                    <svg width="24" height="24" viewBox="0 0 7 7" class="shrink-0" aria-hidden="true">
-                        <rect x="0" y="0" width="3" height="3" class="fill-accent"></rect>
-                        <rect x="4" y="0" width="3" height="3" class="fill-text opacity-35"></rect>
-                        <rect x="0" y="4" width="3" height="3" class="fill-text opacity-35"></rect>
-                        <rect x="4" y="4" width="3" height="3" class="fill-text"></rect>
-                    </svg>
-                    <span class="font-display font-wordmark tracking-wordmark text-xl text-text">Daxivo</span>
+                <a href="{{ route('home') }}" class="inline-flex items-center mr-8 self-center xl:mr-12 text-text" aria-label="Daxivo — home">
+                    <x-daxivo-logo />
                 </a>
 
                 <nav aria-label="Main" class="hidden items-stretch xl:flex">
@@ -269,14 +264,8 @@
 <!-- Minimal Header for NIM Demo -->
 <header class="z-30 w-full sticky top-0 border-b border-border bg-surface text-text">
     <div class="mx-auto w-full max-w-shell px-margin flex h-16 items-center justify-between gap-4">
-        <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5" aria-label="Daxivo — home">
-            <svg width="24" height="24" viewBox="0 0 7 7" class="shrink-0" aria-hidden="true">
-                <rect x="0" y="0" width="3" height="3" class="fill-accent"></rect>
-                <rect x="4" y="0" width="3" height="3" class="fill-text opacity-35"></rect>
-                <rect x="0" y="4" width="3" height="3" class="fill-text opacity-35"></rect>
-                <rect x="4" y="4" width="3" height="3" class="fill-text"></rect>
-            </svg>
-            <span class="font-display font-wordmark tracking-wordmark text-xl text-text">Daxivo</span>
+        <a href="{{ route('home') }}" class="inline-flex items-center text-text" aria-label="Daxivo — home">
+            <x-daxivo-logo />
         </a>
         <nav aria-label="Demo navigation" class="hidden md:flex items-center gap-6 text-sm text-text-muted">
             <a href="#explorer" class="hover:text-link">Explorer</a>
@@ -317,14 +306,8 @@
     <div class="mx-auto w-full max-w-shell px-margin py-16">
         <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
             <div class="lg:col-span-4 space-y-5">
-                <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5">
-                    <svg width="22" height="22" viewBox="0 0 7 7" class="shrink-0" aria-hidden="true">
-                        <rect x="0" y="0" width="3" height="3" class="fill-accent"></rect>
-                        <rect x="4" y="0" width="3" height="3" class="fill-on-ink opacity-35"></rect>
-                        <rect x="0" y="4" width="3" height="3" class="fill-on-ink opacity-35"></rect>
-                        <rect x="4" y="4" width="3" height="3" class="fill-on-ink"></rect>
-                    </svg>
-                    <span class="font-display font-wordmark text-lg">Daxivo</span>
+                <a href="{{ route('home') }}" class="inline-flex items-center text-on-ink" aria-label="Daxivo — home">
+                    <x-daxivo-logo />
                 </a>
                 <p class="text-sm text-on-ink-muted leading-relaxed max-w-sm">
                     The AI-powered API governance platform for engineering and product teams that treat APIs as core business infrastructure.

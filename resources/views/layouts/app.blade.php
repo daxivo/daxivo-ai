@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Daxivo Console') — Daxivo</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="preload" href="{{ asset('theme/halden/assets/fonts/archivo-latin-wght-normal-E0tuGl4L.woff2') }}" as="font" type="font/woff2" crossorigin="anonymous">
     <script>
         (function() {
@@ -38,14 +39,8 @@
         <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
                class="fixed inset-y-0 left-0 z-40 w-64 transform border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-[#141a29] transition-transform duration-200 lg:static lg:translate-x-0 flex flex-col">
             <div class="flex h-16 items-center justify-between px-5 border-b border-slate-200 dark:border-slate-800">
-                <a href="{{ route('home') }}" class="flex items-center gap-2.5 text-lg font-semibold tracking-tight text-slate-900 dark:text-white" title="Daxivo Public Website">
-                    <svg width="22" height="22" viewBox="0 0 7 7" class="shrink-0" aria-hidden="true">
-                        <rect x="0" y="0" width="3" height="3" fill="#2563eb"></rect>
-                        <rect x="4" y="0" width="3" height="3" class="fill-slate-400 opacity-45"></rect>
-                        <rect x="0" y="4" width="3" height="3" class="fill-slate-400 opacity-45"></rect>
-                        <rect x="4" y="4" width="3" height="3" class="fill-slate-900 dark:fill-white"></rect>
-                    </svg>
-                    <span class="font-display">Daxivo <span class="text-xs font-normal text-blue-500">Console</span></span>
+                <a href="{{ route('home') }}" class="flex items-center text-slate-900 dark:text-white" title="Daxivo Public Website">
+                    <x-daxivo-logo subtitle="Console" />
                 </a>
                 <button type="button" @click="sidebarOpen = false" class="lg:hidden rounded p-1 text-slate-500 hover:text-slate-900 dark:hover:text-white" aria-label="Close navigation">
                     <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
