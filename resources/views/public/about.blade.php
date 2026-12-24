@@ -28,8 +28,11 @@
             <p class="text-sm text-text-muted leading-relaxed">Daxivo builds <strong>Daxivo Console</strong>, an AI-powered API portfolio and integration governance platform. Teams use it to register APIs, document endpoints and versions, coordinate integration tasks, record test results, approve releases, and summarize usage data.</p>
         </div>
         <div class="border border-border bg-surface p-6 space-y-3">
-            <h2 class="font-display text-xl font-heading">Registered office</h2>
+            <h2 class="font-display text-xl font-heading">Registered office &amp; official profiles</h2>
             <p class="text-sm text-text-muted leading-relaxed">Daxivo Analytics Solutions (Pvt) Ltd<br>No. 33, Station Road<br>Matara, 81000<br>Sri Lanka</p>
+            <div class="pt-2">
+                <x-social-links size="sm" :show-labels="true" class="text-text-muted" />
+            </div>
         </div>
     </div>
 </section>

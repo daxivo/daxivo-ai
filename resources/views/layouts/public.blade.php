@@ -16,6 +16,23 @@
         } catch (e) {}
     </script>
     @vite(['resources/css/public.css', 'resources/js/public.js'])
+    <script type="application/ld+json">
+    {!! json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'Organization',
+        'name' => 'Daxivo Analytics Solutions (Pvt) Ltd',
+        'url' => url('/'),
+        'logo' => asset('images/daxivo-logo.svg'),
+        'sameAs' => [
+            'https://www.crunchbase.com/organization/daxivo-analytics-solutions',
+            'https://www.f6s.com/daxivo-analytics-solutions',
+            'https://www.facebook.com/daxivo.net/',
+            'https://medium.com/@daxivo/',
+            'https://www.youtube.com/@DaxivoAnalyticsSolutions',
+            'https://www.linkedin.com/company/daxivo-analytics-solutions/',
+        ],
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+    </script>
     @stack('head')
 </head>
 <body class="min-h-screen flex flex-col bg-bg text-text font-sans antialiased">
@@ -31,6 +48,7 @@
                 <span>Try the NVIDIA NIM concept demo</span>
             </a>
             <nav aria-label="Utility" class="flex h-full items-center gap-6">
+                <x-social-links size="sm" class="pr-2 border-r border-border text-text-muted" />
                 <a href="{{ route('documentation') }}" class="transition-quiet hover:text-link">Documentation</a>
                 <a href="{{ route('contact') }}" class="transition-quiet hover:text-link">Support</a>
                 <a href="{{ route('login') }}" class="transition-quiet hover:text-link">Sign in</a>
@@ -255,6 +273,9 @@
                 <a href="{{ route('plans') }}" class="py-2.5 border-b border-border">Plans</a>
                 <a href="{{ route('about') }}" class="py-2.5 border-b border-border">About</a>
                 <a href="{{ route('login') }}" class="py-2.5 border-b border-border">Sign in</a>
+                <div class="py-3 border-b border-border">
+                    <x-social-links size="sm" class="text-text-muted" />
+                </div>
                 <a href="{{ route('contact') }}" class="mt-4 inline-flex justify-center bg-accent px-5 py-3 text-on-accent">Request a demo</a>
             </div>
         </div>
@@ -321,6 +342,10 @@
                     Daxivo Analytics Solutions (Pvt) Ltd<br>
                     No. 33, Station Road, Matara, 81000, Sri Lanka
                 </p>
+                <div class="pt-2 space-y-2">
+                    <p class="text-xs tracking-label text-on-ink-muted case-label">Profiles &amp; Social</p>
+                    <x-social-links size="sm" class="text-on-ink-muted" />
+                </div>
             </div>
 
             <nav aria-label="Footer" class="lg:col-span-8 grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-5">
