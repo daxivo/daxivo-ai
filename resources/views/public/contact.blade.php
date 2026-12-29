@@ -19,10 +19,14 @@
                 <p class="text-base text-text-muted leading-relaxed">Tell us about your API portfolio and team structure. We will follow up via email to schedule a walkthrough of Daxivo Console.</p>
             </div>
             <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80" alt="Product walkthrough and consultation" loading="lazy" class="w-full h-48 object-cover border border-border bg-plate">
-            <div class="border-t border-border pt-6 text-sm text-text-muted space-y-3">
+            <div class="border-t border-border pt-6 text-sm text-text-muted space-y-4">
                 <div>
-                    <p class="font-strong text-text">Daxivo Analytics Solutions (Pvt) Ltd</p>
+                    <p class="font-strong text-text">Daxivo Analytics Solutions (Pvt) Ltd — Sri Lanka</p>
                     <p>No. 33, Station Road, Matara, 81000, Sri Lanka</p>
+                </div>
+                <div>
+                    <p class="font-strong text-text">Daxivo Analytics Solutions LLC — United States</p>
+                    <p>8 The Green, Suite A, Dover, DE 19901, United States</p>
                 </div>
                 <x-social-links size="sm" :show-labels="true" />
             </div>

@@ -25,11 +25,12 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [PublicSiteController::class, 'home'])->name('home');
 Route::get('/platform', [PublicSiteController::class, 'platform'])->name('platform');
 Route::get('/security', [PublicSiteController::class, 'security'])->name('security');
+Route::get('/products', [PublicSiteController::class, 'products'])->name('products.index');
 Route::get('/products/{slug}', [PublicSiteController::class, 'product'])->name('products.show');
 Route::get('/use-cases/{slug}', [PublicSiteController::class, 'useCase'])->name('use-cases.show');
 Route::get('/plans', [PublicSiteController::class, 'plans'])->name('plans');
+Route::post('/plans/checkout', [PublicSiteController::class, 'checkout'])->name('plans.checkout');
 Route::get('/about', [PublicSiteController::class, 'about'])->name('about');
-Route::get('/careers', [PublicSiteController::class, 'careers'])->name('careers');
 Route::get('/contact', [PublicSiteController::class, 'contact'])->name('contact');
 Route::post('/contact', [PublicSiteController::class, 'submitContact'])->name('contact.submit');
 Route::get('/faqs', [PublicSiteController::class, 'faqs'])->name('faqs');
@@ -46,6 +47,8 @@ Route::get('/login', [AuthController::class, 'showLogin'])->name('login')->middl
 Route::post('/login', [AuthController::class, 'login'])->name('login.submit')->middleware('guest');
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register')->middleware('guest');
 Route::post('/register', [AuthController::class, 'register'])->name('register.submit')->middleware('guest');
+Route::get('/auth/google', [AuthController::class, 'redirectToGoogle'])->name('auth.google')->middleware('guest');
+Route::get('/auth/google/callback', [AuthController::class, 'handleGoogleCallback'])->name('auth.google.callback')->middleware('guest');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
 
 Route::redirect('/dashboard', '/app/dashboard');

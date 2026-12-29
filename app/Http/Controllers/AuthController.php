@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
+use Laravel\Socialite\Facades\Socialite;
 
 class AuthController extends Controller
 {
@@ -148,5 +149,114 @@ class AuthController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()->route('login')->with('status', 'You have been signed out.');
+    }
+
+    public function redirectToGoogle(): RedirectResponse
+    {
+        if (! config('services.google.client_id') || ! config('services.google.client_secret')) {
+            return redirect()->route('login')->withErrors([
+                'email' => 'Google Sign-In is not configured yet. Please add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in .env.',
+            ]);
+        }
+
+        return Socialite::driver('google')->redirect();
+    }
+
+    public function handleGoogleCallback(Request $request): RedirectResponse
+    {
+        if (! config('services.google.client_id') || ! config('services.google.client_secret')) {
+            return redirect()->route('login')->withErrors([
+                'email' => 'Google Sign-In is not configured yet.',
+            ]);
+        }
+
+        try {
+            $googleUser = Socialite::driver('google')->user();
+        } catch (\Throwable $e) {
+            return redirect()->route('login')->withErrors([
+                'email' => 'Google authentication failed or was cancelled. Please try again.',
+            ]);
+        }
+
+        $email = $googleUser->getEmail();
+        if (! $email) {
+            return redirect()->route('login')->withErrors([
+                'email' => 'Google did not provide an email address for this account.',
+            ]);
+        }
+
+        $user = User::where('email', $email)->first();
+
+        if ($user) {
+            if (! $user->is_active) {
+                return redirect()->route('login')->withErrors([
+                    'email' => 'Your account is inactive. Please contact your workspace administrator.',
+                ]);
+            }
+        } else {
+            $name = $googleUser->getName() ?: 'Daxivo User';
+            $orgName = $name . "'s Organization";
+
+            $user = DB::transaction(function () use ($name, $email, $orgName) {
+                $orgSlugBase = Str::slug($orgName) ?: 'organization';
+                $orgSlug = $orgSlugBase;
+                $i = 1;
+                while (Organization::where('slug', $orgSlug)->exists()) {
+                    $orgSlug = "{$orgSlugBase}-{$i}";
+                    $i++;
+                }
+
+                $org = Organization::create([
+                    'name' => $orgName,
+                    'slug' => $orgSlug,
+                    'contact_email' => $email,
+                ]);
+
+                $wsSlug = $orgSlug . '-primary';
+                $workspace = Workspace::create([
+                    'organization_id' => $org->id,
+                    'name' => 'Primary Workspace',
+                    'slug' => $wsSlug,
+                    'description' => 'Default workspace for ' . $orgName,
+                    'is_demo' => false,
+                ]);
+
+                foreach ([
+                    ['name' => 'Production', 'slug' => 'production', 'is_production' => true],
+                    ['name' => 'Staging', 'slug' => 'staging', 'is_production' => false],
+                ] as $env) {
+                    Environment::create([
+                        'workspace_id' => $workspace->id,
+                        'name' => $env['name'],
+                        'slug' => $env['slug'],
+                        'is_production' => $env['is_production'],
+                    ]);
+                }
+
+                $adminRole = Role::firstOrCreate(
+                    ['slug' => 'administrator'],
+                    ['name' => 'Administrator', 'description' => 'Full access to users, settings, audit logs, APIs, and releases.']
+                );
+
+                $created = User::create([
+                    'organization_id' => $org->id,
+                    'role_id' => $adminRole->id,
+                    'current_workspace_id' => $workspace->id,
+                    'name' => $name,
+                    'email' => $email,
+                    'password' => Hash::make(Str::random(32)),
+                    'is_active' => true,
+                ]);
+                $created->workspaces()->attach($workspace->id);
+
+                return $created;
+            });
+        }
+
+        Auth::login($user, true);
+        $request->session()->regenerate();
+        AuditLog::record('auth.google_login', $user, null, ['email' => $user->email], $user->current_workspace_id);
+
+        return redirect()->intended(route('app.dashboard'));
     }
 }

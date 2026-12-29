@@ -27,19 +27,13 @@ class DaxivoCrudAndPublicSiteTest extends TestCase
             '/',
             '/platform',
             '/security',
-            '/products/api-portfolio',
-            '/products/endpoint-documentation',
-            '/products/versions',
-            '/products/integrations',
-            '/products/testing-releases',
-            '/products/reports',
+            '/products',
             '/use-cases/api-developers',
             '/use-cases/integration-engineers',
             '/use-cases/platform-teams',
             '/use-cases/saas-companies',
             '/plans',
             '/about',
-            '/careers',
             '/contact',
             '/faqs',
             '/blog',
@@ -63,6 +57,9 @@ class DaxivoCrudAndPublicSiteTest extends TestCase
             $this->assertStringNotContainsString('halden', $body, "Found visible 'halden' on {$path}");
             $this->assertStringNotContainsString('lorem', $body, "Found 'lorem' on {$path}");
         }
+
+        $this->get('/products/api-portfolio')->assertRedirect(route('products.index') . '#api-portfolio');
+        $this->get('/careers')->assertNotFound();
     }
 
     public function test_contact_form_persists_lead_and_blocks_honeypot(): void

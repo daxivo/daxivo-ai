@@ -45,14 +45,14 @@
                 </div>
 
                 <!-- Custom Isometric AI Governance Visual -->
-                <div class="border border-border bg-white/95 overflow-hidden rounded-sm">
+                <div class="border border-border bg-bg overflow-hidden rounded-sm">
                     <img src="{{ asset('images/feature-ai-core.png') }}" alt="Daxivo AI Intelligence and API Governance Core" class="w-full h-56 object-contain p-2">
                 </div>
 
-                <!-- Lottie & Workspace Snapshot -->
+                <!-- AI & Security Highlights -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                     <div class="border border-border bg-bg p-4 flex items-center gap-3">
-                        <div data-lottie class="w-16 h-12 shrink-0" aria-hidden="true"></div>
+                        <svg class="h-8 w-8 text-link shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/></svg>
                         <div>
                             <div class="font-strong">AI-Assisted Docs</div>
                             <div class="text-xs text-text-muted">Specs, versions &amp; notes</div>
@@ -300,7 +300,7 @@
             @foreach([
                 ['quote' => 'Moving our API inventory and release checklists into Daxivo API Nexus cut partner integration onboarding from three weeks to four days.', 'author' => 'Daniel Martin', 'role' => 'TechNova Solutions | Project Manager', 'rating' => '5.0 / 5 · Governance', 'initials' => 'DM', 'avatar' => asset('images/avatar-daniel.png')],
                 ['quote' => 'Our reviewers finally have one place to verify endpoint specs, test results, and deprecation notes before signing off on a release.', 'author' => 'Sarah Williams', 'role' => 'CloudBridge Technologies | Operations Manager', 'rating' => '5.0 / 5 · Release Workflow', 'initials' => 'SW', 'avatar' => asset('images/avatar-sarah.png')],
-                ['quote' => 'Daxivo gives our business stakeholders clear visibility into which APIs are active, deprecated, or awaiting integration without digging through Git.', 'author' => 'Michael Anderson', 'role' => 'DigitalCore Systems | Software Development Manager', 'rating' => '4.8 / 5 · Portfolio Visibility', 'initials' => 'MA', 'avatar' => null],
+                ['quote' => 'Daxivo gives our business stakeholders clear visibility into which APIs are active, deprecated, or awaiting integration without digging through Git.', 'author' => 'Michael Anderson', 'role' => 'DigitalCore Systems | Software Development Manager', 'rating' => '4.8 / 5 · Portfolio Visibility', 'initials' => 'MA', 'avatar' => 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=256&q=80'],
             ] as $item)
                 <div class="border border-border bg-surface p-6 flex flex-col justify-between space-y-6">
                     <div class="space-y-3">
@@ -336,7 +336,7 @@
         </div>
         <div class="grid gap-6 md:grid-cols-3">
             <a href="{{ route('blog.show', 'ai-powered-api-governance') }}" class="border border-border bg-surface overflow-hidden hover:border-link transition-quiet block">
-                <img src="{{ asset('images/blog-governance.png') }}" alt="Why AI-Powered API Governance Beats Scattered Spreadsheets" loading="lazy" class="w-full h-48 object-cover bg-plate">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80" alt="Why AI-Powered API Governance Beats Scattered Spreadsheets" loading="lazy" class="w-full h-48 object-cover bg-plate">
                 <div class="p-6 space-y-2">
                     <div class="text-xs text-text-faint case-label">Governance</div>
                     <h3 class="font-display text-lg font-heading">Why AI-Powered API Governance Beats Scattered Spreadsheets</h3>
@@ -344,7 +344,7 @@
                 </div>
             </a>
             <a href="{{ route('blog.show', 'faster-partner-onboarding-daxivo-console') }}" class="border border-border bg-surface overflow-hidden hover:border-link transition-quiet block">
-                <img src="{{ asset('images/blog-onboarding.png') }}" alt="Reducing Partner Onboarding Time with Daxivo Console" loading="lazy" class="w-full h-48 object-cover bg-plate">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80" alt="Reducing Partner Onboarding Time with Daxivo Console" loading="lazy" class="w-full h-48 object-cover bg-plate">
                 <div class="p-6 space-y-2">
                     <div class="text-xs text-text-faint case-label">Business Value</div>
                     <h3 class="font-display text-lg font-heading">Reducing Partner Onboarding Time with Daxivo Console</h3>
@@ -352,7 +352,7 @@
                 </div>
             </a>
             <a href="{{ route('blog.show', 'zero-surprise-api-deprecations') }}" class="border border-border bg-surface overflow-hidden hover:border-link transition-quiet block">
-                <img src="{{ asset('images/blog-deprecations.png') }}" alt="Planning Zero-Surprise API Deprecations Across Squads" loading="lazy" class="w-full h-48 object-cover bg-plate">
+                <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80" alt="Planning Zero-Surprise API Deprecations Across Squads" loading="lazy" class="w-full h-48 object-cover bg-plate">
                 <div class="p-6 space-y-2">
                     <div class="text-xs text-text-faint case-label">Engineering</div>
                     <h3 class="font-display text-lg font-heading">Planning Zero-Surprise API Deprecations Across Squads</h3>
@@ -390,6 +390,76 @@
                     </div>
                 </div>
             @endforeach
+        </div>
+    </div>
+</section>
+
+<!-- Interactive Live Demo Preview -->
+<section class="border-b border-border bg-surface py-20" x-data="{ activeTab: 'portfolio' }">
+    <div class="mx-auto w-full max-w-shell px-margin space-y-8">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+            <div class="space-y-2">
+                <p class="text-xs tracking-label text-link case-label">Interactive Live Demo</p>
+                <h2 class="font-display text-3xl font-heading tracking-heading">Experience Daxivo Console Before You Sign Up</h2>
+                <p class="text-sm text-text-muted max-w-2xl">Switch between live workspace views below or launch the full AI-assisted NVIDIA NIM concept demo.</p>
+            </div>
+            <div class="flex flex-wrap gap-3">
+                <a href="{{ route('nim-demo') }}" class="inline-flex items-center gap-2 border border-border-strong bg-bg px-4 py-2.5 text-sm font-medium text-text hover:border-link transition-quiet">
+                    <span>Try NVIDIA NIM Demo</span>
+                    <span aria-hidden="true">&rarr;</span>
+                </a>
+                <a href="{{ route('login') }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-accent px-4 py-2.5 text-sm font-medium text-on-accent hover:bg-accent-hover transition-quiet">
+                    <span>Open Daxivo Console</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="border border-border bg-bg p-6 space-y-5">
+            <div class="flex flex-wrap gap-2 border-b border-border pb-4">
+                <button type="button" @click="activeTab = 'portfolio'" :class="activeTab === 'portfolio' ? 'bg-accent text-on-accent border-accent' : 'bg-surface text-text-muted border-border hover:text-text'" class="px-3.5 py-2 text-xs font-medium border transition-quiet">API Portfolio</button>
+                <button type="button" @click="activeTab = 'release'" :class="activeTab === 'release' ? 'bg-accent text-on-accent border-accent' : 'bg-surface text-text-muted border-border hover:text-text'" class="px-3.5 py-2 text-xs font-medium border transition-quiet">Release Sign-Off</button>
+                <button type="button" @click="activeTab = 'ai'" :class="activeTab === 'ai' ? 'bg-accent text-on-accent border-accent' : 'bg-surface text-text-muted border-border hover:text-text'" class="px-3.5 py-2 text-xs font-medium border transition-quiet">AI Readiness Check</button>
+            </div>
+
+            <div x-show="activeTab === 'portfolio'" class="grid gap-4 md:grid-cols-3 text-sm">
+                <div class="border border-border bg-surface p-4 space-y-1.5">
+                    <div class="flex items-center justify-between"><span class="font-strong">Payments Core API</span><span class="text-xs text-emerald-400">Active · v2.4</span></div>
+                    <p class="text-xs text-text-muted">Owner: FinOps Platform · 18 endpoints · OAuth2</p>
+                </div>
+                <div class="border border-border bg-surface p-4 space-y-1.5">
+                    <div class="flex items-center justify-between"><span class="font-strong">Partner Webhooks</span><span class="text-xs text-amber-400">Deprecated · v1.2</span></div>
+                    <p class="text-xs text-text-muted">Owner: Integrations · Sunset: Q3 2027 · Migration note attached</p>
+                </div>
+                <div class="border border-border bg-surface p-4 space-y-1.5">
+                    <div class="flex items-center justify-between"><span class="font-strong">Identity Gateway</span><span class="text-xs text-link">Draft · v3.0</span></div>
+                    <p class="text-xs text-text-muted">Owner: Security Core · OpenAPI 3.1 spec uploaded</p>
+                </div>
+            </div>
+
+            <div x-show="activeTab === 'release'" x-cloak class="grid gap-4 md:grid-cols-2 text-sm">
+                <div class="border border-border bg-surface p-4 space-y-2">
+                    <div class="font-strong">Release Candidate: Payments Core v2.4.1</div>
+                    <ul class="text-xs text-text-muted space-y-1">
+                        <li>✓ OpenAPI specification attached (private storage)</li>
+                        <li>✓ 14/14 staging test cases logged as Passed</li>
+                        <li>✓ Encrypted secret references verified</li>
+                    </ul>
+                </div>
+                <div class="border border-border bg-surface p-4 flex flex-col justify-between space-y-3">
+                    <div>
+                        <div class="font-strong">Reviewer Approval Gate</div>
+                        <p class="text-xs text-text-muted mt-1">Assigned to Reviewer role · Logged in immutable workspace audit trail.</p>
+                    </div>
+                    <div class="inline-flex items-center gap-2 text-xs text-emerald-400 font-medium">Status: Ready for Production Approval</div>
+                </div>
+            </div>
+
+            <div x-show="activeTab === 'ai'" x-cloak class="border border-border bg-surface p-4 space-y-2 text-sm">
+                <div class="font-strong text-link">Daxivo AI Governance Assistant Summary</div>
+                <p class="text-xs text-text-muted leading-relaxed">
+                    Detected 1 breaking parameter rename in <code class="text-text">POST /v2/payouts</code>. Suggested migration note generated for partner changelog; 0 unmasked secrets found in attached specs.
+                </p>
+            </div>
         </div>
     </div>
 </section>

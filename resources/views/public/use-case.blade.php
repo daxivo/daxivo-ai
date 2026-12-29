@@ -29,7 +29,7 @@
             </div>
         </div>
         <div class="lg:col-span-5">
-            <img src="{{ $ucImg }}" alt="{{ $useCase['title'] }}" loading="lazy" class="w-full h-64 object-cover border border-border bg-plate">
+            <img src="{{ $ucImg }}" alt="{{ $useCase['title'] }}" loading="lazy" class="w-full max-h-72 object-contain border border-border bg-plate p-2">
         </div>
     </div>
 </section>

@@ -273,3 +273,55 @@ document.querySelectorAll('[data-lottie]').forEach((container) => {
         animationData: daxivoLottieData,
     });
 });
+
+// Cookie / GDPR Banner & AI Support Chatbot (Vue.js)
+const floatingEl = document.getElementById('daxivo-floating-ui');
+if (floatingEl) {
+    createApp({
+        data() {
+            return {
+                gdprAccepted: Boolean(localStorage.getItem('daxivo-gdpr-consent')),
+                chatOpen: false,
+                chatInput: '',
+                messages: [
+                    {
+                        sender: 'bot',
+                        text: 'Hello! I am the Daxivo Assistant. Ask me about Daxivo API Nexus, Daxivo Console, user roles, or pricing plans.',
+                    },
+                ],
+            };
+        },
+        methods: {
+            acceptGdpr(choice) {
+                localStorage.setItem('daxivo-gdpr-consent', choice);
+                this.gdprAccepted = true;
+            },
+            askQuick(topic) {
+                this.chatInput = topic;
+                this.sendChat();
+            },
+            sendChat() {
+                const q = this.chatInput.trim();
+                if (!q) return;
+                this.messages.push({ sender: 'user', text: q });
+                this.chatInput = '';
+
+                const lower = q.toLowerCase();
+                let reply = 'Daxivo API Nexus helps teams organize APIs, endpoint docs, versions, integrations, and release approvals in Daxivo Console. You can request a walkthrough at /contact.';
+                if (lower.includes('console') || lower.includes('login') || lower.includes('dashboard')) {
+                    reply = 'Daxivo Console is our workspace dashboard (/login). It includes API Portfolio, Endpoints, Specifications, Versions, Integrations, Testing & Releases, and Usage Reports with 5 role policies.';
+                } else if (lower.includes('price') || lower.includes('plan') || lower.includes('cost')) {
+                    reply = 'We offer Starter, Team, and Enterprise plans (/plans) tailored to your API count and team size. Visit /plans to compare tiers or request a demo.';
+                } else if (lower.includes('nim') || lower.includes('nvidia') || lower.includes('demo')) {
+                    reply = 'You can try the simulated Daxivo Endpoint Explorer at /nim-demo to see how inference endpoints, parameters, and versions are documented.';
+                } else if (lower.includes('security') || lower.includes('role') || lower.includes('secret')) {
+                    reply = 'Daxivo Console enforces 5 roles (Administrator, API Manager, Developer, Reviewer, Read-only), encrypts authentication configs at rest, and logs all actions in an immutable audit trail.';
+                }
+
+                setTimeout(() => {
+                    this.messages.push({ sender: 'bot', text: reply });
+                }, 150);
+            },
+        },
+    }).mount('#daxivo-floating-ui');
+}

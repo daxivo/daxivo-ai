@@ -20,7 +20,7 @@
                 <img src="{{ asset('images/daxivo-wordmark.png') }}" alt="Daxivo wordmark" class="h-12 object-contain">
             </div>
             <div class="border border-border bg-surface p-4 flex items-center gap-4">
-                <img src="{{ asset('images/founder-portrait.png') }}" alt="Aaradhya Senthilnathan — Founder, Daxivo" loading="lazy" class="h-16 w-16 rounded-full object-cover border border-border-strong shrink-0">
+                <span class="inline-flex h-16 w-16 items-center justify-center rounded-full bg-accent text-on-accent text-lg font-semibold border border-border-strong shrink-0">AS</span>
                 <div class="text-sm">
                     <div class="font-strong text-text">Aaradhya Senthilnathan</div>
                     <div class="text-xs text-text-muted">Founder · Daxivo Analytics Solutions (Pvt) Ltd</div>
@@ -36,9 +36,18 @@
             <h2 class="font-display text-xl font-heading">What Daxivo builds</h2>
             <p class="text-sm text-text-muted leading-relaxed">Daxivo builds <strong>Daxivo Console</strong>, an AI-powered API portfolio and integration governance platform. Teams use it to register APIs, document endpoints and versions, coordinate integration tasks, record test results, approve releases, and summarize usage data.</p>
         </div>
-        <div class="border border-border bg-surface p-6 space-y-3">
-            <h2 class="font-display text-xl font-heading">Registered office &amp; official profiles</h2>
-            <p class="text-sm text-text-muted leading-relaxed">Daxivo Analytics Solutions (Pvt) Ltd<br>No. 33, Station Road<br>Matara, 81000<br>Sri Lanka</p>
+        <div class="border border-border bg-surface p-6 space-y-4">
+            <h2 class="font-display text-xl font-heading">Global offices &amp; official profiles</h2>
+            <div class="grid gap-4 sm:grid-cols-2 text-sm text-text-muted leading-relaxed">
+                <div>
+                    <div class="font-strong text-text">Sri Lanka Operations</div>
+                    <p>Daxivo Analytics Solutions (Pvt) Ltd<br>No. 33, Station Road<br>Matara, 81000, Sri Lanka</p>
+                </div>
+                <div>
+                    <div class="font-strong text-text">United States Office</div>
+                    <p>Daxivo Analytics Solutions LLC<br>8 The Green, Suite A<br>Dover, DE 19901, United States</p>
+                </div>
+            </div>
             <div class="pt-2">
                 <x-social-links size="sm" :show-labels="true" class="text-text-muted" />
             </div>

@@ -4,11 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Daxivo — Every API, documented and accounted for')</title>
-    <meta name="description" content="@yield('meta_description', 'Register APIs, document endpoints, track versions and coordinate integrations in one workspace.')">
+    <meta name="description" content="@yield('meta_description', 'Daxivo helps businesses keep everything organized in one place with Daxivo API Nexus.')">
+    <link rel="canonical" href="{{ url()->current() }}">
+    <meta property="og:site_name" content="Daxivo">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="@yield('title', 'Daxivo Nexus — Everything Connected in One Place')">
+    <meta property="og:description" content="@yield('meta_description', 'Daxivo helps businesses keep everything organized in one place with Daxivo API Nexus.')">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:image" content="{{ asset('images/daxivo-og.jpg') }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="@yield('title', 'Daxivo Nexus — Everything Connected in One Place')">
+    <meta name="twitter:description" content="@yield('meta_description', 'Daxivo helps businesses keep everything organized in one place with Daxivo API Nexus.')">
+    <meta name="twitter:image" content="{{ asset('images/daxivo-og.jpg') }}">
     <link rel="preload" href="{{ asset('theme/halden/assets/fonts/archivo-latin-wght-normal-E0tuGl4L.woff2') }}" as="font" type="font/woff2" crossorigin="anonymous">
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('images/daxivo-icon.png') }}">
-    <meta property="og:image" content="{{ asset('images/daxivo-og.jpg') }}">
     <script>
         try {
             var t = localStorage.getItem('daxivo-theme') || 'dark';
@@ -50,9 +60,9 @@
             </a>
             <nav aria-label="Utility" class="flex h-full items-center gap-6">
                 <x-social-links size="sm" class="pr-2 border-r border-border text-text-muted" />
-                <a href="{{ route('documentation') }}" class="transition-quiet hover:text-link">Documentation</a>
-                <a href="{{ route('contact') }}" class="transition-quiet hover:text-link">Support</a>
-                <a href="{{ route('login') }}" class="transition-quiet hover:text-link">Sign in</a>
+                <a href="{{ route('documentation') }}" class="transition-quiet hover:text-link {{ request()->routeIs('documentation') ? 'text-link font-medium' : '' }}">Documentation</a>
+                <a href="{{ route('contact') }}" class="transition-quiet hover:text-link {{ request()->routeIs('contact') ? 'text-link font-medium' : '' }}">Support</a>
+                <a href="{{ route('login') }}" target="_blank" rel="noopener noreferrer" class="transition-quiet hover:text-link">Sign in</a>
                 <div role="group" aria-label="Colour theme" class="inline-flex overflow-hidden rounded-control border border-border-strong">
                     <button type="button" @click="setTheme('light')" :aria-pressed="themeMode === 'light'" aria-label="Light" title="Light"
                             :class="themeMode === 'light' ? 'bg-text text-bg' : 'text-text-muted hover:text-link'"
@@ -82,12 +92,21 @@
                     <x-daxivo-logo />
                 </a>
 
+                @php
+                    $navActive = [
+                        'platform' => request()->routeIs('platform', 'security', 'plans'),
+                        'products' => request()->routeIs('products.*'),
+                        'use-cases' => request()->routeIs('use-cases.*'),
+                        'resources' => request()->routeIs('documentation', 'blog', 'blog.*', 'technology-showcase', 'faqs', 'nim-demo'),
+                        'company' => request()->routeIs('about', 'contact', 'legal.*'),
+                    ];
+                @endphp
                 <nav aria-label="Main" class="hidden items-stretch xl:flex">
                     @foreach(['platform' => 'Platform', 'products' => 'Products', 'use-cases' => 'Use Cases', 'resources' => 'Resources', 'company' => 'Company'] as $key => $label)
                         <button type="button"
                                 @click.stop="toggleMega('{{ $key }}')"
                                 :aria-expanded="openMega === '{{ $key }}'"
-                                :class="openMega === '{{ $key }}' ? 'border-link text-link' : 'border-transparent hover:text-link'"
+                                :class="openMega === '{{ $key }}' ? 'border-link text-link' : '{{ $navActive[$key] ? 'border-link text-link' : 'border-transparent hover:text-link' }}'"
                                 class="inline-flex items-center gap-1.5 border-b-2 px-4 text-base transition-quiet">
                             <span>{{ $label }}</span>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
@@ -134,7 +153,7 @@
                             <p class="mt-2 font-display text-lg font-heading">AI-Powered API Governance</p>
                             <p class="mt-1 text-sm text-text-muted">Sign in to Daxivo Console to manage APIs, documentation, and release approvals.</p>
                         </div>
-                        <a href="{{ route('login') }}" class="mt-4 inline-flex items-center gap-2 text-sm text-link hover:underline">Open Daxivo Console &rarr;</a>
+                        <a href="{{ route('login') }}" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-2 text-sm text-link hover:underline">Open Daxivo Console &rarr;</a>
                     </div>
             </div>
         </div>
@@ -240,7 +259,7 @@
                         <p class="border-b border-text pb-2 text-xs tracking-label text-text-faint case-label mb-3">Organization</p>
                         <ul class="divide-y divide-border">
                             <li><a href="{{ route('about') }}" class="block py-3 hover:text-link"><span class="font-strong block">About</span><span class="text-sm text-text-muted">Daxivo Analytics Solutions, founded 29 May 2023</span></a></li>
-                            <li><a href="{{ route('careers') }}" class="block py-3 hover:text-link"><span class="font-strong block">Careers</span><span class="text-sm text-text-muted">Current openings and contact</span></a></li>
+                            <li><a href="{{ route('plans') }}" class="block py-3 hover:text-link"><span class="font-strong block">Plans &amp; Pricing</span><span class="text-sm text-text-muted">Starter, Team, and Enterprise workspace tiers</span></a></li>
                         </ul>
                     </div>
                     <div>
@@ -266,14 +285,14 @@
         <div v-show="mobileOpen" v-cloak class="xl:hidden border-t border-border bg-surface px-margin py-6">
             <div class="grid gap-1 text-base">
                 <a href="{{ route('platform') }}" class="py-2.5 border-b border-border">Platform</a>
-                <a href="{{ route('products.show', 'api-portfolio') }}" class="py-2.5 border-b border-border">Products</a>
+                <a href="{{ route('products.index') }}" class="py-2.5 border-b border-border">Products</a>
                 <a href="{{ route('use-cases.show', 'api-developers') }}" class="py-2.5 border-b border-border">Use Cases</a>
                 <a href="{{ route('documentation') }}" class="py-2.5 border-b border-border">Documentation</a>
                 <a href="{{ route('blog') }}" class="py-2.5 border-b border-border">Blog</a>
                 <a href="{{ route('nim-demo') }}" class="py-2.5 border-b border-border">NIM Demo</a>
                 <a href="{{ route('plans') }}" class="py-2.5 border-b border-border">Plans</a>
                 <a href="{{ route('about') }}" class="py-2.5 border-b border-border">About</a>
-                <a href="{{ route('login') }}" class="py-2.5 border-b border-border">Sign in</a>
+                <a href="{{ route('login') }}" target="_blank" rel="noopener noreferrer" class="py-2.5 border-b border-border">Sign in</a>
                 <div class="py-3 border-b border-border">
                     <x-social-links size="sm" class="text-text-muted" />
                 </div>
@@ -318,7 +337,7 @@
                     <span>Request a demo</span>
                     <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
                 </a>
-                <a href="{{ route('login') }}" class="inline-flex items-center gap-2 border border-ink-line px-5 py-2.5 text-sm font-medium text-on-ink hover:border-link transition-quiet">
+                <a href="{{ route('login') }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-ink-line px-5 py-2.5 text-sm font-medium text-on-ink hover:border-link transition-quiet">
                     <span>Open Daxivo Console</span>
                 </a>
             </div>
@@ -340,8 +359,8 @@
                     <span class="border border-ink-line px-2.5 py-1">Audit Trail</span>
                 </div>
                 <p class="text-xs text-on-ink-muted leading-relaxed pt-1">
-                    Daxivo Analytics Solutions (Pvt) Ltd<br>
-                    No. 33, Station Road, Matara, 81000, Sri Lanka
+                    <strong>Sri Lanka:</strong> Daxivo Analytics Solutions (Pvt) Ltd, No. 33, Station Road, Matara, 81000, Sri Lanka<br>
+                    <strong>USA:</strong> Daxivo Analytics Solutions Inc., 101 Park Avenue, New York, NY 10178, USA
                 </p>
                 <div class="pt-2 space-y-2">
                     <p class="text-xs tracking-label text-on-ink-muted case-label">Profiles &amp; Social</p>
@@ -356,11 +375,11 @@
                         <li><a href="{{ route('platform') }}" class="hover:text-on-ink transition-quiet">Daxivo Console</a></li>
                         <li><a href="{{ route('security') }}" class="hover:text-on-ink transition-quiet">Security &amp; Governance</a></li>
                         <li><a href="{{ route('plans') }}" class="hover:text-on-ink transition-quiet">Plans &amp; Pricing</a></li>
-                        <li><a href="{{ route('login') }}" class="hover:text-on-ink transition-quiet">Sign in</a></li>
+                        <li><a href="{{ route('login') }}" target="_blank" rel="noopener noreferrer" class="hover:text-on-ink transition-quiet">Sign in</a></li>
                     </ul>
                 </div>
                 <div class="flex flex-col gap-3">
-                    <a href="{{ route('products.show', 'api-portfolio') }}" class="text-sm font-wordmark text-on-ink hover:text-link">Products</a>
+                    <a href="{{ route('products.index') }}" class="text-sm font-wordmark text-on-ink hover:text-link">Products</a>
                     <ul class="flex flex-col gap-2.5 text-sm text-on-ink-muted">
                         <li><a href="{{ route('products.show', 'api-portfolio') }}" class="hover:text-on-ink transition-quiet">API Portfolio</a></li>
                         <li><a href="{{ route('products.show', 'endpoint-documentation') }}" class="hover:text-on-ink transition-quiet">Endpoint Docs</a></li>
@@ -393,7 +412,6 @@
                     <a href="{{ route('about') }}" class="text-sm font-wordmark text-on-ink hover:text-link">Company</a>
                     <ul class="flex flex-col gap-2.5 text-sm text-on-ink-muted">
                         <li><a href="{{ route('about') }}" class="hover:text-on-ink transition-quiet">About Daxivo</a></li>
-                        <li><a href="{{ route('careers') }}" class="hover:text-on-ink transition-quiet">Careers</a></li>
                         <li><a href="{{ route('contact') }}" class="hover:text-on-ink transition-quiet">Request a demo</a></li>
                         <li><a href="{{ route('legal.show', 'privacy') }}" class="hover:text-on-ink transition-quiet">Privacy &amp; Legal</a></li>
                     </ul>
@@ -419,6 +437,55 @@
         </div>
     </div>
 </footer>
+
+<!-- Cookie / GDPR Banner & AI Chatbot Widget -->
+<div id="daxivo-floating-ui">
+    <!-- Cookie / GDPR Banner -->
+    <div v-if="!gdprAccepted" v-cloak class="fixed bottom-4 left-4 right-4 sm:right-auto sm:max-w-md z-40 border border-border-strong bg-surface p-4 shadow-2xl space-y-3">
+        <p class="text-xs text-text-muted leading-relaxed">
+            Daxivo uses essential cookies for authentication, security, and theme preferences. Read our <a href="{{ route('legal.show', 'cookies') }}" class="text-link hover:underline">Cookie Notice</a> and <a href="{{ route('legal.show', 'privacy') }}" class="text-link hover:underline">Privacy Policy</a>.
+        </p>
+        <div class="flex flex-wrap gap-2">
+            <button type="button" @click="acceptGdpr('all')" class="bg-accent px-3 py-1.5 text-xs font-medium text-on-accent hover:bg-accent-hover transition-quiet">Accept all</button>
+            <button type="button" @click="acceptGdpr('essential')" class="border border-border-strong bg-bg px-3 py-1.5 text-xs font-medium text-text hover:border-link transition-quiet">Essential only</button>
+        </div>
+    </div>
+
+    <!-- Floating Chatbot Widget -->
+    <div class="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-3">
+        <div v-if="chatOpen" v-cloak class="w-80 sm:w-96 border border-border-strong bg-surface shadow-2xl flex flex-col overflow-hidden">
+            <div class="bg-bg-subtle border-b border-border px-4 py-3 flex items-center justify-between">
+                <div class="flex items-center gap-2 text-sm font-strong text-text">
+                    <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+                    <span>Daxivo Assistant</span>
+                </div>
+                <button type="button" @click="chatOpen = false" aria-label="Close assistant" class="text-text-muted hover:text-text text-sm">✕</button>
+            </div>
+            <div class="p-4 h-64 overflow-y-auto space-y-3 text-xs">
+                <div v-for="(msg, i) in messages" :key="i" :class="msg.sender === 'user' ? 'text-right' : 'text-left'">
+                    <span :class="msg.sender === 'user' ? 'bg-accent text-on-accent' : 'bg-bg border border-border text-text'" class="inline-block px-3 py-2 max-w-[85%] leading-relaxed">
+                        @{{ msg.text }}
+                    </span>
+                </div>
+            </div>
+            <div class="px-3 pb-2 flex flex-wrap gap-1.5">
+                <button type="button" @click="askQuick('What is Daxivo Console?')" class="border border-border bg-bg px-2 py-1 text-[11px] text-text-muted hover:text-link">Daxivo Console</button>
+                <button type="button" @click="askQuick('Tell me about plans')" class="border border-border bg-bg px-2 py-1 text-[11px] text-text-muted hover:text-link">Pricing Plans</button>
+                <button type="button" @click="askQuick('How does security work?')" class="border border-border bg-bg px-2 py-1 text-[11px] text-text-muted hover:text-link">Security</button>
+            </div>
+            <form @submit.prevent="sendChat()" class="border-t border-border p-2 flex gap-2">
+                <input v-model="chatInput" type="text" placeholder="Ask about Daxivo..." class="flex-1 border border-border bg-bg px-3 py-1.5 text-xs text-text focus:outline-none focus:border-link">
+                <button type="submit" class="bg-accent px-3 py-1.5 text-xs font-medium text-on-accent hover:bg-accent-hover">Send</button>
+            </form>
+        </div>
+
+        <button type="button" @click="chatOpen = !chatOpen" aria-label="Open Daxivo Assistant"
+                class="inline-flex items-center gap-2 bg-accent px-4 py-3 text-sm font-medium text-on-accent shadow-xl hover:bg-accent-hover transition-quiet">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z"/></svg>
+            <span class="hidden sm:inline">Ask Daxivo</span>
+        </button>
+    </div>
+</div>
 @stack('scripts')
 </body>
 </html>

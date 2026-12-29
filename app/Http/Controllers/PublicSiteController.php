@@ -29,9 +29,24 @@ class PublicSiteController extends Controller
         return view('public.security');
     }
 
-    public function product(string $slug): View
+    public function products(): View
     {
-        $products = [
+        return view('public.products', [
+            'products' => $this->productCatalog(),
+        ]);
+    }
+
+    public function product(string $slug): RedirectResponse
+    {
+        $products = $this->productCatalog();
+        abort_unless(isset($products[$slug]), 404);
+
+        return redirect()->to(route('products.index') . '#' . $slug);
+    }
+
+    private function productCatalog(): array
+    {
+        return [
             'api-portfolio' => [
                 'title' => 'API Portfolio',
                 'headline' => 'Know which APIs you have',
@@ -99,14 +114,6 @@ class PublicSiteController extends Controller
                 'screen' => 'Usage & Reports',
             ],
         ];
-
-        abort_unless(isset($products[$slug]), 404);
-
-        return view('public.product', [
-            'slug' => $slug,
-            'product' => $products[$slug],
-            'allProducts' => $products,
-        ]);
     }
 
     public function useCase(string $slug): View
@@ -179,14 +186,56 @@ class PublicSiteController extends Controller
         return view('public.plans');
     }
 
+    public function checkout(Request $request): RedirectResponse
+    {
+        $data = $request->validate([
+            'plan' => ['required', 'in:starter,team'],
+        ]);
+
+        $stripeSecret = (string) config('daxivo.stripe_secret', '');
+        if ($stripeSecret === '') {
+            return redirect()->route('contact')->with(
+                'status',
+                'Online Stripe Checkout is not active yet. Submit your details below and our team will provision your ' . ucfirst($data['plan']) . ' plan.'
+            );
+        }
+
+        $plans = [
+            'starter' => ['name' => 'Daxivo Console — Starter Plan', 'amount' => 4900],
+            'team' => ['name' => 'Daxivo Console — Team Plan', 'amount' => 19900],
+        ];
+        $selected = $plans[$data['plan']];
+
+        try {
+            $response = Http::withToken($stripeSecret)
+                ->asForm()
+                ->timeout(10)
+                ->post('https://api.stripe.com/v1/checkout/sessions', [
+                    'mode' => 'subscription',
+                    'line_items[0][price_data][currency]' => 'usd',
+                    'line_items[0][price_data][product_data][name]' => $selected['name'],
+                    'line_items[0][price_data][unit_amount]' => $selected['amount'],
+                    'line_items[0][price_data][recurring][interval]' => 'month',
+                    'line_items[0][quantity]' => 1,
+                    'success_url' => route('plans') . '?checkout=success',
+                    'cancel_url' => route('plans') . '?checkout=cancelled',
+                ]);
+
+            if ($response->successful() && $response->json('url')) {
+                return redirect()->away($response->json('url'));
+            }
+        } catch (\Throwable $e) {
+            Log::warning('Stripe Checkout session error: ' . $e->getMessage());
+        }
+
+        return back()->withErrors([
+            'plan' => 'Unable to start Stripe Checkout right now. Please try again or contact our team.',
+        ]);
+    }
+
     public function about(): View
     {
         return view('public.about');
-    }
-
-    public function careers(): View
-    {
-        return view('public.careers');
     }
 
     public function contact(): View
@@ -308,40 +357,54 @@ class PublicSiteController extends Controller
                 'title' => 'Why AI-Powered API Governance Beats Scattered Spreadsheets',
                 'category' => 'Governance',
                 'date' => 'December 10, 2026',
-                'read_time' => '4 min read',
+                'read_time' => '6 min read',
                 'author' => 'Aaradhya Senthilnathan',
-                'image' => asset('images/blog-governance.png'),
+                'image' => 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
                 'excerpt' => 'How growing engineering organizations replace fragmented wikis and manual trackers with Daxivo Console.',
                 'body' => [
-                    'When an organization scales past a handful of microservices, API knowledge fragments quickly. Endpoint contracts live in chat threads, deprecation dates sit in spreadsheets, and release sign-offs happen over email.',
-                    'Daxivo brings every API record into Daxivo Console—an AI-powered governance workspace that keeps owners, endpoints, specification files, and version histories aligned.',
-                    'Instead of chasing teams for status updates, engineering leaders and reviewers get audit-ready visibility before every release.',
+                    'When an engineering organization scales past its first five or ten services, API knowledge begins to fragment faster than most teams realize. Endpoint contracts are debated in chat threads, breaking changes are noted in pull requests that nobody outside the squad reads, deprecation dates sit in personal spreadsheets, and release sign-offs happen over informal email chains.',
+                    'At first, that informality feels fast. A senior engineer knows which version of the billing API is safe to call, or which header an internal webhook expects. Yet within two quarters, onboarding a new developer or external partner turns into a multi-day archaeology project. Teams duplicate endpoints that already exist, ship breaking payload adjustments without notifying downstream consumers, and struggle to answer basic audit questions during enterprise security reviews.',
+                    'Daxivo was built to eliminate that operational drift without slowing down shipping velocity. Instead of scattering critical metadata across wikis, tickets, and local Postman collections, Daxivo Console establishes a single workspace-scoped system of record where every API has an explicit owner, category, base URL reference, and lifecycle status.',
+                    'In practice, modern API governance succeeds when documentation and verification live alongside the release workflow rather than as an afterthought. Inside Daxivo Console, each API record connects directly to structured endpoint definitions, parameter specifications, authentication requirements with encrypted secret references, and private OpenAPI or YAML specification files.',
+                    'Layered on top of that structured registry, Daxivo integrates AI-assisted workflows—including the NVIDIA NIM concept demo—to accelerate routine governance tasks. Teams can draft consistent endpoint descriptions, summarize version diffs into clear release notes, and flag incomplete readiness items before a Reviewer ever opens the approval queue.',
+                    'The difference shows up immediately in release confidence. Under Daxivo’s Record, Review, Release model, an API Manager or Reviewer does not need to chase three Slack channels to verify whether a version was tested. Pre-release test cases, user-entered pass/fail outcomes across staging and production environments, open issues, and readiness checklists are all attached to the same release record.',
+                    'Every approval or rejection is automatically captured in the workspace audit log with timestamp and actor attribution. For SaaS, fintech, and platform engineering teams operating across multiple squads or regions, replacing ad-hoc spreadsheets with Daxivo Console turns API governance from a manual bottleneck into a repeatable, audit-ready advantage.',
                 ],
             ],
             'faster-partner-onboarding-daxivo-console' => [
                 'title' => 'Reducing Partner Onboarding Time with Daxivo Console',
                 'category' => 'Business Value',
                 'date' => 'December 4, 2026',
-                'read_time' => '5 min read',
+                'read_time' => '6 min read',
                 'author' => 'Daxivo Product Team',
-                'image' => asset('images/blog-onboarding.png'),
+                'image' => 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80',
                 'excerpt' => 'Structured endpoint documentation and AI-assisted release notes cut integration delays for SaaS and fintech teams.',
                 'body' => [
-                    'Slow partner onboarding directly delays revenue recognition. When external developers cannot verify authentication schemes, request payloads, or active versions, support tickets pile up.',
-                    'With Daxivo Console, teams publish consistent endpoint contracts, link OpenAPI/YAML specifications in private storage, and coordinate multi-API integration projects with clear target dates and task ownership.',
+                    'Slow partner onboarding directly delays revenue recognition and strains customer success engineering. When an external partner or enterprise customer signs a contract expecting to integrate within two weeks, every ambiguous header, undocumented error code, or outdated sandbox URL adds days of back-and-forth support tickets.',
+                    'Most integration delays are not caused by complex business logic; they stem from inconsistent communication between the team building the API and the team consuming it. One squad documents query parameters in Markdown, another shares raw cURL snippets in email, and nobody records which authentication scheme applies to which environment.',
+                    'Daxivo Console solves this by giving integration engineers and partner-facing teams a unified workspace where endpoint contracts, specification files, and integration projects stay synchronized. Every endpoint record captures the HTTP method, path, parameter types, authentication requirement, and realistic request and response examples.',
+                    'Crucially, credentials never leak into shared documentation. Authentication configurations are stored separately with encrypted secret references, while the public-facing or partner-shared documentation clearly explains whether an endpoint expects a Bearer token, API key, OAuth2 flow, or basic credentials.',
+                    'Beyond static reference docs, Daxivo treats partner onboarding as a coordinated integration project. Inside the Integrations module, teams define project objectives, link the exact participating APIs, assign workspace owners, set target go-live dates, and break the rollout into trackable tasks with clear priorities and due dates.',
+                    'When an API evolves during an active partner integration, version timelines and compatibility notes ensure both sides see what changed and why. AI-assisted documentation summaries help product and engineering leads turn technical schema updates into concise, partner-friendly migration guidance in minutes rather than hours.',
+                    'The result is a measurable drop in integration friction. Partner developers get accurate specifications on day one, internal engineers spend less time answering repetitive Slack or email questions, and leadership gains real-time visibility into which integrations are on track for launch.',
                 ],
             ],
             'zero-surprise-api-deprecations' => [
                 'title' => 'Planning Zero-Surprise API Deprecations Across Squads',
                 'category' => 'Engineering',
                 'date' => 'November 26, 2026',
-                'read_time' => '4 min read',
+                'read_time' => '6 min read',
                 'author' => 'Daxivo Engineering',
-                'image' => asset('images/blog-deprecations.png'),
+                'image' => 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80',
                 'excerpt' => 'Use version lifecycle states, compatibility notes, and reviewer checklists to retire legacy endpoints safely.',
                 'body' => [
-                    'Retiring an API version without breaking downstream consumers requires coordination between API Managers, Developers, and Reviewers.',
-                    'Daxivo enforces a clear Record, Review, Release workflow so every version transition is tested, documented, and logged in the workspace audit trail.',
+                    'Retiring a legacy API version without disrupting downstream consumers is one of the hardest coordination challenges in software engineering. Even when a newer version has been live for months, internal microservices, mobile clients, or third-party partners often continue calling older endpoints simply because deprecation timelines were never communicated clearly.',
+                    'A zero-surprise deprecation starts long before traffic drops to zero. It requires an explicit lifecycle model that distinguishes between draft, active, deprecated, and retired versions—and makes that status immediately visible to anyone browsing the API portfolio.',
+                    'In Daxivo Console, every API maintains an ordered version timeline with release dates, structured change logs, and dedicated compatibility notes. When an API Manager marks v1 as deprecated, teams can document the exact replacement endpoints, payload differences, and target retirement window directly alongside the version record.',
+                    'Because integrations and tasks live in the same workspace, platform teams can map deprecated APIs directly to active integration projects. Instead of guessing which internal squad or external partner still depends on an old contract, owners can track migration tasks through to completion with clear due dates and assignees.',
+                    'Usage and error reporting provides the quantitative check before final retirement. Teams can enter periodic request counts, error rates, and response times manually or import validated CSV telemetry exports into Daxivo Reports to confirm that legacy traffic has actually drained before flipping a version to retired.',
+                    'Finally, Daxivo’s release governance ensures that no breaking removal ships without peer verification. A Developer or API Manager submits the deprecation release with a completed readiness checklist and test results, and a designated Reviewer signs off with an explicit approval recorded in the immutable audit log.',
+                    'By combining clear lifecycle states, linked migration tasks, usage tracking, and formal reviewer sign-off, engineering organizations can retire technical debt confidently while preserving trust across every consuming team.',
                 ],
             ],
         ];
@@ -376,19 +439,13 @@ class PublicSiteController extends Controller
             url('/'),
             url('/platform'),
             url('/security'),
-            url('/products/api-portfolio'),
-            url('/products/endpoint-documentation'),
-            url('/products/versions'),
-            url('/products/integrations'),
-            url('/products/testing-releases'),
-            url('/products/reports'),
+            url('/products'),
             url('/use-cases/api-developers'),
             url('/use-cases/integration-engineers'),
             url('/use-cases/platform-teams'),
             url('/use-cases/saas-companies'),
             url('/plans'),
             url('/about'),
-            url('/careers'),
             url('/contact'),
             url('/faqs'),
             url('/blog'),

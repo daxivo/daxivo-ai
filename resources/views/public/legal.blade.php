@@ -22,7 +22,7 @@
                 <span>Legal · Daxivo Analytics Solutions (Pvt) Ltd</span>
             </div>
             <h1 class="font-display text-4xl font-heading tracking-heading">{{ $heading }}</h1>
-            <p class="text-sm text-text-muted">Data Controller: Daxivo Analytics Solutions (Pvt) Ltd, No. 33, Station Road, Matara, 81000, Sri Lanka · Effective Date: December 2026</p>
+            <p class="text-sm text-text-muted">Data Controllers: Daxivo Analytics Solutions (Pvt) Ltd (No. 33, Station Road, Matara, 81000, Sri Lanka) &amp; Daxivo Analytics Solutions LLC (8 The Green, Suite A, Dover, DE 19901, United States) · Effective Date: December 2026</p>
         </div>
     </div>
 </section>
@@ -32,44 +32,53 @@
         <div class="max-w-3xl space-y-6">
             @if($page === 'privacy')
                 <div class="border border-border bg-surface p-6 space-y-2">
-                    <h2 class="font-display text-lg font-heading">1. Scope &amp; Data Controller</h2>
-                    <p class="text-sm text-text-muted leading-relaxed">This Privacy Policy explains how Daxivo Analytics Solutions (Pvt) Ltd ("Daxivo", "we", "us") collects, uses, stores, and protects personal data across the Daxivo public website and the Daxivo Console web application.</p>
+                    <h2 class="font-display text-lg font-heading">1. Scope &amp; Data Controllers</h2>
+                    <p class="text-sm text-text-muted leading-relaxed">This Privacy Policy explains how Daxivo Analytics Solutions (Pvt) Ltd (Sri Lanka) and Daxivo Analytics Solutions LLC (United States) ("Daxivo", "we", "us") collect, process, store, and protect personal data across the Daxivo public website and the Daxivo Console web application.</p>
                 </div>
 
                 <div class="border border-border bg-surface p-6 space-y-3">
-                    <h2 class="font-display text-lg font-heading">2. Data We Collect</h2>
+                    <h2 class="font-display text-lg font-heading">2. Categories of Data We Collect</h2>
                     <ul class="list-disc pl-5 space-y-2 text-sm text-text-muted leading-relaxed">
-                        <li><strong>Demo &amp; Contact Inquiries:</strong> Name, work email, company name, team size, message content, consent confirmation, and submission IP address collected via the demo request form.</li>
-                        <li><strong>Daxivo Console Account Data:</strong> Full name, work email, hashed password, assigned workspace role, and account activation status.</li>
+                        <li><strong>Demo &amp; Contact Inquiries:</strong> Name, work email, company name, team size, message content, consent confirmation, and submission IP address collected via our contact and demo request forms.</li>
+                        <li><strong>Daxivo Console Account &amp; OAuth Data:</strong> Full name, work email, hashed password (or Google OAuth identity token when using Sign in with Google), assigned workspace role, and account activation status.</li>
                         <li><strong>Workspace &amp; Governance Records:</strong> API inventories, endpoint specifications, uploaded specification files (JSON, YAML, PDF, Markdown) stored in private non-public storage, version notes, integration tasks, test results, and usage summaries.</li>
+                        <li><strong>Billing &amp; Subscription Metadata:</strong> Subscription plan selections and checkout session references processed through Stripe; Daxivo never stores raw payment card numbers on its servers.</li>
                         <li><strong>Security &amp; Audit Logs:</strong> Immutable audit records capturing user sign-ins, sign-outs, workspace switches, record modifications, IP addresses, and browser user-agent strings.</li>
                     </ul>
                 </div>
 
                 <div class="border border-border bg-surface p-6 space-y-2">
-                    <h2 class="font-display text-lg font-heading">3. Purpose &amp; Legal Basis</h2>
-                    <p class="text-sm text-text-muted leading-relaxed">We process inquiry data based on your explicit consent to respond to demo requests. Inside Daxivo Console, we process account, workspace, and audit data as necessary to deliver the service, enforce role-based access policies, and maintain security and accountability.</p>
+                    <h2 class="font-display text-lg font-heading">3. Purpose &amp; Legal Basis for Processing</h2>
+                    <p class="text-sm text-text-muted leading-relaxed">We process inquiry data based on your explicit consent to respond to demo requests. Inside Daxivo Console, we process account, workspace, and audit data as necessary to perform our contract with your organization, enforce role-based access policies, prevent fraud, and maintain security and accountability.</p>
                 </div>
 
                 <div class="border border-border bg-surface p-6 space-y-2">
                     <h2 class="font-display text-lg font-heading">4. Encryption, Storage &amp; Access Controls</h2>
-                    <p class="text-sm text-text-muted leading-relaxed">Sensitive authentication configuration values are encrypted at rest using application-level encryption and are never displayed in plain text after saving. Uploaded specification files are stored outside the public web root and served only after server-side workspace and role authorization checks. Login endpoints are rate-limited and protected against CSRF.</p>
+                    <p class="text-sm text-text-muted leading-relaxed">Sensitive authentication configuration values are encrypted at rest using application-level AES-256 encryption and are never displayed in plain text after saving. Uploaded specification files are stored outside the public web root and served only after server-side workspace and role authorization checks. Login endpoints are rate-limited and protected against CSRF.</p>
                 </div>
 
                 <div class="border border-border bg-surface p-6 space-y-2">
-                    <h2 class="font-display text-lg font-heading">5. Third-Party Services</h2>
-                    <p class="text-sm text-text-muted leading-relaxed">We use SMTP email transport to deliver demo inquiry notifications and Cloudflare Turnstile on public forms to prevent automated abuse. We do not sell personal data or share workspace records with third-party advertisers.</p>
+                    <h2 class="font-display text-lg font-heading">5. Subprocessors &amp; Third-Party Services</h2>
+                    <p class="text-sm text-text-muted leading-relaxed">We use authenticated SMTP email transport to deliver demo inquiry notifications, Cloudflare Turnstile on public forms to prevent automated abuse, Google OAuth when you choose "Continue with Google", and Stripe for subscription checkout. We do not sell personal data or share workspace records with third-party advertisers.</p>
                 </div>
 
                 <div class="border border-border bg-surface p-6 space-y-2">
-                    <h2 class="font-display text-lg font-heading">6. Retention &amp; Your Rights</h2>
-                    <p class="text-sm text-text-muted leading-relaxed">You may request access to, correction of, export of, or deletion of your personal inquiry or account data by contacting us through the <a href="{{ route('contact') }}" class="text-link hover:underline">Contact page</a>. Audit logs and soft-deleted workspace records are retained only as required for security governance and contractual obligations.</p>
+                    <h2 class="font-display text-lg font-heading">6. International Transfers, Retention &amp; Your Rights</h2>
+                    <p class="text-sm text-text-muted leading-relaxed">Data may be processed in Sri Lanka and the United States with appropriate contractual safeguards. Depending on your jurisdiction (including GDPR/UK GDPR and CCPA), you may request access to, correction of, export of, or deletion of your personal inquiry or account data by contacting us through the <a href="{{ route('contact') }}" class="text-link hover:underline">Contact page</a>. Audit logs and soft-deleted workspace records are retained only as required for security governance and legal compliance.</p>
                 </div>
             @elseif($page === 'terms')
                 <div class="border border-border bg-surface p-6 space-y-3 text-sm text-text-muted leading-relaxed">
-                    <h2 class="font-display text-lg font-heading text-text">Workspace Access &amp; Acceptable Use</h2>
-                    <p>Access to Daxivo Console is governed by organization and workspace permissions. Users must not attempt to access records outside their assigned workspaces, bypass role policies, or upload malicious files.</p>
-                    <p>Daxivo Console serves as a system of record for API governance and documentation; it does not act as a live API gateway or automated execution proxy.</p>
+                    <h2 class="font-display text-lg font-heading text-text">1. Acceptance &amp; Contracting Entities</h2>
+                    <p>By accessing the Daxivo website or Daxivo Console, you agree to these Terms of Use with Daxivo Analytics Solutions (Pvt) Ltd (Sri Lanka) or Daxivo Analytics Solutions LLC (United States), as applicable to your billing region.</p>
+                </div>
+                <div class="border border-border bg-surface p-6 space-y-3 text-sm text-text-muted leading-relaxed">
+                    <h2 class="font-display text-lg font-heading text-text">2. Workspace Access &amp; Acceptable Use</h2>
+                    <p>Access to Daxivo Console is governed by organization and workspace permissions. You are responsible for maintaining the confidentiality of your credentials and Google OAuth access. Users must not attempt to access records outside their assigned workspaces, bypass role policies, or upload malicious files.</p>
+                    <p>Daxivo Console serves as an AI-assisted system of record for API governance and documentation; it does not act as a live production API gateway or automated execution proxy.</p>
+                </div>
+                <div class="border border-border bg-surface p-6 space-y-3 text-sm text-text-muted leading-relaxed">
+                    <h2 class="font-display text-lg font-heading text-text">3. Subscriptions, Intellectual Property &amp; Liability</h2>
+                    <p>Paid workspace plans are billed through Stripe according to the selected tier. You retain full ownership of all API specifications, documentation, and workspace records you upload. To the maximum extent permitted by law, Daxivo provides the service on an "as is" basis and limits aggregate liability to fees paid in the preceding twelve months.</p>
                 </div>
             @elseif($page === 'cookies')
                 <div class="border border-border bg-surface p-6 space-y-3 text-sm text-text-muted leading-relaxed">
