@@ -12,7 +12,7 @@
             <p class="text-lg text-text-muted leading-relaxed">Teams often keep API inventories in spreadsheets, endpoint notes in wikis, and release sign-offs in chat. <strong>Daxivo Console</strong> brings every API record into one governed workspace.</p>
             <div class="flex flex-wrap gap-4 pt-2">
                 <a href="{{ route('contact') }}" class="inline-flex items-center gap-2 bg-accent px-6 py-3 text-base font-medium text-on-accent hover:bg-accent-hover transition-quiet">Request a demo</a>
-                <a href="{{ route('login') }}" class="inline-flex items-center gap-2 border border-border-strong bg-surface px-6 py-3 text-base font-medium text-text hover:border-link transition-quiet">Open Daxivo Console</a>
+                <a href="{{ auth()->check() ? route('app.dashboard') : route('login') }}" class="inline-flex items-center gap-2 border border-border-strong bg-surface px-6 py-3 text-base font-medium text-text hover:border-link transition-quiet">{{ auth()->check() ? 'Go to Dashboard' : 'Open Daxivo Console' }}</a>
             </div>
         </div>
         <div class="lg:col-span-5 border border-border bg-surface p-6 space-y-4">

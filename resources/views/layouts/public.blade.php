@@ -62,7 +62,14 @@
                 <x-social-links size="sm" class="pr-2 border-r border-border text-text-muted" />
                 <a href="{{ route('documentation') }}" class="transition-quiet hover:text-link {{ request()->routeIs('documentation') ? 'text-link font-medium' : '' }}">Documentation</a>
                 <a href="{{ route('contact') }}" class="transition-quiet hover:text-link {{ request()->routeIs('contact') ? 'text-link font-medium' : '' }}">Support</a>
-                <a href="{{ route('login') }}" target="_blank" rel="noopener noreferrer" class="transition-quiet hover:text-link">Sign in</a>
+                @auth
+                    <a href="{{ route('app.dashboard') }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-medium text-link transition-quiet hover:underline">
+                        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                        <span>Dashboard</span>
+                    </a>
+                @else
+                    <a href="{{ route('login') }}" target="_blank" rel="noopener noreferrer" class="transition-quiet hover:text-link">Sign in</a>
+                @endauth
                 <div role="group" aria-label="Colour theme" class="inline-flex overflow-hidden rounded-control border border-border-strong">
                     <button type="button" @click="setTheme('light')" :aria-pressed="themeMode === 'light'" aria-label="Light" title="Light"
                             :class="themeMode === 'light' ? 'bg-text text-bg' : 'text-text-muted hover:text-link'"
@@ -153,7 +160,7 @@
                             <p class="mt-2 font-display text-lg font-heading">AI-Powered API Governance</p>
                             <p class="mt-1 text-sm text-text-muted">Sign in to Daxivo Console to manage APIs, documentation, and release approvals.</p>
                         </div>
-                        <a href="{{ route('login') }}" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-2 text-sm text-link hover:underline">Open Daxivo Console &rarr;</a>
+                        <a href="{{ auth()->check() ? route('app.dashboard') : route('login') }}" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-2 text-sm text-link hover:underline">{{ auth()->check() ? 'Go to Dashboard' : 'Open Daxivo Console' }} &rarr;</a>
                     </div>
             </div>
         </div>
@@ -292,7 +299,11 @@
                 <a href="{{ route('nim-demo') }}" class="py-2.5 border-b border-border">NIM Demo</a>
                 <a href="{{ route('plans') }}" class="py-2.5 border-b border-border">Plans</a>
                 <a href="{{ route('about') }}" class="py-2.5 border-b border-border">About</a>
-                <a href="{{ route('login') }}" target="_blank" rel="noopener noreferrer" class="py-2.5 border-b border-border">Sign in</a>
+                @auth
+                    <a href="{{ route('app.dashboard') }}" target="_blank" rel="noopener noreferrer" class="py-2.5 border-b border-border text-link font-medium">Dashboard</a>
+                @else
+                    <a href="{{ route('login') }}" target="_blank" rel="noopener noreferrer" class="py-2.5 border-b border-border">Sign in</a>
+                @endauth
                 <div class="py-3 border-b border-border">
                     <x-social-links size="sm" class="text-text-muted" />
                 </div>
@@ -337,8 +348,8 @@
                     <span>Request a demo</span>
                     <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
                 </a>
-                <a href="{{ route('login') }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-ink-line px-5 py-2.5 text-sm font-medium text-on-ink hover:border-link transition-quiet">
-                    <span>Open Daxivo Console</span>
+                <a href="{{ auth()->check() ? route('app.dashboard') : route('login') }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-ink-line px-5 py-2.5 text-sm font-medium text-on-ink hover:border-link transition-quiet">
+                    <span>{{ auth()->check() ? 'Go to Dashboard' : 'Open Daxivo Console' }}</span>
                 </a>
             </div>
         </div>
@@ -375,7 +386,11 @@
                         <li><a href="{{ route('platform') }}" class="hover:text-on-ink transition-quiet">Daxivo Console</a></li>
                         <li><a href="{{ route('security') }}" class="hover:text-on-ink transition-quiet">Security &amp; Governance</a></li>
                         <li><a href="{{ route('plans') }}" class="hover:text-on-ink transition-quiet">Plans &amp; Pricing</a></li>
-                        <li><a href="{{ route('login') }}" target="_blank" rel="noopener noreferrer" class="hover:text-on-ink transition-quiet">Sign in</a></li>
+                        @auth
+                            <li><a href="{{ route('app.dashboard') }}" target="_blank" rel="noopener noreferrer" class="hover:text-on-ink transition-quiet text-link">Dashboard</a></li>
+                        @else
+                            <li><a href="{{ route('login') }}" target="_blank" rel="noopener noreferrer" class="hover:text-on-ink transition-quiet">Sign in</a></li>
+                        @endauth
                     </ul>
                 </div>
                 <div class="flex flex-col gap-3">

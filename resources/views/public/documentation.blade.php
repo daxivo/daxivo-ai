@@ -11,7 +11,7 @@
             <h1 class="font-display text-4xl font-heading tracking-heading">Getting started with Daxivo Console</h1>
             <p class="text-base text-text-muted leading-relaxed">Learn how to organize workspaces, assign role permissions, register APIs, document endpoints, and govern versions.</p>
             <div class="pt-2">
-                <a href="{{ route('login') }}" class="inline-flex items-center gap-2 bg-accent px-6 py-3 text-sm font-medium text-on-accent hover:bg-accent-hover transition-quiet">Open Daxivo Console</a>
+                <a href="{{ auth()->check() ? route('app.dashboard') : route('login') }}" class="inline-flex items-center gap-2 bg-accent px-6 py-3 text-sm font-medium text-on-accent hover:bg-accent-hover transition-quiet">{{ auth()->check() ? 'Go to Dashboard' : 'Open Daxivo Console' }}</a>
             </div>
         </div>
         <div class="lg:col-span-5">

@@ -408,8 +408,8 @@
                     <span>Try NVIDIA NIM Demo</span>
                     <span aria-hidden="true">&rarr;</span>
                 </a>
-                <a href="{{ route('login') }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-accent px-4 py-2.5 text-sm font-medium text-on-accent hover:bg-accent-hover transition-quiet">
-                    <span>Open Daxivo Console</span>
+                <a href="{{ auth()->check() ? route('app.dashboard') : route('login') }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-accent px-4 py-2.5 text-sm font-medium text-on-accent hover:bg-accent-hover transition-quiet">
+                    <span>{{ auth()->check() ? 'Go to Dashboard' : 'Open Daxivo Console' }}</span>
                 </a>
             </div>
         </div>

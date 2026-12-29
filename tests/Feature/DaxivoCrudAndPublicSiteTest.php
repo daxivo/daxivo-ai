@@ -176,4 +176,19 @@ class DaxivoCrudAndPublicSiteTest extends TestCase
         $this->actingAs($admin)->get("/app/specifications/{$spec->id}/download")
             ->assertOk();
     }
+
+    public function test_authenticated_user_redirected_to_dashboard_from_login_and_sees_dashboard_links(): void
+    {
+        $user = User::factory()->create(['is_active' => true]);
+
+        $this->actingAs($user)
+            ->get('/login')
+            ->assertRedirect(route('app.dashboard'));
+
+        $this->actingAs($user)
+            ->get('/')
+            ->assertOk()
+            ->assertSee('Dashboard')
+            ->assertSee(route('app.dashboard'));
+    }
 }
