@@ -438,9 +438,8 @@
     </div>
 </footer>
 
-<!-- Cookie / GDPR Banner & AI Chatbot Widget -->
+<!-- Cookie / GDPR Banner -->
 <div id="daxivo-floating-ui">
-    <!-- Cookie / GDPR Banner -->
     <div v-if="!gdprAccepted" v-cloak class="fixed bottom-4 left-4 right-4 sm:right-auto sm:max-w-md z-40 border border-border-strong bg-surface p-4 shadow-2xl space-y-3">
         <p class="text-xs text-text-muted leading-relaxed">
             Daxivo uses essential cookies for authentication, security, and theme preferences. Read our <a href="{{ route('legal.show', 'cookies') }}" class="text-link hover:underline">Cookie Notice</a> and <a href="{{ route('legal.show', 'privacy') }}" class="text-link hover:underline">Privacy Policy</a>.
@@ -450,42 +449,26 @@
             <button type="button" @click="acceptGdpr('essential')" class="border border-border-strong bg-bg px-3 py-1.5 text-xs font-medium text-text hover:border-link transition-quiet">Essential only</button>
         </div>
     </div>
-
-    <!-- Floating Chatbot Widget -->
-    <div class="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-3">
-        <div v-if="chatOpen" v-cloak class="w-80 sm:w-96 border border-border-strong bg-surface shadow-2xl flex flex-col overflow-hidden">
-            <div class="bg-bg-subtle border-b border-border px-4 py-3 flex items-center justify-between">
-                <div class="flex items-center gap-2 text-sm font-strong text-text">
-                    <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
-                    <span>Daxivo Assistant</span>
-                </div>
-                <button type="button" @click="chatOpen = false" aria-label="Close assistant" class="text-text-muted hover:text-text text-sm">✕</button>
-            </div>
-            <div class="p-4 h-64 overflow-y-auto space-y-3 text-xs">
-                <div v-for="(msg, i) in messages" :key="i" :class="msg.sender === 'user' ? 'text-right' : 'text-left'">
-                    <span :class="msg.sender === 'user' ? 'bg-accent text-on-accent' : 'bg-bg border border-border text-text'" class="inline-block px-3 py-2 max-w-[85%] leading-relaxed">
-                        @{{ msg.text }}
-                    </span>
-                </div>
-            </div>
-            <div class="px-3 pb-2 flex flex-wrap gap-1.5">
-                <button type="button" @click="askQuick('What is Daxivo Console?')" class="border border-border bg-bg px-2 py-1 text-[11px] text-text-muted hover:text-link">Daxivo Console</button>
-                <button type="button" @click="askQuick('Tell me about plans')" class="border border-border bg-bg px-2 py-1 text-[11px] text-text-muted hover:text-link">Pricing Plans</button>
-                <button type="button" @click="askQuick('How does security work?')" class="border border-border bg-bg px-2 py-1 text-[11px] text-text-muted hover:text-link">Security</button>
-            </div>
-            <form @submit.prevent="sendChat()" class="border-t border-border p-2 flex gap-2">
-                <input v-model="chatInput" type="text" placeholder="Ask about Daxivo..." class="flex-1 border border-border bg-bg px-3 py-1.5 text-xs text-text focus:outline-none focus:border-link">
-                <button type="submit" class="bg-accent px-3 py-1.5 text-xs font-medium text-on-accent hover:bg-accent-hover">Send</button>
-            </form>
-        </div>
-
-        <button type="button" @click="chatOpen = !chatOpen" aria-label="Open Daxivo Assistant"
-                class="inline-flex items-center gap-2 bg-accent px-4 py-3 text-sm font-medium text-on-accent shadow-xl hover:bg-accent-hover transition-quiet">
-            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z"/></svg>
-            <span class="hidden sm:inline">Ask Daxivo</span>
-        </button>
-    </div>
 </div>
+
+@if(config('daxivo.chatwoot.website_token'))
+<script>
+  window.chatwootSettings = {"position":"right","type":"standard","launcherTitle":""};
+  (function(d,t) {
+    var BASE_URL=@json(rtrim(config('daxivo.chatwoot.base_url', 'https://app.chatwoot.com'), '/'));
+    var g=d.createElement(t),s=d.getElementsByTagName(t)[0];
+    g.src=BASE_URL+"/packs/js/sdk.js";
+    g.async = true;
+    s.parentNode.insertBefore(g,s);
+    g.onload=function(){
+      window.chatwootSDK.run({
+        websiteToken: @json(config('daxivo.chatwoot.website_token')),
+        baseUrl: BASE_URL
+      });
+    };
+  })(document,"script");
+</script>
+@endif
 @stack('scripts')
 </body>
 </html>

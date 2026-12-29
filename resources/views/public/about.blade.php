@@ -20,10 +20,10 @@
                 <img src="{{ asset('images/daxivo-wordmark.png') }}" alt="Daxivo wordmark" class="h-12 object-contain">
             </div>
             <div class="border border-border bg-surface p-4 flex items-center gap-4">
-                <span class="inline-flex h-16 w-16 items-center justify-center rounded-full bg-accent text-on-accent text-lg font-semibold border border-border-strong shrink-0">AS</span>
+                <img src="{{ asset('images/founder-aaradhya.png') }}" alt="Aaradhya Senthilnathan — CEO, Daxivo Analytics Solutions" loading="lazy" class="h-16 w-16 rounded-full object-cover border border-border-strong shrink-0">
                 <div class="text-sm">
                     <div class="font-strong text-text">Aaradhya Senthilnathan</div>
-                    <div class="text-xs text-text-muted">Founder · Daxivo Analytics Solutions (Pvt) Ltd</div>
+                    <div class="text-xs text-text-muted">CEO · Daxivo Analytics Solutions</div>
                 </div>
             </div>
         </div>
