@@ -366,7 +366,7 @@ class PublicSiteController extends Controller
                 'date' => 'December 10, 2026',
                 'read_time' => '6 min read',
                 'author' => 'Aaradhya Senthilnathan',
-                'image' => 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
+                'image' => asset('images/blog-governance.png'),
                 'excerpt' => 'How growing engineering organizations replace fragmented wikis and manual trackers with Daxivo Console.',
                 'body' => [
                     'When an engineering organization scales past its first five or ten services, API knowledge begins to fragment faster than most teams realize. Endpoint contracts are debated in chat threads, breaking changes are noted in pull requests that nobody outside the squad reads, deprecation dates sit in personal spreadsheets, and release sign-offs happen over informal email chains.',
@@ -384,7 +384,7 @@ class PublicSiteController extends Controller
                 'date' => 'December 4, 2026',
                 'read_time' => '6 min read',
                 'author' => 'Daxivo Product Team',
-                'image' => 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80',
+                'image' => asset('images/blog-onboarding.png'),
                 'excerpt' => 'Structured endpoint documentation and AI-assisted release notes cut integration delays for SaaS and fintech teams.',
                 'body' => [
                     'Slow partner onboarding directly delays revenue recognition and strains customer success engineering. When an external partner or enterprise customer signs a contract expecting to integrate within two weeks, every ambiguous header, undocumented error code, or outdated sandbox URL adds days of back-and-forth support tickets.',
@@ -402,7 +402,7 @@ class PublicSiteController extends Controller
                 'date' => 'November 26, 2026',
                 'read_time' => '6 min read',
                 'author' => 'Daxivo Engineering',
-                'image' => 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80',
+                'image' => asset('images/blog-deprecations.png'),
                 'excerpt' => 'Use version lifecycle states, compatibility notes, and reviewer checklists to retire legacy endpoints safely.',
                 'body' => [
                     'Retiring a legacy API version without disrupting downstream consumers is one of the hardest coordination challenges in software engineering. Even when a newer version has been live for months, internal microservices, mobile clients, or third-party partners often continue calling older endpoints simply because deprecation timelines were never communicated clearly.',

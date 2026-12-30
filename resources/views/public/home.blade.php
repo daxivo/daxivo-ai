@@ -336,7 +336,7 @@
         </div>
         <div class="grid gap-6 md:grid-cols-3">
             <a href="{{ route('blog.show', 'ai-powered-api-governance') }}" class="border border-border bg-surface overflow-hidden hover:border-link transition-quiet block">
-                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80" alt="Why AI-Powered API Governance Beats Scattered Spreadsheets" loading="lazy" class="w-full h-48 object-cover bg-plate">
+                <img src="{{ asset('images/blog-governance.png') }}" alt="Why AI-Powered API Governance Beats Scattered Spreadsheets" loading="lazy" class="w-full h-48 object-cover bg-plate">
                 <div class="p-6 space-y-2">
                     <div class="text-xs text-text-faint case-label">Governance</div>
                     <h3 class="font-display text-lg font-heading">Why AI-Powered API Governance Beats Scattered Spreadsheets</h3>
@@ -344,7 +344,7 @@
                 </div>
             </a>
             <a href="{{ route('blog.show', 'faster-partner-onboarding-daxivo-console') }}" class="border border-border bg-surface overflow-hidden hover:border-link transition-quiet block">
-                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80" alt="Reducing Partner Onboarding Time with Daxivo Console" loading="lazy" class="w-full h-48 object-cover bg-plate">
+                <img src="{{ asset('images/blog-onboarding.png') }}" alt="Reducing Partner Onboarding Time with Daxivo Console" loading="lazy" class="w-full h-48 object-cover bg-plate">
                 <div class="p-6 space-y-2">
                     <div class="text-xs text-text-faint case-label">Business Value</div>
                     <h3 class="font-display text-lg font-heading">Reducing Partner Onboarding Time with Daxivo Console</h3>
@@ -352,7 +352,7 @@
                 </div>
             </a>
             <a href="{{ route('blog.show', 'zero-surprise-api-deprecations') }}" class="border border-border bg-surface overflow-hidden hover:border-link transition-quiet block">
-                <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80" alt="Planning Zero-Surprise API Deprecations Across Squads" loading="lazy" class="w-full h-48 object-cover bg-plate">
+                <img src="{{ asset('images/blog-deprecations.png') }}" alt="Planning Zero-Surprise API Deprecations Across Squads" loading="lazy" class="w-full h-48 object-cover bg-plate">
                 <div class="p-6 space-y-2">
                     <div class="text-xs text-text-faint case-label">Engineering</div>
                     <h3 class="font-display text-lg font-heading">Planning Zero-Surprise API Deprecations Across Squads</h3>
