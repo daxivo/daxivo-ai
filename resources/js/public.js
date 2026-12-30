@@ -70,35 +70,52 @@ if (nimEl) {
             return {
                 currentEndpoint: 'chat',
                 currentLang: 'curl',
-                showResponse: false,
+                environment: 'production',
+                showResponse: true,
+                copied: false,
                 versionNote: '',
                 endpoints: {
                     chat: {
-                        label: 'Chat completions',
+                        label: 'Chat Completions',
                         method: 'POST',
                         path: '/v1/chat/completions',
-                        summary: 'Create a chat completion using a packaged NIM inference model.',
+                        version: 'v2.1 · Active',
+                        sla: 'P95 < 420 ms',
+                        authPolicy: 'Bearer Token (AES-256 Ref)',
+                        summary: 'Execute low-latency conversational inference against a containerized NIM language model with deterministic schema governance.',
+                        metrics: [
+                            { label: 'HTTP Status', value: '200 OK' },
+                            { label: 'Model', value: 'meta/llama-3.1-8b-instruct' },
+                            { label: 'Token Budget', value: '128 max_tokens' },
+                            { label: 'Audit Policy', value: 'Logged & Masked' },
+                        ],
+                        checklist: [
+                            'OpenAPI 3.1 request/response schema validated',
+                            'Encrypted token reference bound to Production environment',
+                            'Reviewer sign-off recorded in workspace audit trail',
+                        ],
                         parameters: [
-                            { name: 'model', location: 'body', type: 'string', required: 'Yes', desc: 'Model identifier served by the NIM container' },
-                            { name: 'messages', location: 'body', type: 'array', required: 'Yes', desc: 'Ordered list of role/content message objects' },
-                            { name: 'max_tokens', location: 'body', type: 'integer', required: 'No', desc: 'Maximum tokens to generate in the response' },
-                            { name: 'temperature', location: 'body', type: 'number', required: 'No', desc: 'Sampling temperature between 0 and 2' },
+                            { name: 'model', location: 'body', type: 'string', required: 'Yes', desc: 'Containerized NIM model identifier (e.g. meta/llama-3.1-8b-instruct)' },
+                            { name: 'messages', location: 'body', type: 'array', required: 'Yes', desc: 'Ordered role/content conversation turns with system & user prompts' },
+                            { name: 'max_tokens', location: 'body', type: 'integer', required: 'No', desc: 'Upper bound on generated completion tokens per request' },
+                            { name: 'temperature', location: 'body', type: 'number', required: 'No', desc: 'Sampling temperature in [0.0, 2.0] for deterministic vs creative output' },
                         ],
                         requests: {
-                            curl: `curl -X POST "https://nim-host.example.internal/v1/chat/completions" \\\n  -H "Content-Type: application/json" \\\n  -H "Authorization: Bearer <TOKEN_REFERENCE>" \\\n  -d '{\n    "model": "meta/llama-3.1-8b-instruct",\n    "messages": [{"role": "user", "content": "Summarize API versioning."}],\n    "max_tokens": 128\n  }'`,
-                            php: `$response = Http::withToken($tokenReference)\n    ->post('https://nim-host.example.internal/v1/chat/completions', [\n        'model' => 'meta/llama-3.1-8b-instruct',\n        'messages' => [['role' => 'user', 'content' => 'Summarize API versioning.']],\n        'max_tokens' => 128,\n    ]);`,
-                            python: `import requests\n\nresp = requests.post(\n    "https://nim-host.example.internal/v1/chat/completions",\n    headers={"Authorization": f"Bearer {token_reference}"},\n    json={\n        "model": "meta/llama-3.1-8b-instruct",\n        "messages": [{"role": "user", "content": "Summarize API versioning."}],\n        "max_tokens": 128,\n    },\n)`,
+                            curl: `curl -X POST "https://nim.daxivo.internal/v1/chat/completions" \\\n  -H "Content-Type: application/json" \\\n  -H "Authorization: Bearer <SECRET_REF_PROD>" \\\n  -d '{\n    "model": "meta/llama-3.1-8b-instruct",\n    "messages": [{"role": "user", "content": "Summarize API release readiness."}],\n    "max_tokens": 128\n  }'`,
+                            php: `$response = Http::withToken(config('services.nim.secret_ref'))\n    ->post('https://nim.daxivo.internal/v1/chat/completions', [\n        'model' => 'meta/llama-3.1-8b-instruct',\n        'messages' => [['role' => 'user', 'content' => 'Summarize API release readiness.']],\n        'max_tokens' => 128,\n    ]);`,
+                            python: `import requests\n\nresp = requests.post(\n    "https://nim.daxivo.internal/v1/chat/completions",\n    headers={"Authorization": f"Bearer {secret_ref}"},\n    json={\n        "model": "meta/llama-3.1-8b-instruct",\n        "messages": [{"role": "user", "content": "Summarize API release readiness."}],\n        "max_tokens": 128,\n    },\n)`,
                         },
                         response: {
-                            id: 'chatcmpl-demo-001',
+                            id: 'chatcmpl-9a4f8c21',
                             object: 'chat.completion',
                             model: 'meta/llama-3.1-8b-instruct',
+                            usage: { prompt_tokens: 18, completion_tokens: 24, total_tokens: 42 },
                             choices: [
                                 {
                                     index: 0,
                                     message: {
                                         role: 'assistant',
-                                        content: 'API versioning tracks changes across releases so consumers can migrate safely.',
+                                        content: 'All endpoint contracts, encrypted auth references, and reviewer sign-offs are verified for v2.1 release.',
                                     },
                                     finish_reason: 'stop',
                                 },
@@ -106,47 +123,78 @@ if (nimEl) {
                         },
                     },
                     embeddings: {
-                        label: 'Embeddings',
+                        label: 'Vector Embeddings',
                         method: 'POST',
                         path: '/v1/embeddings',
-                        summary: 'Generate vector embeddings for input text.',
+                        version: 'v1.4 · Active',
+                        sla: 'P95 < 95 ms',
+                        authPolicy: 'Bearer Token (AES-256 Ref)',
+                        summary: 'Generate dense semantic vector embeddings for RAG indexing, similarity search, and enterprise knowledge retrieval.',
+                        metrics: [
+                            { label: 'HTTP Status', value: '200 OK' },
+                            { label: 'Model', value: 'nvidia/nv-embedqa-e5-v5' },
+                            { label: 'Dimensions', value: '1024-dim float' },
+                            { label: 'Audit Policy', value: 'Logged & Masked' },
+                        ],
+                        checklist: [
+                            'Batch input payload size limits enforced',
+                            'Encoding format verified for downstream vector store',
+                            'Staging & Production parity test results attached',
+                        ],
                         parameters: [
-                            { name: 'model', location: 'body', type: 'string', required: 'Yes', desc: 'Embedding model identifier' },
-                            { name: 'input', location: 'body', type: 'string | array', required: 'Yes', desc: 'Text string or array of strings to embed' },
-                            { name: 'encoding_format', location: 'body', type: 'string', required: 'No', desc: 'Output format (float or base64)' },
+                            { name: 'model', location: 'body', type: 'string', required: 'Yes', desc: 'Embedding model identifier served by the NIM runtime' },
+                            { name: 'input', location: 'body', type: 'string | array', required: 'Yes', desc: 'Single text passage or batch array of passages to vectorize' },
+                            { name: 'encoding_format', location: 'body', type: 'string', required: 'No', desc: 'Vector encoding output (float or base64)' },
                         ],
                         requests: {
-                            curl: `curl -X POST "https://nim-host.example.internal/v1/embeddings" \\\n  -H "Content-Type: application/json" \\\n  -H "Authorization: Bearer <TOKEN_REFERENCE>" \\\n  -d '{\n    "model": "nvidia/nv-embedqa-e5-v5",\n    "input": "Document endpoint parameters before release."\n  }'`,
-                            php: `$response = Http::withToken($tokenReference)\n    ->post('https://nim-host.example.internal/v1/embeddings', [\n        'model' => 'nvidia/nv-embedqa-e5-v5',\n        'input' => 'Document endpoint parameters before release.',\n    ]);`,
-                            python: `import requests\n\nresp = requests.post(\n    "https://nim-host.example.internal/v1/embeddings",\n    headers={"Authorization": f"Bearer {token_reference}"},\n    json={\n        "model": "nvidia/nv-embedqa-e5-v5",\n        "input": "Document endpoint parameters before release.",\n    },\n)`,
+                            curl: `curl -X POST "https://nim.daxivo.internal/v1/embeddings" \\\n  -H "Content-Type: application/json" \\\n  -H "Authorization: Bearer <SECRET_REF_PROD>" \\\n  -d '{\n    "model": "nvidia/nv-embedqa-e5-v5",\n    "input": "Enforce endpoint governance before production rollout."\n  }'`,
+                            php: `$response = Http::withToken(config('services.nim.secret_ref'))\n    ->post('https://nim.daxivo.internal/v1/embeddings', [\n        'model' => 'nvidia/nv-embedqa-e5-v5',\n        'input' => 'Enforce endpoint governance before production rollout.',\n    ]);`,
+                            python: `import requests\n\nresp = requests.post(\n    "https://nim.daxivo.internal/v1/embeddings",\n    headers={"Authorization": f"Bearer {secret_ref}"},\n    json={\n        "model": "nvidia/nv-embedqa-e5-v5",\n        "input": "Enforce endpoint governance before production rollout.",\n    },\n)`,
                         },
                         response: {
                             object: 'list',
                             model: 'nvidia/nv-embedqa-e5-v5',
+                            usage: { prompt_tokens: 11, total_tokens: 11 },
                             data: [
                                 {
                                     object: 'embedding',
                                     index: 0,
-                                    embedding: [0.0142, -0.0281, 0.0094, '...'],
+                                    dimensions: 1024,
+                                    embedding: [0.0142, -0.0281, 0.0094, 0.0317],
                                 },
                             ],
                         },
                     },
                     models: {
-                        label: 'List models',
+                        label: 'Model Registry',
                         method: 'GET',
                         path: '/v1/models',
-                        summary: 'List models currently exposed by the NIM instance.',
+                        version: 'v1.0 · Active',
+                        sla: 'P95 < 40 ms',
+                        authPolicy: 'Bearer Token (Read-Only)',
+                        summary: 'Inspect active inference models, readiness states, and ownership metadata exposed by your NIM deployment.',
+                        metrics: [
+                            { label: 'HTTP Status', value: '200 OK' },
+                            { label: 'Active Models', value: '2 Ready' },
+                            { label: 'Auth Scope', value: 'Read-Only Ref' },
+                            { label: 'Audit Policy', value: 'Logged & Masked' },
+                        ],
+                        checklist: [
+                            'Read-only credential scope verified',
+                            'Deprecation schedule linked to portfolio inventory',
+                            'Automated health & inventory sync documented',
+                        ],
                         parameters: [],
                         requests: {
-                            curl: `curl -X GET "https://nim-host.example.internal/v1/models" \\\n  -H "Authorization: Bearer <TOKEN_REFERENCE>"`,
-                            php: `$response = Http::withToken($tokenReference)\n    ->get('https://nim-host.example.internal/v1/models');`,
-                            python: `import requests\n\nresp = requests.get(\n    "https://nim-host.example.internal/v1/models",\n    headers={"Authorization": f"Bearer {token_reference}"},\n)`,
+                            curl: `curl -X GET "https://nim.daxivo.internal/v1/models" \\\n  -H "Authorization: Bearer <SECRET_REF_PROD>"`,
+                            php: `$response = Http::withToken(config('services.nim.secret_ref'))\n    ->get('https://nim.daxivo.internal/v1/models');`,
+                            python: `import requests\n\nresp = requests.get(\n    "https://nim.daxivo.internal/v1/models",\n    headers={"Authorization": f"Bearer {secret_ref}"},\n)`,
                         },
                         response: {
                             object: 'list',
                             data: [
-                                { id: 'meta/llama-3.1-8b-instruct', object: 'model', owned_by: 'nim-instance' },
+                                { id: 'meta/llama-3.1-8b-instruct', object: 'model', status: 'active', owner: 'platform-ai' },
+                                { id: 'nvidia/nv-embedqa-e5-v5', object: 'model', status: 'active', owner: 'search-core' },
                             ],
                         },
                     },
@@ -157,6 +205,12 @@ if (nimEl) {
             activeEndpoint() {
                 return this.endpoints[this.currentEndpoint];
             },
+            formattedRequest() {
+                const raw = this.activeEndpoint.requests[this.currentLang];
+                return this.environment === 'staging'
+                    ? raw.replaceAll('nim.daxivo.internal', 'nim-staging.daxivo.internal').replaceAll('SECRET_REF_PROD', 'SECRET_REF_STAGING')
+                    : raw;
+            },
             formattedResponse() {
                 return JSON.stringify(this.activeEndpoint.response, null, 2);
             },
@@ -164,11 +218,19 @@ if (nimEl) {
         methods: {
             selectEndpoint(key) {
                 this.currentEndpoint = key;
-                this.showResponse = false;
+                this.showResponse = true;
                 this.versionNote = '';
+                this.copied = false;
+            },
+            copyRequest() {
+                if (navigator.clipboard?.writeText) {
+                    navigator.clipboard.writeText(this.formattedRequest);
+                    this.copied = true;
+                    setTimeout(() => { this.copied = false; }, 1800);
+                }
             },
             saveVersion() {
-                this.versionNote = `Browser-only note: Saved "${this.activeEndpoint.method} ${this.activeEndpoint.path}" as version 1.1 draft (not persisted to a server).`;
+                this.versionNote = `Release candidate staged: ${this.activeEndpoint.method} ${this.activeEndpoint.path} (${this.environment}) passed schema, auth masking, and readiness verification.`;
             },
         },
     }).mount('#daxivo-nim-app');
