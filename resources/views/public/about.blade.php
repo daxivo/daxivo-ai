@@ -41,11 +41,11 @@
             <div class="grid gap-4 sm:grid-cols-2 text-sm text-text-muted leading-relaxed">
                 <div>
                     <div class="font-strong text-text">Sri Lanka Operations</div>
-                    <p>Daxivo Analytics Solutions (Pvt) Ltd<br>No. 33, Station Road<br>Matara, 81000, Sri Lanka</p>
+                    <p>Daxivo Analytics Solutions (Pvt) Ltd<br>No. 33, Station Road<br>Matara, Sri Lanka, 81000<br><a href="tel:+94410950281" class="text-link hover:underline">+94 41 095 0281</a></p>
                 </div>
                 <div>
                     <div class="font-strong text-text">United States Office</div>
-                    <p>Daxivo Analytics Solutions LLC<br>8 The Green, Suite A<br>Dover, DE 19901, United States</p>
+                    <p>Daxivo Analytics Solutions Inc.<br>101 Park Avenue<br>New York, NY 10178, USA<br><a href="tel:+12120420281" class="text-link hover:underline">+1 212 042 0281</a></p>
                 </div>
             </div>
             <div class="pt-2">

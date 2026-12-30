@@ -369,10 +369,11 @@
                     <span class="border border-ink-line px-2.5 py-1">5-Role Policy Gate</span>
                     <span class="border border-ink-line px-2.5 py-1">Audit Trail</span>
                 </div>
-                <p class="text-xs text-on-ink-muted leading-relaxed pt-1">
-                    <strong>Sri Lanka:</strong> Daxivo Analytics Solutions (Pvt) Ltd, No. 33, Station Road, Matara, 81000, Sri Lanka<br>
-                    <strong>USA:</strong> Daxivo Analytics Solutions Inc., 101 Park Avenue, New York, NY 10178, USA
-                </p>
+                <div class="text-xs text-on-ink-muted leading-relaxed pt-1 space-y-1">
+                    <p><strong>Sri Lanka:</strong> Daxivo Analytics Solutions (Pvt) Ltd, No. 33, Station Road, Matara, Sri Lanka, 81000 · <a href="tel:+94410950281" class="hover:text-on-ink">+94 41 095 0281</a></p>
+                    <p><strong>USA:</strong> Daxivo Analytics Solutions Inc., 101 Park Avenue, New York, NY 10178, USA · <a href="tel:+12120420281" class="hover:text-on-ink">+1 212 042 0281</a></p>
+                    <p><strong>Email:</strong> <a href="mailto:hello@daxivo.net" class="hover:text-on-ink">hello@daxivo.net</a></p>
+                </div>
                 <div class="pt-2 space-y-2">
                     <p class="text-xs tracking-label text-on-ink-muted case-label">Profiles &amp; Social</p>
                     <x-social-links size="sm" class="text-on-ink-muted" />

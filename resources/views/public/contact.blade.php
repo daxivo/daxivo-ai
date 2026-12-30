@@ -22,11 +22,17 @@
             <div class="border-t border-border pt-6 text-sm text-text-muted space-y-4">
                 <div>
                     <p class="font-strong text-text">Daxivo Analytics Solutions (Pvt) Ltd, Sri Lanka</p>
-                    <p>No. 33, Station Road, Matara, 81000, Sri Lanka</p>
+                    <p>No. 33, Station Road, Matara, Sri Lanka, 81000</p>
+                    <p class="text-xs mt-1">Phone: <a href="tel:+94410950281" class="text-link hover:underline">+94 41 095 0281</a></p>
                 </div>
                 <div>
-                    <p class="font-strong text-text">Daxivo Analytics Solutions LLC, United States</p>
-                    <p>8 The Green, Suite A, Dover, DE 19901, United States</p>
+                    <p class="font-strong text-text">Daxivo Analytics Solutions Inc., United States</p>
+                    <p>101 Park Avenue, New York, NY 10178, USA</p>
+                    <p class="text-xs mt-1">Phone: <a href="tel:+12120420281" class="text-link hover:underline">+1 212 042 0281</a></p>
+                </div>
+                <div>
+                    <p class="font-strong text-text">Support &amp; General Inquiries</p>
+                    <p class="text-xs mt-1">Email: <a href="mailto:hello@daxivo.net" class="text-link hover:underline">hello@daxivo.net</a></p>
                 </div>
                 <x-social-links size="sm" :show-labels="true" />
             </div>
