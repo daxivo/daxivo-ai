@@ -98,12 +98,6 @@ Route::prefix('app')->name('app.')->middleware(['auth', EnsureActiveUser::class]
     Route::put('/tasks/{task}', [IntegrationTaskController::class, 'update'])->name('tasks.update');
     Route::delete('/tasks/{task}', [IntegrationTaskController::class, 'destroy'])->name('tasks.destroy');
 
-    // Tests & Results
-    Route::get('/tests', [TestCaseController::class, 'index'])->name('tests.index');
-    Route::post('/tests', [TestCaseController::class, 'store'])->name('tests.store');
-    Route::post('/tests/{testCase}/results', [TestCaseController::class, 'storeResult'])->name('tests.results.store');
-    Route::delete('/tests/{testCase}', [TestCaseController::class, 'destroy'])->name('tests.destroy');
-
     // Issues
     Route::get('/issues', [IssueController::class, 'index'])->name('issues.index');
     Route::post('/issues', [IssueController::class, 'store'])->name('issues.store');
