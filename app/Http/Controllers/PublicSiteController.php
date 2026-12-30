@@ -311,16 +311,23 @@ class PublicSiteController extends Controller
             'ip_address' => $request->ip(),
         ]);
 
-        $recipient = config('daxivo.lead_recipient');
-        if (! empty($recipient)) {
-            try {
-                Mail::raw(
-                    "New Daxivo Demo Request\n\nName: {$lead->name}\nEmail: {$lead->work_email}\nCompany: {$lead->company}\nTeam Size: {$lead->team_size}\n\nMessage:\n{$lead->message}",
-                    fn ($m) => $m->to($recipient)->replyTo($lead->work_email, $lead->name)->subject("Daxivo Demo Request: {$lead->company}")
-                );
-            } catch (\Throwable $e) {
-                Log::warning('Lead notification email failed: ' . $e->getMessage());
-            }
+        $recipient = config('daxivo.lead_recipient') ?: 'hello@daxivo.net';
+        $fromAddress = config('mail.from.address');
+        if (empty($fromAddress) || $fromAddress === 'hello@example.com') {
+            $fromAddress = config('mail.mailers.smtp.username') ?: 'hello@daxivo.net';
+        }
+        $fromName = config('mail.from.name', 'Daxivo');
+
+        try {
+            Mail::raw(
+                "New Daxivo Inquiry / Demo Request\n\nName: {$lead->name}\nEmail: {$lead->work_email}\nCompany: {$lead->company}\nTeam Size: {$lead->team_size}\n\nMessage:\n{$lead->message}",
+                fn ($m) => $m->from($fromAddress, $fromName)
+                    ->to($recipient)
+                    ->replyTo($lead->work_email, $lead->name)
+                    ->subject("Daxivo Inquiry: {$lead->company}")
+            );
+        } catch (\Throwable $e) {
+            Log::warning('Lead notification email failed: ' . $e->getMessage());
         }
 
         return back()->with('status', 'Thank you. Your demo request has been recorded and our team will follow up.');
