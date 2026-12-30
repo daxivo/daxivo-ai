@@ -300,7 +300,7 @@
             @foreach([
                 ['quote' => 'Moving our API inventory and release checklists into Daxivo API Nexus cut partner integration onboarding from three weeks to four days.', 'author' => 'Daniel Martin', 'role' => 'TechNova Solutions | Project Manager', 'rating' => '5.0 / 5 · Governance', 'initials' => 'DM', 'avatar' => asset('images/avatar-daniel.png')],
                 ['quote' => 'Our reviewers finally have one place to verify endpoint specs, test results, and deprecation notes before signing off on a release.', 'author' => 'Sarah Williams', 'role' => 'CloudBridge Technologies | Operations Manager', 'rating' => '5.0 / 5 · Release Workflow', 'initials' => 'SW', 'avatar' => asset('images/avatar-sarah.png')],
-                ['quote' => 'Daxivo gives our business stakeholders clear visibility into which APIs are active, deprecated, or awaiting integration without digging through Git.', 'author' => 'Michael Anderson', 'role' => 'DigitalCore Systems | Software Development Manager', 'rating' => '4.8 / 5 · Portfolio Visibility', 'initials' => 'MA', 'avatar' => 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=256&q=80'],
+                ['quote' => 'Daxivo gives our business stakeholders clear visibility into which APIs are active, deprecated, or awaiting integration without digging through Git.', 'author' => 'Maya Fernando', 'role' => 'DigitalCore Systems | Software Development Manager', 'rating' => '4.8 / 5 · Portfolio Visibility', 'initials' => 'MF', 'avatar' => asset('images/avatar-maya.png')],
             ] as $item)
                 <div class="border border-border bg-surface p-6 flex flex-col justify-between space-y-6">
                     <div class="space-y-3">
