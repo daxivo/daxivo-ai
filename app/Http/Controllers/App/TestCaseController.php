@@ -20,7 +20,7 @@ class TestCaseController extends Controller
         $workspace = $request->user()->activeWorkspace();
 
         $testCases = TestCase::forWorkspace($workspace)
-            ->with(['api', 'endpoint', 'results' => fn ($q) => $q->with(['environment', 'executor'])->latest('executed_at')->limit(5)])
+            ->with(['api', 'endpoint', 'results' => fn ($q) => $q->with(['environment', 'executor'])->latest('executed_at')])
             ->latest()
             ->paginate(15);
 

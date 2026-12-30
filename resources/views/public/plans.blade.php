@@ -56,7 +56,7 @@
                 </div>
 
                 @if($plan['stripe'])
-                    <form method="POST" action="{{ route('plans.checkout') }}">
+                    <form method="POST" action="{{ route('plans.checkout') }}" target="_blank">
                         @csrf
                         <input type="hidden" name="plan" value="{{ $plan['slug'] }}">
                         <button type="submit" class="w-full inline-flex justify-center bg-accent px-5 py-3 text-sm font-medium text-on-accent hover:bg-accent-hover transition-quiet">
@@ -64,7 +64,7 @@
                         </button>
                     </form>
                 @else
-                    <a href="{{ route('contact') }}" class="inline-flex justify-center border border-border-strong bg-bg px-5 py-3 text-sm font-medium text-text hover:border-link transition-quiet">
+                    <a href="{{ route('contact') }}" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center border border-border-strong bg-bg px-5 py-3 text-sm font-medium text-text hover:border-link transition-quiet">
                         Request a demo
                     </a>
                 @endif

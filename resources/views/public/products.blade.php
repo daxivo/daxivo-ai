@@ -58,7 +58,7 @@
           <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-brand-primary mb-2">
             Module 0{{ $loop->iteration }} · {{ $item['screen'] }}
           </div>
-          <h2 class="text-2xl sm:text-3xl font-bold text-text-primary">{{ $item['title'] }} — {{ $item['headline'] }}</h2>
+          <h2 class="text-2xl sm:text-3xl font-bold text-text-primary">{{ $item['title'] }}: {{ $item['headline'] }}</h2>
           <p class="mt-3 text-sm sm:text-base text-text-secondary leading-relaxed">{{ $item['summary'] }}</p>
         </div>
         <div class="shrink-0">

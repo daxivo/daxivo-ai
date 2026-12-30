@@ -175,6 +175,16 @@ class DaxivoCrudAndPublicSiteTest extends TestCase
 
         $this->actingAs($admin)->get("/app/specifications/{$spec->id}/download")
             ->assertOk();
+
+        // Tests & Usage pages render cleanly
+        $this->actingAs($admin)->get('/app/tests')->assertOk();
+        $this->actingAs($admin)->post('/app/tests', [
+            'api_id' => $api->id,
+            'title' => 'Verify checkout token',
+            'expected_result' => '200 OK',
+        ])->assertRedirect();
+        $this->actingAs($admin)->get('/app/tests')->assertOk()->assertSee('Verify checkout token');
+        $this->actingAs($admin)->get('/app/usage')->assertOk();
     }
 
     public function test_authenticated_user_redirected_to_dashboard_from_login_and_sees_dashboard_links(): void

@@ -16,7 +16,7 @@
     </script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-[#f6f7f9] text-slate-900 dark:bg-[#0b0f17] dark:text-slate-100 font-sans antialiased"
+<body class="min-h-screen overflow-x-hidden bg-[#f6f7f9] text-slate-900 dark:bg-[#0b0f17] dark:text-slate-100 font-sans antialiased"
       x-data="{
           sidebarOpen: false,
           dark: document.documentElement.classList.contains('dark'),
@@ -149,7 +149,7 @@
             </header>
 
             <!-- Page Content -->
-            <main class="flex-1 p-4 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
+            <main class="flex-1 min-w-0 overflow-x-hidden p-4 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
                 @if($activeWorkspace?->is_demo)
                     <div class="rounded-sm border border-amber-500/30 bg-amber-500/10 px-4 py-2 text-xs text-amber-800 dark:text-amber-200">
                         Demo data workspace active. Records shown here are sample data for evaluation.

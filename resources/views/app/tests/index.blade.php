@@ -64,7 +64,7 @@
             @endif
             <div class="text-xs text-slate-500">
                 Latest results:
-                @forelse($tc->results as $res)
+                @forelse($tc->results->take(5) as $res)
                     <span class="inline-block rounded bg-slate-100 dark:bg-slate-800 px-2 py-0.5 mr-1">
                         {{ strtoupper($res->status) }} ({{ $res->environment?->name ?? 'Any' }})
                     </span>
