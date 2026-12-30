@@ -28,7 +28,7 @@
                 <div>
                     <p class="font-strong text-text">Daxivo Analytics Solutions Inc., United States</p>
                     <p>101 Park Avenue, New York, NY 10178, USA</p>
-                    <p class="text-xs mt-1">Phone: <a href="tel:+12120420281" class="text-link hover:underline">+1 212 042 0281</a></p>
+                    <p class="text-xs mt-1">Phone: <a href="tel:+12125550147" class="text-link hover:underline">+1 (212) 555-0147</a></p>
                 </div>
                 <div>
                     <p class="font-strong text-text">Support &amp; General Inquiries</p>

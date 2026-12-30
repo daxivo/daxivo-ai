@@ -45,7 +45,7 @@
                 </div>
                 <div>
                     <div class="font-strong text-text">United States Office</div>
-                    <p>Daxivo Analytics Solutions Inc.<br>101 Park Avenue<br>New York, NY 10178, USA<br><a href="tel:+12120420281" class="text-link hover:underline">+1 212 042 0281</a></p>
+                    <p>Daxivo Analytics Solutions Inc.<br>101 Park Avenue<br>New York, NY 10178, USA<br><a href="tel:+12125550147" class="text-link hover:underline">+1 (212) 555-0147</a></p>
                 </div>
             </div>
             <div class="pt-2">
